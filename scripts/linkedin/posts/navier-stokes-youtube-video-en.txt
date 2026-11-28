@@ -1,0 +1,10 @@
+Last September OpenAI published a machine-checked proof that the 3D Navier–Stokes equations can blow up: a smooth fluid, pushed just right, reaches infinite speed in finite time. That is the Millennium Prize problem, answered in the negative.
+
+I made an 11-minute video on what actually broke (and what didn't: wings and weather don't care), why the blow-up has a shape you can picture, a skater spinning down a drain, who opened the route (two mathematicians in Madrid), and who would get the million.
+
+It's the second video on the AGILabs YouTube channel:
+▶️ https://youtu.be/o6RaboYYuCU
+
+📖 The article, with every source: https://www.javieraguilar.ai/en/blog/navier-stokes-blows-up
+
+#AI #Mathematics #NavierStokes #Lean #OpenAI
