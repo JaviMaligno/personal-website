@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "there-is-no-best-model",
-      "branch": "blog/there-is-no-best-model",
-      "article": "src/content/blog/en/there-is-no-best-model.md",
-      "date": "2026-11-29"
-    },
-    {
       "slug": "no-benchmaxing-found",
       "branch": "blog/no-benchmaxing-found",
       "article": "src/content/blog/en/no-benchmaxing-found.md",
