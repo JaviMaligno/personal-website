@@ -2199,3 +2199,19 @@ Convey a concrete working measurement system: quality, the full cost of completi
 
 No real model names, logos, brand names, people, hands, robots, watermark, text-heavy poster, purple gradient blobs, bokeh, abstract floating nodes or decorative neon haze.
 ```
+
+## The ticket nobody asked for (the-ticket-nobody-asked-for) — 2026-11-30
+
+- Article: `src/content/blog/en/the-ticket-nobody-asked-for.md`
+- Image: `public/blog/the-ticket-nobody-asked-for.png`
+- Generator: built-in image_gen; resized to 1020x510 with PIL.
+
+```text
+Create a 1020×510 landscape blog hero for “The ticket nobody asked for”. Leave the title outside the artwork. Draw a refined technical editorial illustration of a working kanban board on a graphite drafting desk, viewed almost straight down.
+
+Follow one off-white ticket along a thin teal rail from intake through review to implementation. Two faint registration outlines show its earlier positions. At the review station a small checklist has every box ticked. Just beyond it, the solid ticket bears a crooked amber ink stamp reading “APPROVED”. Keep the three typed lines above the stamp clearly legible: “T-108”, “Origin: —”, “Source: none”. Make the blank origin and the confident stamp the focal point.
+
+At implementation, a compact code editor shows one test comment, “// hide overdue on notices”. Beside it lies a teal blueprint of the invoice incidents table. Its rightmost column is headed “Deadline”. The upper rows are intact. In the bottom two notice rows, an eraser has just rubbed through the deadline cells; a faint remnant of “71 days overdue” and a few crumbs sit at the edge of the erased ink. Keep the neighboring cells sharply ruled so the loss is visible.
+
+Use crisp bitmap illustration, precise geometric spacing, subtle paper and ink texture, and short cast shadows. Balance saturated teal, amber, graphite and warm off-white. Compose for high contrast and legibility at thumbnail size, with breathing room around the ticket and blueprint. No people, logos, brand names, decorative captions, text-heavy poster, purple gradient blobs or bokeh.
+```
