@@ -69,6 +69,12 @@
       "branch": "blog/the-agent-nobody-starts",
       "article": "src/content/blog/en/the-agent-nobody-starts.md",
       "date": "2026-12-20"
+    },
+    {
+      "slug": "the-ticket-nobody-asked-for",
+      "branch": "blog/the-ticket-nobody-asked-for",
+      "article": "src/content/blog/en/the-ticket-nobody-asked-for.md",
+      "date": "2026-12-23"
     }
   ]
 }
