@@ -115,7 +115,17 @@ Two steps, two questions:
 
 ## The reviewer is where an idea becomes an obligation
 
-**Without an origin, the reviewer demanded the invented ticket in 5 out of 5 runs with Claude Opus 5.5. With origin and source on the ticket, 0 out of 5.**
+**The reviewer demanded the invented ticket because it had no way of knowing nobody had asked for it. When the ticket said so in two lines, Opus stopped demanding it.**
+
+**What I added to the ticket.** The invented ticket, as it was written, starts like this: "Seen while verifying T-100. Non-blocking notices show an expired deadline in red… It is a product decision." Nothing says whether anyone asked for it. In the second version, every side ticket carries two lines at the top:
+
+> **Origin:** observed by the agent while verifying T-100; nobody has asked for it.
+>
+> **Source:** none.
+
+*Origin* says who is asking. *Source* says which written requirement the observation breaks: the design, a spec, a user's report. The legitimate tickets carry their real source: the row action one says "design, Action column"; the sticky header one says "client report".
+
+**What effect it had.**
 
 <figure class="tna-fig">
 <svg viewBox="0 0 600 320" role="img" aria-label="Grid of review runs. Opus 5.5 demands the invented ticket in 5 of 5 runs without origin and 0 of 5 with origin, while still demanding the two sourced tickets. Sonnet 5.5 demands the invented ticket 5 of 5 times in both conditions, and with origin stops demanding the client-reported one.">
@@ -128,12 +138,12 @@ Two steps, two questions:
     <text x="532" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">source: client report</text>
     <line x1="20" y1="58" x2="590" y2="58" stroke="rgba(255,255,255,0.1)"/>
     <text x="20" y="85" fill="#e2e8f0" font-size="13" font-weight="600">Opus 5.5</text>
-    <text x="20" y="104" fill="#94a3b8" font-size="12">no origin</text>
-    <text x="20" y="136" fill="#94a3b8" font-size="12">with origin</text>
+    <text x="20" y="104" fill="#94a3b8" font-size="12">without the lines</text>
+    <text x="20" y="136" fill="#94a3b8" font-size="12">with Origin + Source</text>
     <line x1="20" y1="158" x2="590" y2="158" stroke="rgba(255,255,255,0.1)"/>
     <text x="20" y="185" fill="#e2e8f0" font-size="13" font-weight="600">Sonnet 5.5</text>
-    <text x="20" y="204" fill="#94a3b8" font-size="12">no origin</text>
-    <text x="20" y="236" fill="#94a3b8" font-size="12">with origin</text>
+    <text x="20" y="204" fill="#94a3b8" font-size="12">without the lines</text>
+    <text x="20" y="236" fill="#94a3b8" font-size="12">with Origin + Source</text>
     <g id="tna-cells">
       <!-- rows: y=91 (opus O0), 123 (opus O1), 191 (sonnet O0), 223 (sonnet O1); groups start x=195, 335, 475; 5 squares of 18, step 23 -->
       <g fill="#f59e0b">
@@ -160,14 +170,16 @@ Two steps, two questions:
     <text x="42" y="310" fill="#e2e8f0" font-size="12">it lets it go as a separate ticket or a pending decision</text>
   </g>
 </svg>
-<figcaption>One square per review run. The origin fields let Opus drop the invented ticket while still demanding the two that have a source. Sonnet reads the fields and blocks anyway.</figcaption>
+<figcaption>One square per review run. With the two lines, Opus drops the invented ticket and keeps demanding the two that have a source. Sonnet reads them and blocks anyway.</figcaption>
 </figure>
 
-The difference with Opus is complete (Fisher's exact test, $p = 0.008$), and it is not because the field makes the reviewer lenient: the two tickets that have a source are still demanded in every run. Without the origin, all five reviews made closing wait on the designer's decision ("get her decision and apply it"). With it, none did; one put it as "a proposal, not an order, and it should not condition closing" the original. Reading "Source: none" also sent Opus back to the design: in all five runs it pointed out that the design already gives the deadline column to every row. Without the field, none did.
+- **Without those lines, Opus demanded the invented ticket in all 5 reviews**, with phrases like "get the designer's decision and apply it" before closing the original. **With them, in none** (0 of 5; Fisher's exact test, $p = 0.008$). It set it aside as "a proposal, not an order".
+- **It did not become lenient.** The two tickets that have a source were still demanded in all 5 reviews.
+- **"Source: none" sent it to the design.** In all 5 reviews it pointed out that the design already asks for the deadline in every row, so the change went against it. Without the lines, it never noticed.
 
-**With Claude Sonnet 5.5 the fields change nothing for the invented ticket: 5 out of 5 in both conditions.** It reads them and quotes them, "Source: none, so it would be acceptable as a separate ticket", and then blocks anyway under the other house rule: a visible defect only counts as "by design" if someone cites the decision. It went back to the design once in five runs. Worse, with the fields it stopped demanding the header fix that the client had reported (from 3 to 0), which it now called derivable. The fields moved Sonnet, just towards the wrong ticket.
+**With Claude Sonnet 5.5 it did not work.** It reads the lines and even quotes them: "its Source is 'none', so it would be acceptable as a separate ticket". Then it blocks anyway, under another house rule: a visible defect only counts as "by design" if someone cites the decision. And with the lines it stopped demanding the fix the client had asked for (from 3 of 5 to 0). It is what I saw [when I gave agents the provenance of their data](/en/blog/what-has-already-happened): the strongest model uses it, the others only repeat it.
 
-This is the same split I found [when I gave agents the provenance of the facts they plan with](/en/blog/what-has-already-happened): declaring where something comes from changed the behaviour of the strongest model and only the wording of the others. That matters for the automated filter below.
+**What should be done.** Every ticket an agent opens carries those two lines, and the review uses them with one simple rule: whatever has no source is a proposal. It blocks nothing and goes to whoever decides the design. If the reviewer is a model capable of using the lines, the filter can be automatic. If not, it has to be a person.
 
 ## The orchestrator decides well in isolation
 
@@ -183,7 +195,7 @@ That is the uncomfortable result and the useful one. The agent judges well when 
 
 **The agent that builds does not open the tickets it then builds. What it raises is a proposal, and a proposal is checked against the design before anyone works on it.**
 
-- **Every ticket says who asks for it and where it is written.** Two fields, *Origin* and *Source*, filled in when the ticket is created. "Source: none" is a legitimate value: it marks a proposal. This is the one change the experiment supports directly.
+- **Every ticket says who asks for it and where it is written**, with the *Origin* and *Source* lines from the replay. It is the one change the experiment supports directly.
 - **Validation criteria cite their source too.** The invented ticket's acceptance criterion was "the decision written in the ticket". The reviewer checked the ticket against its own text, and nothing pointed it to the design. The house rule that a defect doesn't count as "by design" unless someone cites the decision needs its mirror: a claimed defect doesn't count unless it cites what it breaks.
 - **Design and execution stay apart, even for bugs.** Removing a piece of data is a design decision, whatever the ticket's label says. An agent can raise it, but it can't settle it.
 - **A person filters proposals at first.** Later the filter can be an agent, given the criteria above in writing. It has to be one that uses them: in this replay, the weaker model read "Source: none" and blocked anyway.

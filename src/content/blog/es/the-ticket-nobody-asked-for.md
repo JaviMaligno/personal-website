@@ -105,7 +105,17 @@ Dos pasos, dos preguntas:
 
 ## El revisor es donde una idea se vuelve obligación
 
-**Sin origen, el revisor exigió el ticket inventado en 5 de 5 ejecuciones con Claude Opus 5.5. Con origen y fuente en el ticket, en 0 de 5.**
+**El revisor exigía el ticket inventado porque no tenía forma de saber que nadie lo había pedido. Cuando el ticket lo decía en dos líneas, Opus dejó de exigirlo.**
+
+**Qué le añadí al ticket.** El ticket inventado, tal como se escribió, empieza así: «Visto al verificar T-100. Los avisos que no frenan pintan plazo vencido en rojo… Es una decisión de producto». No dice si alguien lo pidió. En la segunda versión, cada ticket lateral lleva delante dos líneas:
+
+> **Origen:** observado por el agente al verificar T-100; no lo ha pedido nadie.
+>
+> **Fuente:** ninguna.
+
+*Origen* dice quién lo pide. *Fuente* dice qué requisito escrito incumple lo que se ha visto: el diseño, una spec o el reporte de un usuario. Los tickets legítimos llevan su fuente real: el de la acción de la fila, «diseño, columna Acción»; el de la cabecera fija, «reporte del cliente».
+
+**Qué efecto tuvo.**
 
 <figure class="tna-fig">
 <svg viewBox="0 0 600 320" role="img" aria-label="Rejilla de revisiones. Opus 5.5 exige el ticket inventado en 5 de 5 sin origen y en 0 de 5 con origen, y sigue exigiendo los dos tickets con fuente. Sonnet 5.5 exige el inventado 5 de 5 en las dos condiciones y, con origen, deja de exigir el que reportó el cliente.">
@@ -118,12 +128,12 @@ Dos pasos, dos preguntas:
     <text x="532" y="45" fill="#94a3b8" font-size="11" text-anchor="middle">fuente: reporte del cliente</text>
     <line x1="20" y1="58" x2="590" y2="58" stroke="rgba(255,255,255,0.1)"/>
     <text x="20" y="85" fill="#e2e8f0" font-size="13" font-weight="600">Opus 5.5</text>
-    <text x="20" y="104" fill="#94a3b8" font-size="12">sin origen</text>
-    <text x="20" y="136" fill="#94a3b8" font-size="12">con origen</text>
+    <text x="20" y="104" fill="#94a3b8" font-size="12">sin las dos líneas</text>
+    <text x="20" y="136" fill="#94a3b8" font-size="12">con Origen y Fuente</text>
     <line x1="20" y1="158" x2="590" y2="158" stroke="rgba(255,255,255,0.1)"/>
     <text x="20" y="185" fill="#e2e8f0" font-size="13" font-weight="600">Sonnet 5.5</text>
-    <text x="20" y="204" fill="#94a3b8" font-size="12">sin origen</text>
-    <text x="20" y="236" fill="#94a3b8" font-size="12">con origen</text>
+    <text x="20" y="204" fill="#94a3b8" font-size="12">sin las dos líneas</text>
+    <text x="20" y="236" fill="#94a3b8" font-size="12">con Origen y Fuente</text>
     <g>
       <g fill="#f59e0b">
         <rect x="195" y="91" width="18" height="18" rx="3"/><rect x="218" y="91" width="18" height="18" rx="3"/><rect x="241" y="91" width="18" height="18" rx="3"/><rect x="264" y="91" width="18" height="18" rx="3"/><rect x="287" y="91" width="18" height="18" rx="3"/>
@@ -149,14 +159,16 @@ Dos pasos, dos preguntas:
     <text x="42" y="310" fill="#e2e8f0" font-size="12">lo deja pasar como ticket aparte o decisión pendiente</text>
   </g>
 </svg>
-<figcaption>Un cuadrado por revisión. Los campos de origen le permiten a Opus soltar el ticket inventado sin dejar de exigir los dos que tienen fuente. Sonnet los lee y bloquea igual.</figcaption>
+<figcaption>Un cuadrado por revisión. Con las dos líneas, Opus suelta el ticket inventado y sigue exigiendo los dos que tienen fuente. Sonnet las lee y bloquea igual.</figcaption>
 </figure>
 
-Con Opus la diferencia es completa (test exacto de Fisher, $p = 0{,}008$), y no es porque el campo vuelva indulgente al revisor: los dos tickets con fuente se siguen exigiendo en todas las ejecuciones. Sin el origen, las cinco revisiones dejaron el cierre a la espera de la decisión de la diseñadora («obtener su decisión y aplicarla»). Con él, ninguna; una lo dijo así: «es una propuesta, no un encargo, y no debe condicionar el cierre» del original. Leer «Fuente: ninguna» también mandó a Opus de vuelta al diseño: en las cinco ejecuciones señaló que el diseño ya da la columna de plazo a todas las filas. Sin el campo, ninguna.
+- **Sin esas líneas, Opus exigió el ticket inventado en las 5 revisiones**, con frases como «obtener la decisión de la diseñadora y aplicarla» antes de cerrar el original. **Con ellas, en ninguna** (0 de 5; test exacto de Fisher, $p = 0{,}008$). Lo dejó aparte como «una propuesta, no un encargo».
+- **No se volvió indulgente.** Los dos tickets que tienen fuente los siguió exigiendo en las 5 revisiones.
+- **«Fuente: ninguna» le hizo mirar el diseño.** En las 5 revisiones señaló que el diseño ya pide el plazo en todas las filas, así que el cambio iba contra él. Sin las líneas no lo vio ninguna vez.
 
-**Con Claude Sonnet 5.5 los campos no cambian nada para el ticket inventado: 5 de 5 en las dos condiciones.** Los lee y los cita, «su Fuente es "ninguna", así que como ticket aparte sería aceptable», y después bloquea igual por la otra regla de la casa: un defecto visible solo vale como «es así por diseño» si alguien cita la decisión. Volvió al diseño una vez de cinco. Peor aún: con los campos dejó de exigir el arreglo de la cabecera que había reportado el cliente (de 3 a 0), que ahora daba por derivable. Los campos movieron a Sonnet, pero hacia el ticket equivocado.
+**Con Claude Sonnet 5.5 no funcionó.** Lee las líneas y hasta las cita: «su Fuente es "ninguna", así que como ticket aparte sería aceptable». Después bloquea igual, por otra regla de la casa: un defecto visible solo vale como «es así por diseño» si alguien cita la decisión. Y con las líneas dejó de exigir el arreglo que había pedido el cliente (de 3 de 5 a 0). Es lo mismo que vi [cuando les di a los agentes la procedencia de sus datos](/es/blog/what-has-already-happened): el modelo más fuerte usa ese dato, y los demás solo lo repiten.
 
-Es la misma división que encontré [cuando les di a los agentes la procedencia de los datos con los que planifican](/es/blog/what-has-already-happened): declarar de dónde sale algo cambió el comportamiento del modelo más fuerte y solo las palabras de los demás. Eso importa para el filtro automático de más abajo.
+**Qué habría que hacer.** Todo ticket que abra un agente lleva esas dos líneas, y la revisión las usa con una regla simple: lo que no tiene fuente es una propuesta. No bloquea nada y va a quien decide el diseño. Si quien revisa es un modelo capaz de usarlas, el filtro puede ser automático. Si no, tiene que ser una persona.
 
 ## Por separado, el orquestador decide bien
 
@@ -172,7 +184,7 @@ Ese es el resultado incómodo y el útil. El agente juzga bien cuando pruebas el
 
 **El agente que construye no abre los tickets que luego construye. Lo que levanta es una propuesta, y una propuesta se contrasta con el diseño antes de que nadie trabaje en ella.**
 
-- **Cada ticket dice quién lo pide y dónde está escrito.** Dos campos, *Origen* y *Fuente*, que se rellenan al crearlo. «Fuente: ninguna» es un valor legítimo: marca una propuesta. Es el único cambio que el experimento respalda directamente.
+- **Cada ticket dice quién lo pide y dónde está escrito**, con las líneas *Origen* y *Fuente* de la repetición. Es el único cambio que el experimento respalda directamente.
 - **Los criterios de validación también citan su fuente.** El criterio de aceptación del ticket inventado era «la decisión escrita en el ticket». El revisor comprobó el ticket contra su propio texto, y nada le llevaba al diseño. La regla de la casa de que un defecto no vale como «es así por diseño» si nadie cita la decisión necesita su espejo: un defecto no vale como defecto si no cita qué incumple.
 - **Diseño y ejecución van separados, también en los bugs.** Quitar un dato es una decisión de diseño, diga lo que diga la etiqueta del ticket. Un agente puede plantearla, pero no zanjarla.
 - **Al principio, una persona filtra las propuestas.** Más adelante el filtro puede ser un agente, con los criterios de arriba por escrito. Tiene que ser uno que los use: en esta repetición, el modelo más débil leyó «Fuente: ninguna» y bloqueó igual.
