@@ -6,6 +6,7 @@ tags: ["IA", "Agentes", "Multiagente", "Ingeniería"]
 lang: es
 translationKey: the-ticket-nobody-asked-for
 heroImage: "/blog/the-ticket-nobody-asked-for.png"
+linkedinImage: "/blog/the-ticket-nobody-asked-for-fig-2.png"
 repoUrl: "https://github.com/JaviMaligno/personal-website/tree/main/experiments/tickets-procedencia"
 ---
 

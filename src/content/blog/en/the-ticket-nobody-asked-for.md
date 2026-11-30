@@ -6,6 +6,7 @@ tags: ["AI", "Agents", "Multi-Agent", "Engineering"]
 lang: en
 translationKey: the-ticket-nobody-asked-for
 heroImage: "/blog/the-ticket-nobody-asked-for.png"
+linkedinImage: "/blog/the-ticket-nobody-asked-for-fig-2.png"
 repoUrl: "https://github.com/JaviMaligno/personal-website/tree/main/experiments/tickets-procedencia"
 linkedinSummary: |
   An agent that finds something while verifying its own work will write it down as a ticket. Once it is a ticket, nobody can tell it apart from work someone asked for.
