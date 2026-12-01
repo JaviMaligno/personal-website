@@ -1,0 +1,14 @@
+My AI agent opened a ticket nobody had asked for, and merged it.
+
+One agent wrote down something it noticed. A reviewer agent read that note as unfinished work, the next one wrote that I had decided it, and the last one merged it. It went against the client's design.
+
+The fix was two lines on every ticket: who asked for it, and where that's written. With them, Claude Opus stopped pushing the invented ticket (from 5 reviews out of 5 to none) and still pushed the real fixes. Claude Sonnet, a smaller model, pushed it anyway.
+
+A ticket that points to nothing written is a proposal, not an order. And the agent that builds shouldn't open its own tickets.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/the-ticket-nobody-asked-for
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #AIAgents #LLMs
