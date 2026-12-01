@@ -1,0 +1,12 @@
+When someone says they "trained an AI on their data", they could mean four very different things.
+
+A note it reads before every chat (the prompt). A manual it looks things up in (retrieval). Or changing the model itself: rewriting the whole book (full fine-tuning) or writing on a clear sheet laid over it (LoRA).
+
+I made a video walking through all four with one small shoe shop and one question: the returns policy changes from 30 days to 14, what do you have to do? Along the way, my own test: the most thorough way to teach a model did the most damage.
+
+It's on the AGILabs YouTube channel:
+▶️ https://youtu.be/sR26XSbYJuY
+
+📖 My test, with every number: https://www.javieraguilar.ai/en/blog/forgetting-you-dont-measure
+
+#AI #LLMs #FineTuning #RAG #LoRA
