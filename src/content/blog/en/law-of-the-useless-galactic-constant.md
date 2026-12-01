@@ -1,7 +1,7 @@
 ---
 title: "The Law of the Useless Galactic Constant"
 description: "This autumn the exponential time hypothesis fell, forced Navier–Stokes blew up, the Riemann hypothesis was proved and a quantum attack appeared on the lattices behind post-quantum cryptography, and the world works exactly as before. I propose a law to explain it: a problem open long enough that touches the real world is resolved consistently with what we observe, or its inconsistency lives where nobody can observe it."
-pubDate: 2026-12-31
+pubDate: 2026-12-30
 tags: ["Mathematics", "Philosophy of Science", "AI"]
 lang: en
 translationKey: law-of-the-useless-galactic-constant

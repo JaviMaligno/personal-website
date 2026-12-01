@@ -1,7 +1,7 @@
 ---
 title: "La ley de la constante galáctica inservible"
 description: "Este otoño han caído la hipótesis del tiempo exponencial, Navier–Stokes en su versión forzada y la hipótesis de Riemann, y ha aparecido un ataque cuántico a los retículos de la criptografía post-cuántica; el mundo funciona exactamente igual. Propongo una ley para explicarlo: un problema abierto durante tiempo suficiente que afecta al mundo real se resuelve de forma coherente con lo observado, o su incoherencia vive donde no se puede observar."
-pubDate: 2026-12-31
+pubDate: 2026-12-30
 tags: ["Matemáticas", "Filosofía de la ciencia", "IA"]
 lang: es
 translationKey: law-of-the-useless-galactic-constant
