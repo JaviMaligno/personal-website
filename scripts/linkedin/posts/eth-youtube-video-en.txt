@@ -1,0 +1,10 @@
+On 26 October, OpenAI and Anthropic each published a Lean-checked algorithm that solves 3-SAT in subexponential time. That refutes the Exponential Time Hypothesis, a 27-year-old conjecture hundreds of papers rested on.
+
+I made a video on what the problem actually is (a dinner party with conditions), the wall every SAT algorithm since the 1980s runs into, how both papers got through it the same way, and why none of this settles P vs NP.
+
+It's on the AGILabs YouTube channel:
+▶️ https://youtu.be/946XUfcWChU
+
+📖 The article, with every source: https://www.javieraguilar.ai/en/blog/exponential-time-hypothesis-falls
+
+#AI #Mathematics #ComplexityTheory #Lean #OpenAI
