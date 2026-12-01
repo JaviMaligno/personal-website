@@ -1,0 +1,14 @@
+I made my agent's instructions three and a half times longer. The bill went down 41%.
+
+Prompt caching bills an identical prefix at a fraction, but only past a minimum size: 4,096 tokens on Claude Haiku 4.5. My short procedure (1,491 tokens) never cached. A realistic one (5,243 tokens: a field reference, exception rules, worked examples) cached on every step: $109 → $64 per thousand 50-step episodes, same score.
+
+Order matters as much as length. Putting a block that changes every step in front of the transcript, which is where the paper's own template puts it, cost 5.2x more than the same content behind it: $849 against $162, same score of 1.00.
+
+That's why tokens aren't the bill: with the short procedure, a 7.5x saving in tokens was 1.4x in money.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/when-the-fact-stops-being-true
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #LLMs #AIAgents
