@@ -81,6 +81,12 @@
       "branch": "blog/why-only-the-prefix-is-cached",
       "article": "src/content/blog/en/why-only-the-prefix-is-cached.md",
       "date": "2026-12-29"
+    },
+    {
+      "slug": "law-of-the-useless-galactic-constant",
+      "branch": "ccr-a90bae81-egs792",
+      "article": "src/content/blog/en/law-of-the-useless-galactic-constant.md",
+      "date": "2026-12-30"
     }
   ]
 }
