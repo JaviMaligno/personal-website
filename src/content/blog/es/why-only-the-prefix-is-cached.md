@@ -7,6 +7,10 @@ lang: es
 translationKey: why-only-the-prefix-is-cached
 heroImage: "/blog/why-only-the-prefix-is-cached.png"
 repoUrl: https://github.com/JaviMaligno/kv-cache-beyond-prefix
+linkedinImage: /blog/why-only-the-prefix-is-cached-fig-4.png
+linkedinLinks:
+  - label: "Where I measured the 41 % and the 5.2x"
+    url: https://www.javieraguilar.ai/en/blog/when-the-fact-stops-being-true
 ---
 
 <style>

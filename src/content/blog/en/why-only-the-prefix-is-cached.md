@@ -7,6 +7,10 @@ lang: en
 translationKey: why-only-the-prefix-is-cached
 heroImage: "/blog/why-only-the-prefix-is-cached.png"
 repoUrl: https://github.com/JaviMaligno/kv-cache-beyond-prefix
+linkedinImage: /blog/why-only-the-prefix-is-cached-fig-4.png
+linkedinLinks:
+  - label: "Where I measured the 41 % and the 5.2x"
+    url: https://www.javieraguilar.ai/en/blog/when-the-fact-stops-being-true
 linkedinSummary: |
   Prompt caching only discounts the part of your prompt that is identical from the very first token. Change one character near the top and everything after it is billed again. That rule looks arbitrary, and I wanted to know if it is.
 
