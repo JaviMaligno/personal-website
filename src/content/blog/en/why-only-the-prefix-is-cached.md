@@ -12,15 +12,15 @@ linkedinLinks:
   - label: "Where I measured the 41 % and the 5.2x"
     url: https://www.javieraguilar.ai/en/blog/when-the-fact-stops-being-true
 linkedinSummary: |
-  Prompt caching only discounts the part of your prompt that is identical from the very first token. Change one character near the top and everything after it is billed again. That rule looks arbitrary, and I wanted to know if it is.
+  Prompt caching only discounts the part of your prompt that is identical from the very first token. Change one character near the top and everything after it is billed again. It looks arbitrary. It isn't.
 
-  It isn't, and the reason is not the one I expected. Moving a cached passage to another position can be corrected exactly: it is one rotation per key. What can't be corrected is that every token's cached state already contains what that token read before it. A passage cached on its own never read the text that now sits in front of it.
+  What the cache stores isn't your text, it's the notes the model took while reading it. Two things go into those notes. One is each token's position, and that can be corrected exactly: it's a rotation. The other is what the token had already read before it, and that can't: a passage cached on its own never read what now sits in front of it.
 
-  I measured it on an open 3B model. Passages cached separately and pasted together lost 0.20 F1 on multi-hop questions; fixing their positions recovered nothing. Recomputing the 15 % of tokens that drift most recovered about half. On few-shot classification it was worse: accuracy fell from 0.86 to 0.24 with 32 examples, and caching each example behind the task instruction brought it back to 0.73.
+  I measured how much that costs on an open 3B model. On questions that combine several passages, pasting separately cached passages lost between a quarter and two fifths of the score, and fixing their position recovered nothing. On few-shot prompts it lost most of it: with 32 examples, accuracy went from 0.86 to 0.24.
 
-  So the prefix rule is the only reuse that gives you exactly the same output. Everything beyond it exists in research and in open-source serving, and it trades accuracy for speed, by an amount that depends on how much each piece needs to know what came before.
+  So the prefix rule isn't a limitation providers forgot to remove. It's the only reuse that gives you exactly the same output. Reuse beyond it exists, in research and in open-source serving, but it trades accuracy for speed, by an amount that depends on the task.
 
-  For anyone calling models through an API, the practical rule stays: what never changes goes first, and timestamps, IDs and the question go last.
+  If you call models through an API, the practical rule doesn't change: what never changes goes first; timestamps, IDs and the question go last.
 ---
 
 <style>
