@@ -2,6 +2,7 @@ import { uploadImageToLinkedIn, uploadVideoToLinkedIn, createLinkedInPost, parse
 import { existsSync, readFileSync, readdirSync, statSync } from 'fs';
 import { resolve } from 'path';
 import { findMedia } from './media.js';
+import { youtubeVideoId, downloadYoutubeThumbnail } from './youtube-thumbnail.js';
 
 /**
  * Standalone LinkedIn post publisher — supports text, image(s), video, and @-mentions
@@ -19,6 +20,7 @@ import { findMedia } from './media.js';
  *   2. Folder with the same name as the post: scripts/linkedin/posts/my-post/ → all images inside (natural sort)
  *   3. Numbered images at repo root: image-1.png, image-2.jpg, ... (numeric order)
  *   4. Single image at repo root: image.png/.jpg/... (legacy behavior)
+ *   5. None of the above and the text links a YouTube video → its thumbnail
  *
  * Mentions syntax inside the .txt:
  *   @[LangChain](urn:li:organization:25507109)     → company mention
@@ -89,8 +91,18 @@ Available posts:`);
     console.log('🏷️  No mentions detected\n');
   }
 
-  // Find media
-  const media = findMedia(basePath, postPath);
+  // Find media. Without media of its own, a post linking a YouTube video uses
+  // the video's thumbnail as its image (the API builds no link card).
+  let media = findMedia(basePath, postPath);
+  const youtubeId = media ? null : youtubeVideoId(POST_TEXT);
+  if (youtubeId) {
+    try {
+      const thumb = await downloadYoutubeThumbnail(youtubeId);
+      media = { type: 'image', paths: [thumb.path], source: `YouTube thumbnail (${thumb.url})` };
+    } catch (error) {
+      console.log(`⚠️  ${error.message}`);
+    }
+  }
   if (media) {
     if (media.type === 'video') {
       const sizeMB = (statSync(media.paths[0]).size / 1024 / 1024).toFixed(1);

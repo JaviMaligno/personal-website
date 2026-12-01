@@ -222,7 +222,9 @@ Use the API tooling in the repo, not browser automation, for posting:
   standalone `.txt` posts from `scripts/linkedin/posts/schedule.json` via
   `scripts/linkedin/post-standalone.js` (supports `--dry-run`, multi-image, mentions as
   `@[Name](urn:li:organization:ID)`, and media at the repo root: `video-linkedin.*` or
-  `image.png`). It uses the legacy v2 `ugcPosts` API.
+  `image.png`). It uses the legacy v2 `ugcPosts` API, which builds no link preview: a
+  post with no media of its own that links a YouTube video gets the video's thumbnail
+  as its image (`youtube-thumbnail.js`) — the video must be public by then.
   It can be dispatched by hand safely: a run that posts leaves a `linkedin-posted-<date>`
   artifact and later runs that day skip; an entry with `"posted": true` is never posted.
 - LinkedIn messaging/chat is not available through the API for independent apps; replies
