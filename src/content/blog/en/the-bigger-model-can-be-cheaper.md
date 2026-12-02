@@ -190,6 +190,12 @@ This is the [frontier](/en/blog/there-is-no-best-model) again. In these particul
 
 So "same acceptance standard" has to mean **the same tasks**, not the same average. If your work is a mix, the useful number is what it costs to get all of it done. If you plan to start with the cheaper model and fall back to the bigger one, measure the bigger one on the tasks the cheaper one fails, and count the failed first attempt in the bill.
 
+## A third option: give the small model a world model
+
+**Choosing between a bigger and a smaller model is not the only lever.** A world model is a model of the environment the agent can consult: what a command will print, what a move will lead to. In my [reproduction of DeepMind's code world models](/en/blog/verified-world-model-still-loses), a small model that writes the rules of a game as code and lets a classical search play on it beat the same model playing directly by wide margins, for about two dollars of API spend across all the runs. Terminals have world models too: in [an earlier experiment](/en/blog/forgetting-you-dont-measure) I trained a 0.5B model to predict what a shell command prints.
+
+**For terminal and coding agents there are promising results, but none yet in the terms of this article.** In [ECHO](https://arxiv.org/html/2605.24517), an 8B model trained to also predict the terminal's output matched a 14B model trained without it on Terminal-Bench 2.0, with 39% fewer generated tokens per passed task (at pass rates of about 5%). [SWE-World](https://aclanthology.org/2026.findings-emnlp.1937/) trained a 32B coding agent on a learned shell simulator and beat some 72B systems on SWE-bench Verified. I have not found a system with a world model on Terminal-Bench 4.0 that matches Opus's pass rate below its \$22 per pass, nor any of these studies reporting cost per accepted task in dollars. It is the comparison I would most like to see measured: whether a small model with a world model can get the bigger model's results at the smaller one's price.
+
 ## What to take from this
 
 - **Don't choose on the price list.** Per token, the bigger model always looks more expensive. Measure cost per accepted task on your own work, with your own acceptance check, harness and effort setting, including the failures.

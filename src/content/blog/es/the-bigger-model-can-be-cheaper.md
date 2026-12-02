@@ -177,6 +177,12 @@ Es otra vez la [frontera](/es/blog/there-is-no-best-model). En estas tandas conc
 
 Así que «el mismo criterio de aceptación» tiene que significar **las mismas tareas**, no la misma media. Si tu trabajo es una mezcla, el número útil es lo que cuesta sacarlo todo adelante. Si piensas empezar por el modelo barato y pasar al grande cuando falle, mide el grande sobre las tareas que falla el barato, y suma a la factura el primer intento fallido.
 
+## Una tercera vía: darle al modelo pequeño un world model
+
+**Elegir entre un modelo grande y uno pequeño no es la única palanca.** Un world model es un modelo del entorno que el agente puede consultar: qué va a imprimir un comando, adónde lleva una jugada. En mi [réplica de los code world models de DeepMind](/es/blog/verified-world-model-still-loses), un modelo pequeño que escribe las reglas de un juego como código y deja jugar sobre ellas a una búsqueda clásica ganaba con mucha ventaja al mismo modelo jugando directamente, por unos dos dólares de API en todas las tandas. Las terminales también tienen world models: en [un experimento anterior](/es/blog/forgetting-you-dont-measure) entrené un modelo de 0,5B para predecir lo que imprime un comando de shell.
+
+**En agentes de terminal y de código hay resultados prometedores, pero todavía ninguno en los términos de este artículo.** En [ECHO](https://arxiv.org/html/2605.24517), un modelo de 8B entrenado para predecir además la salida de la terminal igualó en Terminal-Bench 2.0 a un modelo de 14B entrenado sin ello, con un 39 % menos de tokens generados por tarea aceptada (con tasas de acierto en torno al 5 %). [SWE-World](https://aclanthology.org/2026.findings-emnlp.1937/) entrenó un agente de programación de 32B con un simulador de shell aprendido y superó a algunos sistemas de 72B en SWE-bench Verified. No he encontrado ningún sistema con world model en Terminal-Bench 4.0 que iguale el acierto de Opus por debajo de sus 22 \$ por acierto, ni ninguno de estos estudios que dé el coste por tarea aceptada en dólares. Es la comparación que más me gustaría ver medida: si un modelo pequeño con world model consigue los resultados del grande al precio del pequeño.
+
 ## Qué me llevo
 
 - **No elijas por la lista de precios.** Por token, el modelo grande siempre parece más caro. Mide el coste por tarea aceptada en tu propio trabajo, con tu comprobación de aceptación, tu agente y tu nivel de esfuerzo, contando los fallos.
