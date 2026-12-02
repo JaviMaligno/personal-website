@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "no-benchmaxing-found",
-      "branch": "blog/no-benchmaxing-found",
-      "article": "src/content/blog/en/no-benchmaxing-found.md",
-      "date": "2026-12-02"
-    },
-    {
       "slug": "more-than-one-way-to-prove-it",
       "branch": "blog/more-than-one-way-to-prove-it",
       "article": "src/content/blog/en/more-than-one-way-to-prove-it.md",
