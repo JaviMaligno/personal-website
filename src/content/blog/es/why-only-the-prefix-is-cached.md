@@ -194,6 +194,30 @@ La objeción obvia es que un modelo de 3B es flojo, y sus notas son bajas. Pero 
 
 Los ejemplos few-shot están escritos para leerse en secuencia: cada uno dice «aquí va otro como el anterior». Un ejemplo cacheado solo nunca vio a los demás, y pierde justo eso.
 
+## Intenté ir más allá del prefijo
+
+**Con la causa en la mano, probé seis formas de reutilizar más que el prefijo en el mismo modelo. Una funciona, dentro de una frontera que pude medir; cinco no.** Mismo montaje que arriba, con Qwen2.5-3B-Instruct; las tablas completas están en [los resultados del repo](https://github.com/JaviMaligno/kv-cache-beyond-prefix/blob/new-methods/RESULTS.md).
+
+**La que funciona es reutilizar la lectura vieja cuando cambia un bloque en mitad del prompt.** Es el caso real de la API: instrucciones, una cabecera con la fecha y un ID de petición, documentos, pregunta. La cabecera cambia en cada llamada, y hoy todo lo que va detrás se recalcula. Dejé las notas de los documentos tal como las había calculado la llamada anterior, cuando leyeron la cabecera vieja, y recalculé solo la cabecera nueva: el 0,5 % del contexto. A diferencia de los pasajes del experimento A, estos no se cachearon solos; habían leído casi el mismo texto que ahora tienen delante.
+
+**Con un cambio corto del que no depende nada, no costó nada que pudiera medir.** Con una cabecera de unos 30 tokens ajena a la pregunta, el F1 fue 0,450 frente a 0,451 del cálculo completo (169 preguntas de los dos benchmarks del experimento A), y la respuesta fue el mismo texto en el 98,8 % de ellas. Cuando la pregunta pedía el valor que había cambiado, la reutilización dio el valor nuevo en los 199 casos en que lo dio el cálculo completo, y el viejo no salió nunca. Seis cambios seguidos sin refrescar la caché no acumularon desviación.
+
+**Se debilita cuando el cambio crece, y se rompe cuando el texto posterior depende del bloque.** Sustituir un bloque ajeno de 200 u 800 tokens puesto delante de todos los documentos mantuvo el mismo texto solo en el 64 % y el 67 % de las respuestas, y con 800 tokens el F1 bajó 0,082 (intervalo del 95 % de −0,167 a −0,016, 45 preguntas). Después hice que los documentos dependieran del bloque: una línea que define un nombre en clave que ellos usan, o que dice cuál de las dos monedas de una factura cuenta. Con la lectura vieja reutilizada, salió la respuesta que correspondía a la línea vieja en 180 de 189 casos válidos (95 %); un caso es válido cuando el cálculo completo sigue la línea nueva y la caché vieja sin tocar, la vieja. Recalcular el 15 % de tokens que más se desvían, el arreglo que ayudaba en el experimento A, dejó todavía 158 de 189.
+
+**El mecanismo ya está publicado; lo que añado es la frontera.** [PIE](https://arxiv.org/abs/2407.03157) corrige las posiciones de las claves cacheadas tras una edición en mitad de un fichero de código, y [PatchKV](https://arxiv.org/abs/2609.26219) repara la caché que queda detrás de un bloque editado del prompt. Mi medida es dónde deja de ser seguro reutilizarla tal cual: sin coste medible con un cambio corto del que no depende nada, y la respuesta vieja el 95 % de las veces en esta prueba cuando algo sí depende.
+
+Las otras cinco, una línea cada una:
+
+| Qué probé | Qué pasó |
+|---|---|
+| Recalcular las capas altas de todos los tokens, en vez de algunos tokens en todas las capas | Al mismo coste (17 % del cálculo), F1 0,286 frente a 0,414 de recalcular el 15 % de los tokens sobre la misma caché: −0,128 [−0,197, −0,060] |
+| Guardar una corrección por cada pareja de pasajes y sumarlas | F1 0,001 frente a 0,507 del cálculo completo, en HotpotQA con 10 párrafos. Incluso con solo dos pasajes delante, en 12 casos de prueba, el error de la suma fue el 85 % del tamaño del efecto que debía reproducir, en las capas altas |
+| Cachear cada pasaje detrás de un párrafo genérico de relleno, para que haya leído algo | +0,019 de F1 [−0,023, +0,060] frente a cachearlo solo (308 preguntas) |
+| Dejar que cada token atienda solo a sus enlaces más fuertes, con una prueba de qué filas no toca un cambio | Sobrevive entre el 1 % y el 3 % del trabajo que hay detrás del cambio; solo se puede probar que una fila no cambia en las dos primeras capas |
+| Reconstruir la parte de cada capa que no es atención (el MLP) a partir de unas pocas neuronas | F1 0,06–0,10 frente a 0,51–0,55 sin ello |
+
+**Conclusión de esta parte: el único acierto y los cinco fallos se explican igual. Lo que decide es qué había leído cada trozo cacheado, y si eso sigue siendo lo que tiene delante.**
+
 ## Qué significa si llamas a modelos por API
 
 **La regla del prefijo no es una limitación que a los proveedores se les olvidó quitar. Es la única reutilización que te da la misma salida; todo lo que va más allá cambia precisión por velocidad, en una medida que depende de cuánto necesita cada pieza saber lo que va antes.**

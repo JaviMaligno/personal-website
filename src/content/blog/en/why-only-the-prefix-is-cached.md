@@ -204,6 +204,30 @@ The obvious objection is that a 3B model is weak, and its scores are indeed low.
 
 Few-shot examples are written to be read as a sequence: each one says "here is another like the last". An example cached alone never saw the others, and loses exactly that.
 
+## I tried to go beyond the prefix
+
+**With the cause in hand, I tried six ways of reusing more than the prefix on the same model. One works, inside a boundary I could measure; five do not.** Same setup as above, on Qwen2.5-3B-Instruct; the full tables are in [the repo's results](https://github.com/JaviMaligno/kv-cache-beyond-prefix/blob/new-methods/RESULTS.md).
+
+**The one that works is reusing the old reading when a block in the middle changes.** It is the real API case: instructions, a header with the date and a request ID, documents, question. The header changes on every call, and today everything behind it is recomputed. I kept the documents' notes exactly as the previous call had computed them, when they read the old header, and recomputed only the new header: 0.5 % of the context. Unlike the passages of experiment A, these were not cached alone; they had read almost the same text they now sit behind.
+
+**With a short edit that nothing depends on, it cost nothing I could measure.** With a header of about 30 tokens unrelated to the question, F1 was 0.450 against 0.451 for the full computation (169 questions from the two benchmarks of experiment A), and the answer was the same text in 98.8 % of them. When the question asked for the value that had changed, the reuse gave the new value in the 199 cases where the full computation did, and the old one never came out. Six edits in a row without refreshing the cache did not drift.
+
+**It weakens as the edit grows, and it breaks when later text depends on the block.** Replacing an unrelated block of 200 or 800 tokens placed before all the documents kept the same text in only 64 % and 67 % of the answers, and at 800 tokens F1 fell by 0.082 (95 % interval −0.167 to −0.016, 45 questions). Then I made the documents depend on the block: a line that defines a code name they use, or that says which of the two currencies on an invoice counts. With the old reading reused, the answer that went with the old line came out in 180 of 189 valid cases (95 %), a valid case being one where the full computation follows the new line and the untouched old cache the old one. Recomputing the 15 % of tokens that drift most, the fix that helped in experiment A, still left 158 of 189.
+
+**The mechanism is already published; what I add is the boundary.** [PIE](https://arxiv.org/abs/2407.03157) corrects the positions of the cached keys after an edit in the middle of a code file, and [PatchKV](https://arxiv.org/abs/2609.26219) repairs the cache behind an edited block of the prompt. My measurement is where reusing it as it is stops being safe: no measurable cost for a short edit nothing depends on, the old answer 95 % of the time in this test when something does.
+
+The other five, one line each:
+
+| What I tried | What happened |
+|---|---|
+| Recomputing the upper layers of every token, instead of some tokens at every layer | At the same cost (17 % of the computation), F1 0.286 against 0.414 for recomputing 15 % of the tokens on the same cache: −0.128 [−0.197, −0.060] |
+| Storing one correction per pair of passages and adding them up | F1 0.001 against 0.507 for the full computation, on HotpotQA with 10 paragraphs. Even with only two passages in front, in 12 test cases, the error of the sum was 85 % of the size of the effect it should reproduce, in the upper layers |
+| Caching each passage after a generic filler paragraph, so that it has read something | +0.019 F1 [−0.023, +0.060] over caching it alone (308 questions) |
+| Letting each token attend only to its strongest links, with a proof of which rows an edit leaves untouched | 1–3 % of the work behind the edit survives; rows can be proven untouched only in the first two layers |
+| Rebuilding the non-attention part of each layer (the MLP) from a few neurons | F1 0.06–0.10 against 0.51–0.55 without it |
+
+**Conclusion of this part: the one success and the five failures have the same explanation. What decides is what each cached piece had read, and whether that is still what sits in front of it.**
+
 ## What this means if you call models through an API
 
 **The prefix rule is not a limitation the providers forgot to remove. It is the only reuse that gives you the same output; everything beyond it trades accuracy for speed, by an amount that depends on how much each piece needs to know what came before it.**
