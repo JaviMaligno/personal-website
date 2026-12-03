@@ -1,7 +1,7 @@
 ---
 title: "Por qué el prompt caching solo guarda el principio"
 description: "Todas las APIs de LLM cachean solo un prefijo idéntico, y parece arbitrario. No lo es. Reutilicé pasajes cacheados fuera de su sitio en un modelo abierto: arreglar la posición sale gratis y no cambia nada; lo que cuesta precisión es lo que cada token cacheado ya había leído, y cuánto depende de la tarea."
-pubDate: 2026-12-29
+pubDate: 2026-12-03
 tags: ["IA", "LLM", "Prompt Caching", "Inferencia", "Investigación"]
 lang: es
 translationKey: why-only-the-prefix-is-cached

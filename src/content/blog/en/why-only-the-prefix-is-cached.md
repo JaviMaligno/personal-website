@@ -1,7 +1,7 @@
 ---
 title: "Why Prompt Caching Only Keeps the Beginning"
 description: "Every LLM API caches only an identical prefix, which looks arbitrary. It isn't. I reused cached passages out of position on an open model: fixing the position is free and changes nothing, what costs accuracy is what each cached token had already read, and how much depends on the task."
-pubDate: 2026-12-29
+pubDate: 2026-12-03
 tags: ["AI", "LLM", "Prompt Caching", "Inference", "Research"]
 lang: en
 translationKey: why-only-the-prefix-is-cached
