@@ -2,6 +2,22 @@
 
 Exact prompts used to generate blog hero images (via Codex `image_gen`), for reproducibility and iteration. Newest first.
 
+## post-quantum-warning-mathematics
+
+- **Article:** `src/content/blog/en/post-quantum-warning-mathematics.md`
+- **Image:** `public/blog/post-quantum-warning-mathematics.png`
+- **Generated:** 2026-12-03, built-in `image_gen`, resized to 1020 × 510.
+
+```text
+Create a 1020 × 510 pixel blog hero image in a wide 2:1 composition for “Change the Locks,” an article about migrating from RSA and elliptic-curve cryptography, machine-checked mathematics, and the separate challenge of upgrading cryptocurrency.
+
+Show one continuous locksmith’s workbench from a slightly elevated three-quarter view. A detached door-lock faceplate and a couple of neatly placed screws suggest a lock replacement in progress. On the left, two worn brass padlocks lie open with their shackles visibly released. Engrave “RSA” on one and “ECC” on the other, clearly legible. In the centre, make a sturdy, intact graphite-steel replacement lock the focal point. Through its enlarged keyhole, reveal a regular lattice of sharply defined glowing teal dots and one amber dot slightly off the grid. Set a key formed from small discrete dots on the bench in front of the lock.
+
+On the right, place a small off-white sheet with a few handwritten-looking formula lines and a faint, precise machine verification check mark. Beside it, stand a gold coin on its edge with its face angled towards the viewer. Give it a tiny keyhole, concentric engraved rings and a ridged rim. Keep the coin face free of lettering, currency symbols and logos, especially the letter B or the Bitcoin mark.
+
+Render the scene as a refined technical editorial bitmap illustration for a professional AI and developer blog. Use a dark graphite work surface, rich amber brass and gold, restrained teal light and off-white accents. Keep the composition clean and geometric with crisp edges, high contrast, subtle material texture and controlled shadows. Frame all the objects with breathing room inside the wide crop. The only readable lettering should be “RSA” and “ECC”. No people, hands, brand names, logos, headlines, text-heavy poster layout, purple gradient blobs or bokeh.
+```
+
 ## oracle-or-tool
 
 - **Article:** `src/content/blog/en/oracle-or-tool.md`
