@@ -27,23 +27,23 @@ Este artículo explica de dónde viene la preocupación, con las matemáticas co
 
 <figure class="pq-fig">
 <svg viewBox="0 0 600 130" role="img" aria-label="Cronología de diecisiete días: el 16 de noviembre Anthropic enseña sus resultados sobre retículos a un grupo de criptógrafos; el 30 de noviembre publica cuatro artículos y los revisores publican su valoración; el 2 de diciembre tres agencias de EE. UU. y ocho empresas piden acelerar el paso a la criptografía post-cuántica; el 3 de diciembre Bitcoin cae cerca de un 10 por ciento.">
-<line x1="75" y1="60" x2="525" y2="60" stroke="#64748b" stroke-width="2"/>
-<circle cx="75" cy="60" r="7" fill="#2dd4bf"/>
-<text x="75" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#5eead4">16 nov</text>
-<text x="75" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Resultados enseñados</text>
-<text x="75" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">a criptógrafos</text>
-<circle cx="225" cy="60" r="7" fill="#2dd4bf"/>
-<text x="225" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#5eead4">30 nov</text>
-<text x="225" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Cuatro artículos</text>
-<text x="225" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">revisores: «galáctico»</text>
+<line x1="70" y1="60" x2="535" y2="60" stroke="#64748b" stroke-width="2"/>
+<circle cx="70" cy="60" r="7" fill="#2dd4bf"/>
+<text x="70" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#5eead4">16 nov</text>
+<text x="70" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Resultados enseñados</text>
+<text x="70" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">a criptógrafos</text>
+<circle cx="205" cy="60" r="7" fill="#2dd4bf"/>
+<text x="205" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#5eead4">30 nov</text>
+<text x="205" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Cuatro artículos</text>
+<text x="205" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">revisores: «galáctico»</text>
 <circle cx="375" cy="60" r="7" fill="#f59e0b"/>
 <text x="375" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">2 dic</text>
-<text x="375" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Gobierno y ocho</text>
-<text x="375" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">empresas: migrad ya</text>
-<circle cx="525" cy="60" r="7" fill="#f59e0b"/>
-<text x="525" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">3 dic</text>
-<text x="525" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Bitcoin cae</text>
-<text x="525" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">cerca de un 10 %</text>
+<text x="375" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Gobierno y 8 empresas</text>
+<text x="375" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">piden migrar ya</text>
+<circle cx="535" cy="60" r="7" fill="#f59e0b"/>
+<text x="535" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#fbbf24">3 dic</text>
+<text x="535" y="92" text-anchor="middle" font-size="12" fill="#e2e8f0">Bitcoin cae</text>
+<text x="535" y="110" text-anchor="middle" font-size="12" fill="#94a3b8">cerca de un 10 %</text>
 </svg>
 <figcaption>Las matemáticas llevaban dos días publicadas cuando salieron los comunicados. El mercado reaccionó a los comunicados.</figcaption>
 </figure>
@@ -51,6 +51,10 @@ Este artículo explica de dónde viene la preocupación, con las matemáticas co
 El 16 de noviembre Anthropic enseñó en privado a un grupo de criptógrafos unos resultados sobre *retículos* (*lattices*), las matemáticas que hay debajo de los nuevos estándares de cifrado. El 30 de noviembre [los publicó](https://github.com/anthropics/formal-math/tree/main/lattices): cuatro artículos, con las demostraciones comprobadas por ordenador en [Lean](https://lean-lang.org/), un lenguaje para escribir demostraciones que una máquina puede verificar. El repositorio dice que los resultados «were discovered by an internal research Claude model», es decir, que los descubrió un modelo interno de investigación. Ese mismo día los criptógrafos, que firman como Cryptography Incident Review Group (CIRG), publicaron [su valoración](https://cirg.org/statements/1/).
 
 Dos días después llegó el comunicado del gobierno, firmado por la Oficina del Director Nacional de Ciberseguridad, la Agencia de Seguridad Nacional (NSA) y la agencia de ciberseguridad CISA. Es corto y no nombra ninguna empresa ni ningún artículo. Dice que los modelos de IA más avanzados han demostrado la capacidad de resolver algunos de los problemas más complejos y hasta ahora sin resolver de las matemáticas, que las empresas de IA han comunicado descubrimientos que afectan a la seguridad de parte de la criptografía en uso, y que esos avances no suponen una amenaza inmediata y generalizada para ella. Y a continuación pide a la industria y a la administración que se actualicen sin demora.
+
+El comunicado de las empresas son dos frases. Esto es todo, tal como lo publicó OpenAI:
+
+![Publicación de OpenAI en X con el comunicado conjunto de Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle sobre la transición a la criptografía post-cuántica, 3 de diciembre de 2026](/blog/post-quantum-warning-mathematics-openai-post.jpg)
 
 Fíjate en el motivo que da. La palabra «cuántico» aparece una sola vez, en el nombre de la transición que el gobierno ya tenía en marcha. La razón que se da para la prisa es que las máquinas ya hacen matemáticas.
 
@@ -62,15 +66,150 @@ El ejemplo clásico es la multiplicación. Dame dos números primos de 300 cifra
 
 El otro pilar son las [curvas elípticas](https://es.wikipedia.org/wiki/Criptograf%C3%ADa_de_curva_el%C3%ADptica). Ahí el sentido fácil es «sal de un punto de una curva y da un número secreto de pasos», y el difícil es «aquí tienes la salida y la llegada: ¿cuántos pasos han sido?». Hace el mismo trabajo que RSA con claves mucho más pequeñas, y por eso protege la mayoría de las conexiones web y todas las transacciones de Bitcoin.
 
-Lo incómodo está en «hasta donde se sabe». **Nadie ha demostrado que factorizar sea difícil**, ni que lo sea contar pasos en una curva. Una demostración así resolvería P frente a NP, la pregunta abierta más famosa de la informática, y no estamos ni cerca. Lo que tenemos es un tipo concreto de evidencia: gente muy buena ha atacado estos problemas durante décadas y no ha podido.
+<figure class="pq-fig">
+<svg viewBox="0 0 600 274" role="img" aria-label="Dos calles de sentido único. A la izquierda, RSA: multiplicar los primos 61 y 53 da 3233 en un paso, mientras que recuperar los dos primos a partir de 3233 obliga a buscar; con primos de 300 cifras la búsqueda duraría más que el universo. A la derecha, una curva elíptica: salir de un punto G y dar un número secreto de saltos por la curva es rápido, mientras que averiguar el número de saltos a partir de la salida y la llegada es la dirección difícil.">
+<text x="145" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">RSA: multiplicar</text>
+<rect x="40" y="52" width="60" height="38" rx="6" fill="#23232f" stroke="#2dd4bf"/><text x="70" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#5eead4">61</text>
+<rect x="125" y="52" width="60" height="38" rx="6" fill="#23232f" stroke="#2dd4bf"/><text x="155" y="77" text-anchor="middle" font-size="16" font-weight="700" fill="#5eead4">53</text>
+<text x="112" y="77" text-anchor="middle" font-size="16" fill="#94a3b8">×</text>
+<rect x="85" y="150" width="120" height="40" rx="6" fill="#23232f" stroke="#f59e0b"/><text x="145" y="176" text-anchor="middle" font-size="17" font-weight="700" fill="#fbbf24">3233</text>
+<line x1="105" y1="96" x2="105" y2="140" stroke="#2dd4bf" stroke-width="2.5"/><path d="M105 146 l-6 -11 h12 z" fill="#2dd4bf"/>
+<line x1="185" y1="144" x2="185" y2="102" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 4"/><path d="M185 96 l-6 11 h12 z" fill="#f59e0b"/>
+<text x="97" y="122" text-anchor="end" font-size="10.5" fill="#5eead4">fácil</text>
+<text x="195" y="122" font-size="10.5" fill="#fbbf24">difícil</text>
+<text x="145" y="212" text-anchor="middle" font-size="11" fill="#5eead4">fácil: una multiplicación</text>
+<text x="145" y="228" text-anchor="middle" font-size="11" fill="#fbbf24">difícil: ¿qué dos primos?</text>
+<text x="145" y="250" text-anchor="middle" font-size="10.5" fill="#94a3b8">con primos de 300 cifras,</text>
+<text x="145" y="264" text-anchor="middle" font-size="10.5" fill="#94a3b8">más que la edad del universo</text>
+<line x1="300" y1="40" x2="300" y2="262" stroke="rgba(255,255,255,0.1)"/>
+<text x="455" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#e2e8f0">Curva elíptica: saltar</text>
+<path d="M573.0 209.4 L571.9 208.6 L570.8 207.7 L569.6 206.9 L568.5 206.1 L567.4 205.3 L566.3 204.5 L565.1 203.6 L564.0 202.8 L562.9 202.0 L561.8 201.2 L560.6 200.4 L559.5 199.7 L558.4 198.9 L557.3 198.1 L556.1 197.3 L555.0 196.6 L553.9 195.8 L552.8 195.0 L551.6 194.3 L550.5 193.5 L549.4 192.8 L548.3 192.0 L547.1 191.3 L546.0 190.5 L544.9 189.8 L543.8 189.1 L542.6 188.4 L541.5 187.6 L540.4 186.9 L539.3 186.2 L538.1 185.5 L537.0 184.8 L535.9 184.1 L534.8 183.4 L533.6 182.8 L532.5 182.1 L531.4 181.4 L530.3 180.8 L529.1 180.1 L528.0 179.4 L526.9 178.8 L525.8 178.1 L524.6 177.5 L523.5 176.9 L522.4 176.2 L521.3 175.6 L520.1 175.0 L519.0 174.4 L517.9 173.8 L516.8 173.2 L515.6 172.6 L514.5 172.0 L513.4 171.4 L512.3 170.9 L511.1 170.3 L510.0 169.7 L508.9 169.2 L507.8 168.6 L506.6 168.1 L505.5 167.6 L504.4 167.0 L503.3 166.5 L502.1 166.0 L501.0 165.5 L499.9 165.0 L498.8 164.5 L497.6 164.0 L496.5 163.6 L495.4 163.1 L494.3 162.6 L493.1 162.2 L492.0 161.7 L490.9 161.3 L489.8 160.9 L488.6 160.5 L487.5 160.0 L486.4 159.6 L485.3 159.2 L484.1 158.9 L483.0 158.5 L481.9 158.1 L480.8 157.8 L479.6 157.4 L478.5 157.1 L477.4 156.7 L476.3 156.4 L475.1 156.1 L474.0 155.8 L472.9 155.5 L471.8 155.2 L470.6 154.9 L469.5 154.6 L468.4 154.4 L467.3 154.1 L466.1 153.9 L465.0 153.7 L463.9 153.4 L462.8 153.2 L461.6 153.0 L460.5 152.8 L459.4 152.6 L458.3 152.4 L457.1 152.3 L456.0 152.1 L454.9 152.0 L453.8 151.8 L452.6 151.7 L451.5 151.5 L450.4 151.4 L449.3 151.3 L448.1 151.2 L447.0 151.1 L445.9 151.0 L444.8 150.9 L443.6 150.8 L442.5 150.8 L441.4 150.7 L440.3 150.6 L439.1 150.6 L438.0 150.5 L436.9 150.5 L435.8 150.4 L434.6 150.4 L433.5 150.4 L432.4 150.3 L431.3 150.3 L430.1 150.3 L429.0 150.3 L427.9 150.3 L426.8 150.3 L425.6 150.2 L424.5 150.2 L423.4 150.2 L422.3 150.2 L421.1 150.2 L420.0 150.2 L418.9 150.2 L417.8 150.2 L416.6 150.2 L415.5 150.2 L414.4 150.2 L413.3 150.2 L412.1 150.2 L411.0 150.2 L409.9 150.2 L408.8 150.2 L407.6 150.2 L406.5 150.2 L405.4 150.2 L404.3 150.1 L403.1 150.1 L402.0 150.1 L400.9 150.1 L399.8 150.0 L398.6 150.0 L397.5 150.0 L396.4 149.9 L395.3 149.8 L394.1 149.8 L393.0 149.7 L391.9 149.6 L390.8 149.6 L389.6 149.5 L388.5 149.4 L387.4 149.3 L386.3 149.2 L385.1 149.0 L384.0 148.9 L382.9 148.8 L381.8 148.6 L380.6 148.5 L379.5 148.3 L378.4 148.1 L377.3 147.9 L376.1 147.7 L375.0 147.5 L373.9 147.2 L372.8 147.0 L371.6 146.7 L370.5 146.4 L369.4 146.1 L368.3 145.8 L367.1 145.4 L366.0 145.0 L364.9 144.6 L363.8 144.2 L362.6 143.8 L361.5 143.3 L360.4 142.8 L359.3 142.2 L358.1 141.6 L357.0 141.0 L355.9 140.3 L354.8 139.5 L353.6 138.7 L352.5 137.8 L351.4 136.8 L350.3 135.6 L349.1 134.3 L348.0 132.6 L346.9 130.4 L345.8 125.0 L345.8 125.0 L346.9 119.6 L348.0 117.4 L349.1 115.7 L350.3 114.4 L351.4 113.2 L352.5 112.2 L353.6 111.3 L354.8 110.5 L355.9 109.7 L357.0 109.0 L358.1 108.4 L359.3 107.8 L360.4 107.2 L361.5 106.7 L362.6 106.2 L363.8 105.8 L364.9 105.4 L366.0 105.0 L367.1 104.6 L368.3 104.2 L369.4 103.9 L370.5 103.6 L371.6 103.3 L372.8 103.0 L373.9 102.8 L375.0 102.5 L376.1 102.3 L377.3 102.1 L378.4 101.9 L379.5 101.7 L380.6 101.5 L381.8 101.4 L382.9 101.2 L384.0 101.1 L385.1 101.0 L386.3 100.8 L387.4 100.7 L388.5 100.6 L389.6 100.5 L390.8 100.4 L391.9 100.4 L393.0 100.3 L394.1 100.2 L395.3 100.2 L396.4 100.1 L397.5 100.0 L398.6 100.0 L399.8 100.0 L400.9 99.9 L402.0 99.9 L403.1 99.9 L404.3 99.9 L405.4 99.8 L406.5 99.8 L407.6 99.8 L408.8 99.8 L409.9 99.8 L411.0 99.8 L412.1 99.8 L413.3 99.8 L414.4 99.8 L415.5 99.8 L416.6 99.8 L417.8 99.8 L418.9 99.8 L420.0 99.8 L421.1 99.8 L422.3 99.8 L423.4 99.8 L424.5 99.8 L425.6 99.8 L426.8 99.7 L427.9 99.7 L429.0 99.7 L430.1 99.7 L431.3 99.7 L432.4 99.7 L433.5 99.6 L434.6 99.6 L435.8 99.6 L436.9 99.5 L438.0 99.5 L439.1 99.4 L440.3 99.4 L441.4 99.3 L442.5 99.2 L443.6 99.2 L444.8 99.1 L445.9 99.0 L447.0 98.9 L448.1 98.8 L449.3 98.7 L450.4 98.6 L451.5 98.5 L452.6 98.3 L453.8 98.2 L454.9 98.0 L456.0 97.9 L457.1 97.7 L458.3 97.6 L459.4 97.4 L460.5 97.2 L461.6 97.0 L462.8 96.8 L463.9 96.6 L465.0 96.3 L466.1 96.1 L467.3 95.9 L468.4 95.6 L469.5 95.4 L470.6 95.1 L471.8 94.8 L472.9 94.5 L474.0 94.2 L475.1 93.9 L476.3 93.6 L477.4 93.3 L478.5 92.9 L479.6 92.6 L480.8 92.2 L481.9 91.9 L483.0 91.5 L484.1 91.1 L485.3 90.8 L486.4 90.4 L487.5 90.0 L488.6 89.5 L489.8 89.1 L490.9 88.7 L492.0 88.3 L493.1 87.8 L494.3 87.4 L495.4 86.9 L496.5 86.4 L497.6 86.0 L498.8 85.5 L499.9 85.0 L501.0 84.5 L502.1 84.0 L503.3 83.5 L504.4 83.0 L505.5 82.4 L506.6 81.9 L507.8 81.4 L508.9 80.8 L510.0 80.3 L511.1 79.7 L512.3 79.1 L513.4 78.6 L514.5 78.0 L515.6 77.4 L516.8 76.8 L517.9 76.2 L519.0 75.6 L520.1 75.0 L521.3 74.4 L522.4 73.8 L523.5 73.1 L524.6 72.5 L525.8 71.9 L526.9 71.2 L528.0 70.6 L529.1 69.9 L530.3 69.2 L531.4 68.6 L532.5 67.9 L533.6 67.2 L534.8 66.6 L535.9 65.9 L537.0 65.2 L538.1 64.5 L539.3 63.8 L540.4 63.1 L541.5 62.4 L542.6 61.6 L543.8 60.9 L544.9 60.2 L546.0 59.5 L547.1 58.7 L548.3 58.0 L549.4 57.2 L550.5 56.5 L551.6 55.7 L552.8 55.0 L553.9 54.2 L555.0 53.4 L556.1 52.7 L557.3 51.9 L558.4 51.1 L559.5 50.3 L560.6 49.6 L561.8 48.8 L562.9 48.0 L564.0 47.2 L565.1 46.4 L566.3 45.5 L567.4 44.7 L568.5 43.9 L569.6 43.1 L570.8 42.3 L571.9 41.4 L573.0 40.6" fill="none" stroke="#64748b" stroke-width="2"/>
+<line x1="357.5" y1="108.8" x2="420.3" y2="99.8" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+<line x1="420.3" y1="99.8" x2="486.6" y2="159.7" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+<line x1="486.6" y1="159.7" x2="498.8" y2="85.5" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+<line x1="498.8" y1="85.5" x2="411.9" y2="150.2" stroke="#2dd4bf" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
+<circle cx="357.5" cy="108.8" r="5" fill="#2dd4bf"/>
+<text x="365.5" y="101.8" font-size="11.5" font-weight="700" fill="#5eead4" stroke="#1a1a24" stroke-width="3.5" paint-order="stroke">G</text>
+<circle cx="420.3" cy="99.8" r="5" fill="#2dd4bf"/>
+<text x="428.3" y="92.8" font-size="11.5" font-weight="700" fill="#5eead4" stroke="#1a1a24" stroke-width="3.5" paint-order="stroke"></text>
+<circle cx="486.6" cy="159.7" r="5" fill="#2dd4bf"/>
+<text x="494.6" y="152.7" font-size="11.5" font-weight="700" fill="#5eead4" stroke="#1a1a24" stroke-width="3.5" paint-order="stroke"></text>
+<circle cx="498.8" cy="85.5" r="5" fill="#2dd4bf"/>
+<text x="506.8" y="78.5" font-size="11.5" font-weight="700" fill="#5eead4" stroke="#1a1a24" stroke-width="3.5" paint-order="stroke"></text>
+<circle cx="411.9" cy="150.2" r="5" fill="#f59e0b"/>
+<text x="419.9" y="143.2" font-size="11.5" font-weight="700" fill="#fbbf24" stroke="#1a1a24" stroke-width="3.5" paint-order="stroke">kG</text>
+<text x="455" y="234" text-anchor="middle" font-size="11" fill="#5eead4">fácil: sal de G y da k saltos</text>
+<text x="455" y="250" text-anchor="middle" font-size="11" fill="#fbbf24">difícil: dados G y la llegada, halla k</text>
+</svg>
+<figcaption>Las dos cerraduras de uso diario. Cada una es un cálculo rápido hacia delante y, hasta donde se sabe, imposible hacia atrás. La curva dibujada tiene la forma de la de Bitcoin, y² = x³ + 7; la real vive sobre números enteros y parece una nube de puntos.</figcaption>
+</figure>
+
+Lo incómodo está en «hasta donde se sabe». **Nadie ha demostrado que factorizar sea difícil**, ni que lo sea contar pasos en una curva. Una demostración así resolvería [P frente a NP](https://es.wikipedia.org/wiki/Clases_de_complejidad_P_y_NP), la pregunta abierta más famosa de la informática, y no estamos ni cerca. Lo que tenemos es un tipo concreto de evidencia: gente muy buena ha atacado estos problemas durante décadas y no ha podido.
 
 Esa evidencia se puede evaporar. En octubre escribí sobre [la hipótesis del tiempo exponencial](/es/blog/exponential-time-hypothesis-falls), una suposición de 27 años sobre la que se habían construido cientos de resultados y que cayó dos veces en un día ante algoritmos encontrados con IA. La criptografía vive de suposiciones de esa misma clase.
 
 ## La primera grieta: un ordenador cuántico, en 1994
 
-**Para RSA y las curvas elípticas la mala noticia tiene treinta años.** En 1994 Peter Shor encontró [un algoritmo](https://es.wikipedia.org/wiki/Algoritmo_de_Shor) que resuelve los dos problemas con rapidez en un ordenador cuántico.
+**Para RSA y las curvas elípticas la mala noticia tiene treinta años.** En 1994 Peter Shor encontró [un algoritmo](https://es.wikipedia.org/wiki/Algoritmo_de_Shor) que resuelve los dos problemas con rapidez en un [ordenador cuántico](https://es.wikipedia.org/wiki/Computaci%C3%B3n_cu%C3%A1ntica).
 
 La idea cabe en un párrafo. Toma un número $a$ y mira sus potencias, $a, a^2, a^3, \dots$, quedándote solo con el resto de dividir entre el número $N$ que quieres factorizar. Los restos acaban repitiéndose, en un ciclo. La longitud de ese ciclo delata los factores de $N$. Hallarla con un ordenador corriente es tan difícil como factorizar. Un ordenador cuántico puede poner todas las potencias en superposición a la vez y hacerlas interferir de modo que lo que sobreviva sea la longitud del ciclo, igual que un prisma separa una nota del ruido. Contar pasos en una curva elíptica esconde un ciclo del mismo tipo, así que el mismo algoritmo la rompe.
+
+El ejemplo más pequeño enseña el mecanismo entero. Para factorizar 15, toma las potencias de 7: sus restos son 1, 7, 4, 13 y vuelven a empezar.
+
+<figure class="pq-fig">
+<svg viewBox="0 0 600 288" role="img" aria-label="Cómo encuentra un ciclo el algoritmo de Shor. Arriba: los restos de las potencias de 7 al dividir entre 15 son 1, 7, 4, 13 y se repiten, un ciclo de longitud 4. Abajo: tras la interferencia cuántica, los únicos resultados con alguna probabilidad son los que están igual de espaciados, 0, 4, 8 y 12 de 16, y ese espaciado revela la longitud del ciclo.">
+<text x="300" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">potencias de 7, resto al dividir entre 15</text>
+<rect x="56" y="106.8" width="20" height="5.2" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="66" y="102.8" text-anchor="middle" font-size="10" fill="#e2e8f0">1</text>
+<text x="66" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">0</text>
+<rect x="85" y="75.6" width="20" height="36.4" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="95" y="71.6" text-anchor="middle" font-size="10" fill="#e2e8f0">7</text>
+<text x="95" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">1</text>
+<rect x="114" y="91.2" width="20" height="20.8" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="124" y="87.2" text-anchor="middle" font-size="10" fill="#e2e8f0">4</text>
+<text x="124" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">2</text>
+<rect x="143" y="44.4" width="20" height="67.6" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="153" y="40.4" text-anchor="middle" font-size="10" fill="#e2e8f0">13</text>
+<text x="153" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">3</text>
+<rect x="172" y="106.8" width="20" height="5.2" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="182" y="102.8" text-anchor="middle" font-size="10" fill="#e2e8f0">1</text>
+<text x="182" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">4</text>
+<rect x="201" y="75.6" width="20" height="36.4" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="211" y="71.6" text-anchor="middle" font-size="10" fill="#e2e8f0">7</text>
+<text x="211" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">5</text>
+<rect x="230" y="91.2" width="20" height="20.8" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="240" y="87.2" text-anchor="middle" font-size="10" fill="#e2e8f0">4</text>
+<text x="240" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">6</text>
+<rect x="259" y="44.4" width="20" height="67.6" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="269" y="40.4" text-anchor="middle" font-size="10" fill="#e2e8f0">13</text>
+<text x="269" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">7</text>
+<rect x="288" y="106.8" width="20" height="5.2" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="298" y="102.8" text-anchor="middle" font-size="10" fill="#e2e8f0">1</text>
+<text x="298" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">8</text>
+<rect x="317" y="75.6" width="20" height="36.4" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="327" y="71.6" text-anchor="middle" font-size="10" fill="#e2e8f0">7</text>
+<text x="327" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">9</text>
+<rect x="346" y="91.2" width="20" height="20.8" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="356" y="87.2" text-anchor="middle" font-size="10" fill="#e2e8f0">4</text>
+<text x="356" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">10</text>
+<rect x="375" y="44.4" width="20" height="67.6" rx="2" fill="#2dd4bf" opacity="0.95"/>
+<text x="385" y="40.4" text-anchor="middle" font-size="10" fill="#e2e8f0">13</text>
+<text x="385" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">11</text>
+<rect x="404" y="106.8" width="20" height="5.2" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="414" y="102.8" text-anchor="middle" font-size="10" fill="#e2e8f0">1</text>
+<text x="414" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">12</text>
+<rect x="433" y="75.6" width="20" height="36.4" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="443" y="71.6" text-anchor="middle" font-size="10" fill="#e2e8f0">7</text>
+<text x="443" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">13</text>
+<rect x="462" y="91.2" width="20" height="20.8" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="472" y="87.2" text-anchor="middle" font-size="10" fill="#e2e8f0">4</text>
+<text x="472" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">14</text>
+<rect x="491" y="44.4" width="20" height="67.6" rx="2" fill="#5eead4" opacity="0.55"/>
+<text x="501" y="40.4" text-anchor="middle" font-size="10" fill="#e2e8f0">13</text>
+<text x="501" y="126" text-anchor="middle" font-size="9.5" fill="#64748b">15</text>
+<path d="M56 136 v6 h105 v-6" fill="none" stroke="#fbbf24" stroke-width="1.2"/>
+<text x="108.5" y="156" text-anchor="middle" font-size="11" fill="#fbbf24">ciclo de longitud 4</text>
+<text x="524" y="126" font-size="9.5" fill="#64748b">exponente</text>
+<text x="300" y="184" text-anchor="middle" font-size="13" font-weight="700" fill="#e2e8f0">lo que mide el ordenador cuántico tras la interferencia</text>
+<line x1="50" y1="262" x2="520" y2="262" stroke="#64748b"/>
+<rect x="60" y="214" width="12" height="48" rx="2" fill="#f59e0b"/>
+<text x="66" y="276" text-anchor="middle" font-size="9.5" fill="#fbbf24">0</text>
+<rect x="89" y="260" width="12" height="2" fill="#64748b"/>
+<text x="95" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">1</text>
+<rect x="118" y="260" width="12" height="2" fill="#64748b"/>
+<text x="124" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">2</text>
+<rect x="147" y="260" width="12" height="2" fill="#64748b"/>
+<text x="153" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">3</text>
+<rect x="176" y="214" width="12" height="48" rx="2" fill="#f59e0b"/>
+<text x="182" y="276" text-anchor="middle" font-size="9.5" fill="#fbbf24">4</text>
+<rect x="205" y="260" width="12" height="2" fill="#64748b"/>
+<text x="211" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">5</text>
+<rect x="234" y="260" width="12" height="2" fill="#64748b"/>
+<text x="240" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">6</text>
+<rect x="263" y="260" width="12" height="2" fill="#64748b"/>
+<text x="269" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">7</text>
+<rect x="292" y="214" width="12" height="48" rx="2" fill="#f59e0b"/>
+<text x="298" y="276" text-anchor="middle" font-size="9.5" fill="#fbbf24">8</text>
+<rect x="321" y="260" width="12" height="2" fill="#64748b"/>
+<text x="327" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">9</text>
+<rect x="350" y="260" width="12" height="2" fill="#64748b"/>
+<text x="356" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">10</text>
+<rect x="379" y="260" width="12" height="2" fill="#64748b"/>
+<text x="385" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">11</text>
+<rect x="408" y="214" width="12" height="48" rx="2" fill="#f59e0b"/>
+<text x="414" y="276" text-anchor="middle" font-size="9.5" fill="#fbbf24">12</text>
+<rect x="437" y="260" width="12" height="2" fill="#64748b"/>
+<text x="443" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">13</text>
+<rect x="466" y="260" width="12" height="2" fill="#64748b"/>
+<text x="472" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">14</text>
+<rect x="495" y="260" width="12" height="2" fill="#64748b"/>
+<text x="501" y="276" text-anchor="middle" font-size="9.5" fill="#64748b">15</text>
+<path d="M66 204 h116" fill="none" stroke="#fbbf24" stroke-width="1.2"/><path d="M66 200 v8 M182 200 v8" stroke="#fbbf24" stroke-width="1.2"/>
+<text x="192" y="208" font-size="11" fill="#fbbf24">el espaciado da el ciclo</text>
+<text x="524" y="276" font-size="9.5" fill="#64748b">resultado</text>
+</svg>
+<figcaption>Factorizar 15 a la manera cuántica. Los restos se repiten cada 4 pasos; la interferencia cancela todos los resultados salvo los que están igual de espaciados, y su espaciado delata el 4. Después, 7² − 1 = 48 y 7² + 1 = 50 comparten con 15 los factores 3 y 5.</figcaption>
+</figure>
 
 Ninguna máquina que se haya enseñado puede ejecutar el algoritmo de Shor a los tamaños que importan. Pero un secreto no hace falta leerlo hoy para perderlo: un adversario puede grabar ahora el tráfico cifrado y descifrarlo cuando exista la máquina. Los criptógrafos lo llaman [*harvest now, decrypt later*](https://en.wikipedia.org/wiki/Harvest_now,_decrypt_later), cosechar ahora y descifrar después.
 
@@ -304,7 +443,7 @@ Además, es el segundo resultado de este tipo en cinco meses. En julio Anthropic
 <figcaption>La lista por niveles que publicó <a href="https://x.com/dummerspast39/status/2126004567640789114">Binkg en X</a> el 26 de noviembre, redibujada, con mis marcas de lo ocurrido desde septiembre. Los resultados han ido subiendo por la tabla.</figcaption>
 </figure>
 
-Léela desde abajo. El nivel más bajo son los acertijos famosos cuya solución no cambiaría nada fuera de las matemáticas («Numberphile sube un vídeo», por el canal de YouTube). Encima, los problemas del Milenio, los del millón de dólares. Después los resultados que obligan a reescribir los libros de texto, luego las cerraduras que nadie usa, luego el nivel que la tabla llama «el arreglo cuántico está roto», y arriba del todo las cerraduras sobre las que funciona todo.
+Léela desde abajo. El nivel más bajo son los acertijos famosos cuya solución no cambiaría nada fuera de las matemáticas («Numberphile sube un vídeo», por [el canal de YouTube](https://www.youtube.com/@numberphile)). Encima, los problemas del Milenio, los del millón de dólares. Después los resultados que obligan a reescribir los libros de texto, luego las cerraduras que nadie usa, luego el nivel que la tabla llama «el arreglo cuántico está roto», y arriba del todo las cerraduras sobre las que funciona todo.
 
 Ahora marca lo que ha pasado desde septiembre. Escribí sobre [Navier–Stokes](/es/blog/navier-stokes-blows-up) y sobre [la hipótesis de Riemann](/es/blog/riemann-hypothesis-proof), los dos en la fila del millón de dólares, y sobre la hipótesis del tiempo exponencial, en la fila de los libros de texto. HAWK, abollado en julio, está en «cerraduras que nadie usa». Y los retículos están en «el arreglo cuántico está roto», la fila a la que llegaron los artículos del 30 de noviembre, con un ataque que es real y está a una distancia galáctica de romper nada.
 
@@ -355,7 +494,7 @@ Pero la caída apuntaba a algo cierto. La cerradura de Bitcoin es de las viejas,
 <figcaption>«Expuesto por diseño» son las monedas más antiguas, que publicaban la clave tal cual, y Taproot. «Expuesto por uso» es la reutilización de direcciones: un gasto anterior ya reveló la clave. Fuente: Glassnode, mayo de 2026.</figcaption>
 </figure>
 
-**Nadie puede cambiar la cerradura por ti.** Un banco rota sus claves en un fin de semana. En una cadena de bloques cada dueño tiene que mover sus propias monedas con su propia clave, y las monedas de quien ha muerto, o perdió la clave, o es Satoshi Nakamoto, no se pueden mover.
+**Nadie puede cambiar la cerradura por ti.** Un banco rota sus claves en un fin de semana. En una cadena de bloques cada dueño tiene que mover sus propias monedas con su propia clave, y las monedas de quien ha muerto, o perdió la clave, o es [Satoshi Nakamoto](https://es.wikipedia.org/wiki/Satoshi_Nakamoto), el creador desaparecido de Bitcoin, no se pueden mover.
 
 ## Qué tendrían que cambiar las criptomonedas
 
