@@ -6,6 +6,7 @@ tags: ["AI", "Mathematics", "Cryptography", "Quantum Computing", "Bitcoin", "Ant
 lang: en
 translationKey: post-quantum-warning-mathematics
 heroImage: "/blog/post-quantum-warning-mathematics.png"
+linkedinImage: "/blog/post-quantum-warning-mathematics-linkedin.png"
 linkedinLinks:
   - label: "Anthropic's four lattice papers and Lean proofs"
     url: "https://github.com/anthropics/formal-math/tree/main/lattices"

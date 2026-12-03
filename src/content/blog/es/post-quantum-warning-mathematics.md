@@ -6,6 +6,7 @@ tags: ["IA", "Matemáticas", "Criptografía", "Computación cuántica", "Bitcoin
 lang: es
 translationKey: post-quantum-warning-mathematics
 heroImage: "/blog/post-quantum-warning-mathematics.png"
+linkedinImage: "/blog/post-quantum-warning-mathematics-linkedin.png"
 ---
 
 El miércoles 2 de diciembre tres agencias de Estados Unidos publicaron un [comunicado conjunto](https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities) sobre criptografía, y a las pocas horas ocho empresas respondieron con [otro](https://www.anthropic.com/news/joint-statement-post-quantum-cryptography), que solo en [la publicación de OpenAI](https://x.com/OpenAI/status/2128337212819357795) se ha visto cuatro millones de veces: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle pedían a las organizaciones pasar a la *criptografía post-cuántica*, el cifrado diseñado para resistir a los ordenadores cuánticos, y «acelerar la migración cuanto antes». El jueves por la mañana Bitcoin había perdido cerca de una décima parte de su valor.

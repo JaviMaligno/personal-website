@@ -29,6 +29,12 @@
   ],
   "articles": [
     {
+      "slug": "post-quantum-warning-mathematics",
+      "branch": "blog/post-quantum-warning-mathematics",
+      "article": "src/content/blog/en/post-quantum-warning-mathematics.md",
+      "date": "2026-12-04"
+    },
+    {
       "slug": "more-than-one-way-to-prove-it",
       "branch": "blog/more-than-one-way-to-prove-it",
       "article": "src/content/blog/en/more-than-one-way-to-prove-it.md",
