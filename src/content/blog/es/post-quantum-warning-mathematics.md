@@ -18,6 +18,7 @@ Este artículo explica de dónde viene la preocupación, con las matemáticas co
 .pq-fig{background:#1a1a24;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;padding:1.25rem 1.25rem .5rem;margin:2rem 0}
 .pq-fig svg{display:block;width:100%;height:auto;font-family:'Inter',-apple-system,system-ui,sans-serif}
 .pq-fig figcaption{color:#94a3b8;font-size:.85rem;margin:.9rem .25rem;text-align:center;line-height:1.55}
+@media (max-width:640px){.pq-fig{overflow-x:auto;padding:1rem .75rem .25rem}.pq-fig svg{min-width:540px}}
 </style>
 
 ## Qué se dijo exactamente
