@@ -344,7 +344,7 @@ I should be honest about what the public record does not explain. Cloudflare's c
 
 ## Bitcoin: a different lock, the same deadline
 
-**Bitcoin fell [about 10% in a day](https://finance.yahoo.com/markets/crypto/articles/bitcoin-plunges-10-nsa-big-103011116.html), to around \$53,500, with a low near \$50,800, its lowest level since August 2024.** Ether lost about 8%.
+**Bitcoin fell [about 10% in a day](https://finance.yahoo.com/markets/crypto/articles/bitcoin-plunges-10-nsa-big-103011116.html), to around 53,500 dollars, with a low near 50,800, its lowest level since August 2024.** Ether lost about 8%.
 
 The lattice papers have nothing to do with it. Bitcoin uses no lattices: it signs transactions with elliptic curves (a curve called [secp256k1](https://en.bitcoin.it/wiki/Secp256k1)) and protects addresses with the hash function SHA-256. The cryptographer Nadim Kobeissi pointed out that the result does not concern RSA and does not affect Bitcoin or Ethereum as they are deployed today.
 
