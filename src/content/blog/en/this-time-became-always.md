@@ -1,6 +1,6 @@
 ---
 title: "\"This Time\" Became \"Always\""
-description: "The memory I correct most often in my agents isn't stale: it was never true at the size it was written. A specific case or a condition turns into an absolute rule. A new paper measures the same thing — 93% of 599 agent notes came out broader than what the user said — and the fix it points to isn't better rules but keeping the scope each rule was born in."
+description: "The memory I correct most often in my agents isn't stale: it was never true at the size it was written. A specific case or a condition turns into an absolute rule. A new paper measures the same thing: 93% of 599 agent notes came out broader than what the user said. The fix it points to is keeping the scope each rule was born in. For most of what agents remember, I'd go further: take it out of memory."
 pubDate: 2026-12-26
 tags: ["Agents", "Memory", "Context", "AI Safety"]
 lang: en
@@ -17,14 +17,14 @@ linkedinSummary: |
 
   That example is from The Memory Trap, a paper from Princeton and Anthropic: 93% of 599 notes agents wrote about their users were broader than the instruction they came from. No attacker, no false memory: an accurate record that lost its conditions.
 
-  It's the correction I make most often to my own agents' memories. One case becomes "always", one condition becomes "never". In the article: where it breaks (when writing the note and when reading it), why reading the note isn't enough to catch it, and what I changed in how memories get saved.
+  It's the correction I make most often to my own agents' memories. One case becomes "always", one condition becomes "never". In the article: where it breaks (when writing the note and when reading it), why reading the note isn't enough to catch it, and why most of it belongs in a document every agent reads, not in memory.
 ---
 
 [In September I audited the memories my agent keeps](/en/blog/the-memory-that-was-true) and found three that were stale: true when written, and expired on their own because the work moved on. That is one way a memory fails. It isn't the one I correct most often.
 
 The one I correct most often was never true at the size it was written. Something happens once, in a specific case or under a specific condition, and the memory comes out as a rule: *always*, *never*, *whenever*. The case was real. The rule is bigger than the case.
 
-[[PENDING — Javier: your opening example, in three parts: what you said or what happened, what the agent saved, how you corrected it. One real memory.]]
+[[PENDING — Javier: one or two real memories you corrected: what happened, what the agent saved, how you changed it.]]
 
 I had always taken this as a quirk to fix by hand. A paper published in November measures it, gives it a name, and shows it isn't a quirk.
 
@@ -64,10 +64,6 @@ There, the more obedient the model, the worse the rule worked. The paper has a r
 
 The difference from a skill is who writes the rule. In a skill I write it, and I can be careful. In a memory the agent writes it at the end of the session, in one go, from one case.
 
-## What I correct, and how
-
-[[PENDING — Javier: two or three more of your real cases, same format (what happened → what it saved → what you changed). If you remember whether it failed at write time (the note was already absolute) or at read time (the note was fine and the agent over-applied it), say so: that's the paper's distinction.]]
-
 ## Correcting by hand is the symptom
 
 **In the previous article I wrote that if manual corrections become frequent, what needs fixing is how things get saved, not building a more comfortable way to delete.** I'm now in exactly that situation, so I'll apply it to myself.
@@ -78,13 +74,26 @@ They add two more that I find useful outside a lab. That a remembered preference
 
 That last one connects with something I already had working without having seen it this way. The [production memory of my DevOps bot](/en/blog/the-memory-that-was-true) doesn't accept a new fact as true: it enters as a candidate and is promoted only when the bot reaches it again, independently, in a later investigation. I built that against unsupervised writing. It's also a guard against overgeneralizing: **one case is one data point, and a rule needs more than one**. A memory born from one case should say so, and should only become general when the case repeats.
 
-[[PENDING — Javier: what you've changed or will change in how your agents save memories (e.g. an instruction to record the case and the condition, banning "always/never" without the case behind them...). If you haven't changed anything yet, this paragraph becomes what you're going to try.]]
+## Most of it shouldn't be in memory
+
+**The friend who sent me the paper doesn't correct their agents' memories: they avoid them.** They prefer to start things, and sometimes to resume them, with the agent's head blank, uncontaminated. As in life: someone new, or a second opinion, brings things the person who was already there no longer sees.
+
+My answer was that keeping a record is fine, but almost always better outside the memory, except maybe for things left half-done. Because it's easy to get used to the agent doing something well in one session thanks to its memory, and then you open that work somewhere else, or want to hand it to another session, and it doesn't work the same.
+
+They had taken it further than I had. Important project information, references and documentation go in markdown files; issue tracking, in a self-hosted tracker reachable from all their machines. The agent doesn't have to memorise anything: whichever computer they come in from, from the phone, with whichever agent, everything is at hand. What they don't want is for the agent to drag habits from previous sessions, but to work on **truths written explicitly** in the documentation or the tracker. That way it doesn't depend on what each lab ships or stops shipping, and they can put different models and harnesses to argue with each other starting from exactly the same truths.
+
+Put next to the paper, it's the same failure seen from two sides. Memory changes the agent's behaviour **without that change being visible where the work lives**. The paper measures what happens when the change goes too far: a permission from one case becomes a general one. What I described is what happens when it stays behind: the behaviour you were relying on doesn't travel with the work. In both cases what's missing is the same thing — a place where anyone, person or agent, can read what the agent is going on.
+
+**Taking it out of memory doesn't cure overgeneralization on its own**, and it's worth saying because it's the obvious objection. A rule in a markdown file written from one case is exactly the rule from [A Role, Not a Rule](/en/blog/a-role-not-a-rule): it lived in a file, I wrote it myself, and it still ate the number. And the paper finds agents overgeneralizing even from a raw transcript, with no note in between. What externalising buys is something else: the rule is written on purpose, by someone, in one place, versioned, and every agent reads the same one. When it turns out to be too broad, you see it and fix it once, instead of discovering it session by session in a memory each agent wrote on its own. The scope still has to be written; externalising makes it possible to review it.
+
+What's left for memory, then, is what I said: the work in progress. Which is, precisely, what [expires on its own](/en/blog/the-memory-that-was-true) — a situation in progress is born with an expiry date. So memory ends up holding what's meant to be temporary, and the rest goes where it can be read.
 
 ## What I take away
 
 - **An absolute word in a memory is a question**: which case did this come from, and which condition got lost on the way?
 - **A memory should carry its scope**, not just its content. "In this case, for this reason" ages better than "always".
 - **Reviewing the text isn't enough.** The paper finds narrow-sounding notes that still cause damage; how a memory is used is checked by watching the behaviour, not by rereading the note.
+- **Most of what an agent remembers belongs in a document**, where every agent and every person read the same thing. Memory is for the work in progress, and gets updated when that work closes.
 
 ---
 

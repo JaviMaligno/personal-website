@@ -1,6 +1,6 @@
 ---
 title: "«Esta vez» se convirtió en «siempre»"
-description: "La memoria que más corrijo en mis agentes no está caducada: nunca fue cierta al tamaño con el que se escribió. Un caso concreto o una condición se convierte en una regla absoluta. Un paper nuevo mide lo mismo — el 93% de 599 notas de agentes salieron más amplias que lo que dijo el usuario — y el arreglo que apunta no son mejores reglas, sino conservar el alcance en el que nació cada una."
+description: "La memoria que más corrijo en mis agentes no está caducada: nunca fue cierta al tamaño con el que se escribió. Un caso concreto o una condición se convierte en una regla absoluta. Un paper nuevo mide lo mismo: el 93% de 599 notas de agentes salieron más amplias que lo que dijo el usuario. El arreglo que apunta es conservar el alcance en el que nació cada una. Para casi todo lo que recuerdan los agentes, yo iría más lejos: sacarlo de la memoria."
 pubDate: 2026-12-26
 tags: ["Agentes", "Memoria", "Contexto", "Seguridad IA"]
 lang: es
@@ -11,7 +11,7 @@ translationKey: this-time-became-always
 
 La que más corrijo nunca fue cierta al tamaño con el que se escribió. Algo pasa una vez, en un caso concreto o bajo una condición concreta, y la memoria sale como regla: *siempre*, *nunca*, *cada vez que*. El caso era real. La regla es más grande que el caso.
 
-[[PENDIENTE — Javier: tu ejemplo de apertura, en tres partes: qué dijiste o qué pasó, qué guardó el agente, cómo lo corregiste. Una memoria real.]]
+[[PENDIENTE — Javier: una o dos memorias reales que hayas corregido: qué pasó, qué guardó el agente, cómo lo cambiaste.]]
 
 Siempre lo había tomado como una manía que se arregla a mano. Un paper publicado en noviembre lo mide, le pone nombre y muestra que no es una manía.
 
@@ -53,10 +53,6 @@ Allí, cuanto más obediente el modelo, peor funcionaba la regla. El paper tiene
 
 La diferencia con una skill es quién escribe la regla. En una skill la escribo yo, y puedo tener cuidado. En una memoria la escribe el agente al cerrar la sesión, de una vez, a partir de un caso.
 
-## Qué corrijo, y cómo
-
-[[PENDIENTE — Javier: dos o tres casos reales más, mismo formato (qué pasó → qué guardó → qué cambiaste). Si recuerdas si falló al escribir (la nota ya era absoluta) o al leer (la nota estaba bien y el agente la sobreaplicó), dilo: es la distinción del paper.]]
-
 ## Corregir a mano es el síntoma
 
 **En el artículo anterior escribí que si las correcciones manuales se vuelven frecuentes, lo que hay que arreglar es cómo se guarda, no construir una forma más cómoda de borrar.** Estoy justo en esa situación, así que me lo aplico.
@@ -67,13 +63,26 @@ Añaden otras dos que me parecen útiles fuera de un laboratorio. Que una prefer
 
 Esto último conecta con algo que ya tenía funcionando sin haberlo visto así. La [memoria de producción de mi bot de DevOps](/es/blog/the-memory-that-was-true) no acepta un hecho nuevo como cierto: entra como candidato y solo se promueve cuando el bot vuelve a llegar a él, de forma independiente, en una investigación posterior. Lo construí contra la escritura sin supervisión. También es una defensa contra la sobregeneralización: **un caso es un dato, y una regla necesita más de uno**. Una memoria nacida de un caso debería decirlo, y solo volverse general cuando el caso se repite.
 
-[[PENDIENTE — Javier: qué has cambiado o vas a cambiar en cómo guardan memorias tus agentes (p. ej. una instrucción de registrar el caso y la condición, prohibir «siempre/nunca» sin el caso detrás...). Si aún no has cambiado nada, este párrafo pasa a ser lo que vas a probar.]]
+## Casi todo no debería estar en la memoria
+
+**La persona que me pasó el paper no corrige las memorias de sus agentes: las evita.** Prefiere empezar cosas, e incluso a veces retomarlas, con el agente con la cabeza en blanco y sin contaminación. Como en la vida misma: gente «nueva» o una segunda opinión aportan cosas que quien ya estaba no ve.
+
+Mi respuesta fue que está bien tener registro de cosas, pero casi siempre mejor fuera de la memoria, salvo quizá para cosas que hayas dejado a medias. Porque además es fácil acostumbrarse a que el agente haga algo bien en una sesión por la memoria, y luego abres ese trabajo en otro lado, o quieres traspasarlo a otra sesión, y no sirve igual.
+
+Lo tenía más avanzado que yo. La información importante del proyecto, las referencias y la documentación, en ficheros markdown; el seguimiento de issues, en un gestor autoalojado al que llega desde todos sus equipos. El agente no tiene que «memorizar» nada: entre desde el ordenador que entre, desde el móvil, con el agente que sea, lo tiene todo a mano. Lo que no quiere es que arrastre costumbres de sesiones previas, sino que trabaje siempre sobre **verdades explícitas** en la documentación o en el gestor de tareas. Así no depende de lo que cada lab saque o deje de sacar, y puede poner a distintos modelos y harnesses a discutir entre ellos partiendo exactamente de las mismas verdades.
+
+Puesto al lado del paper, es el mismo fallo visto desde dos lados. La memoria cambia el comportamiento del agente **sin que ese cambio se vea donde vive el trabajo**. El paper mide lo que pasa cuando el cambio se pasa de largo: un permiso de un caso se vuelve general. Lo que yo describía es lo que pasa cuando se queda corto: el comportamiento en el que confiabas no viaja con el trabajo. En los dos casos falta lo mismo: un sitio donde cualquiera, persona o agente, pueda leer en qué se está basando el agente.
+
+**Sacarlo de la memoria no cura la sobregeneralización por sí solo**, y conviene decirlo porque es la objeción evidente. Una regla en un markdown escrita a partir de un caso es exactamente la regla de [Un rol, no una regla](/es/blog/a-role-not-a-rule): vivía en un fichero, la escribí yo, y aun así se comió el número. Y el paper encuentra agentes que sobregeneralizan incluso a partir de una transcripción tal cual, sin nota de por medio. Lo que compra externalizar es otra cosa: la regla se escribe a propósito, por alguien, en un solo sitio, versionada, y todos los agentes leen la misma. Cuando resulta demasiado amplia, se ve y se corrige una vez, en lugar de descubrirlo sesión a sesión en una memoria que cada agente escribió por su cuenta. El alcance hay que escribirlo igual; externalizar hace posible revisarlo.
+
+Lo que le queda a la memoria, entonces, es lo que decía: lo que está a medias. Que es, justamente, lo que [caduca solo](/es/blog/the-memory-that-was-true): una situación en curso nace con fecha de caducidad. Así la memoria acaba guardando lo que está pensado para ser temporal, y el resto va donde se puede leer.
 
 ## Lo que me llevo
 
 - **Una palabra absoluta en una memoria es una pregunta**: ¿de qué caso salió, y qué condición se perdió por el camino?
 - **Una memoria debería llevar su alcance**, no solo su contenido. «En este caso, por esta razón» envejece mejor que «siempre».
 - **Revisar el texto no basta.** El paper encuentra notas que suenan estrechas y aun así hacen daño; cómo se usa una memoria se comprueba mirando el comportamiento, no releyendo la nota.
+- **Casi todo lo que recuerda un agente pertenece a un documento**, donde todos los agentes y todas las personas leen lo mismo. La memoria es para lo que está a medias, y se actualiza cuando ese trabajo se cierra.
 
 ---
 
