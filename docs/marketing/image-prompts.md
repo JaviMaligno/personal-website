@@ -2213,3 +2213,20 @@ On the right, show an engineer's messy real workbench during a collaboration wit
 
 Communicate the article's point through the objects: passing well-specified tests is real evidence, while open-ended work still involves ambiguity, changing context and deciding what to ask. Do not imply cheating, failed exams or a broken AI. Use clean geometric composition and strong visual hierarchy, crisp edges, subtle tactile paper texture, controlled shadows, and enough breathing room for the scene to read at thumbnail size. Balance teal, amber, graphite and off-white accents; reserve green for the exam check marks. Keep all text short, legible, generic and integrated naturally into objects. No headline or article title printed in the image. No logos, model names, company names, brand names, people, faces, hands, humanoid robots, text-heavy poster, purple gradient blobs, bokeh or watermark.
 ```
+
+
+## Why Prompt Caching Only Keeps the Beginning
+
+- Article: `src/content/blog/en/why-only-the-prefix-is-cached.md`
+- Image: `public/blog/why-only-the-prefix-is-cached.png`
+- Generated: 2026-12-01 (Codex image_gen, resized to 1020x510)
+
+```text
+Create a 1020 × 510 px blog hero image, a wide 2:1 composition, for the technical article “Why Prompt Caching Only Keeps the Beginning.” Do not render the title. Show a working inference system as a refined technical editorial illustration on a dark graphite surface, with slightly raised components, precise edges, restrained lighting, and a clear left-to-right reading order. Keep all important elements comfortably inside the frame.
+
+Make a single long horizontal row of layered prompt blocks the main subject, feeding into a compact model module on the right. In sequence, show teal “system” and “tools” blocks, one amber “doc” block with a tiny edit mark, then dim graphite “chat” and “question” blocks. The first two blocks have a controlled teal edge glow and short connections to a cache rack above them. The amber block is the first change. Every block to its right remains visible and continues into the model, but is gray and has no cache-rack connection. Under the row, show a cumulative hash chain as small linked tags aligned one per block, with the same teal-to-amber-to-gray transition. Use distinct shapes and brightness so the boundary reads instantly.
+
+To one side, below the main row, show a smaller secondary scene of an independently cached document card sliding from a faint outline of its old slot into a later slot on a short separate rail. Put a small rotation dial beside the card to indicate the position fix. Faint dashed attention traces from earlier blocks stop just short of the inserted card, leaving a visible gap that shows the cached document never read them. Add a small monitor beside the model with a simple per-layer line chart: two traces meet at the first point and separate on later layers. Keep the card, dial, and monitor subordinate to the main cache boundary.
+
+Crisp bitmap illustration, clean geometric composition, high contrast, professional AI developer blog aesthetic. Balance teal, amber, graphite, and off-white accents. Keep the five prompt labels short, legible, and correctly spelled. No headline, dense annotations, logos, brand names, people, purple gradient blobs, or bokeh.
+```
