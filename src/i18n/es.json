@@ -560,6 +560,9 @@
     "subtitle": "Recibe insights sobre automatización con IA y sistemas agénticos",
     "placeholder": "Tu email",
     "submit": "Suscribirse",
+    "sending": "Suscribiendo…",
+    "success": "¡Listo! Ya estás en la lista.",
+    "error": "Algo ha fallado. Inténtalo de nuevo en un momento.",
     "privacy": "Sin spam. Cancela cuando quieras."
   },
   "footer": {

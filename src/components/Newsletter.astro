@@ -5,7 +5,7 @@ const lang = getLangFromUrl(Astro.url) as Language;
 const t = useTranslations(lang);
 ---
 
-<section class="newsletter">
+<section class="newsletter" id="newsletter">
   <div class="container">
     <div class="newsletter-content">
       <div class="newsletter-text">
@@ -13,19 +13,32 @@ const t = useTranslations(lang);
         <p>{t('newsletter').subtitle}</p>
       </div>
       <form
-        action="https://formspree.io/f/mdeznvze"
+        action="/api/newsletter/"
         method="POST"
         class="newsletter-form"
+        data-sending={t('newsletter').sending}
+        data-ok={t('newsletter').success}
+        data-error={t('newsletter').error}
       >
         <input
           type="email"
           name="email"
           placeholder={t('newsletter').placeholder}
+          aria-label={t('newsletter').placeholder}
           required
         />
-        <input type="hidden" name="_subject" value="Newsletter Subscription" />
+        <input type="hidden" name="lang" value={lang} />
+        <input
+          type="text"
+          name="website"
+          class="hp"
+          tabindex="-1"
+          autocomplete="off"
+          aria-hidden="true"
+        />
         <button type="submit" class="btn btn-primary">{t('newsletter').submit}</button>
       </form>
+      <p class="newsletter-status" role="status" aria-live="polite"></p>
       <p class="privacy">{t('newsletter').privacy}</p>
     </div>
   </div>
@@ -78,6 +91,29 @@ const t = useTranslations(lang);
     white-space: nowrap;
   }
 
+  .hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+
+  .newsletter-status {
+    font-size: 0.9375rem;
+    min-height: 1.4em;
+    margin-bottom: var(--space-xs);
+    color: var(--text-muted);
+  }
+
+  .newsletter-status.ok {
+    color: var(--accent-text);
+  }
+
+  .newsletter-status.failed {
+    color: var(--danger);
+  }
+
   .privacy {
     font-size: 0.75rem;
     color: var(--text-muted);
@@ -94,3 +130,42 @@ const t = useTranslations(lang);
     }
   }
 </style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.newsletter-form');
+  const status = document.querySelector<HTMLElement>('.newsletter-status');
+
+  if (form && status) {
+    const show = (text: string, cls = '') => {
+      status.textContent = text;
+      status.className = `newsletter-status ${cls}`.trim();
+    };
+
+    // Coming back from the no-JavaScript fallback, which redirects here.
+    const result = new URLSearchParams(location.search).get('newsletter');
+    if (result === 'ok') show(form.dataset.ok ?? '', 'ok');
+    if (result === 'error') show(form.dataset.error ?? '', 'failed');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = form.querySelector('button');
+      const data = new FormData(form);
+      if (button) button.disabled = true;
+      show(form.dataset.sending ?? '');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(data))
+        });
+        if (!response.ok) throw new Error('request failed');
+        show(form.dataset.ok ?? '', 'ok');
+        form.reset();
+      } catch {
+        show(form.dataset.error ?? '', 'failed');
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>

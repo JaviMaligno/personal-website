@@ -20,8 +20,8 @@ export default defineConfig({
   trailingSlash: 'always',
 
   // The site stays static — every page is still prerendered. The adapter is
-  // here only so a single endpoint (src/pages/api/assessment.ts) can run on
-  // demand, which it opts into with `export const prerender = false`.
+  // here only so the endpoints in src/pages/api/ (assessment, newsletter) can
+  // run on demand, which they opt into with `export const prerender = false`.
   adapter: vercel(),
 
   // Preserve the existing remark/rehype math and table pipeline after Astro7.
