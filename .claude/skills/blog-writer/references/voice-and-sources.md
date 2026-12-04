@@ -56,13 +56,17 @@ links. Write for that reader.
 - **Answer the reader's obvious objection** in the text, at the point where they would raise it.
 - **The finished argument only.** Unpublished studies, earlier drafts and the corrections made
   while writing stay out; when a revision teaches something the reader needs, state it as fact.
+  Never open with your own retractions: the checks section belongs mid-article (2026-09-04). Do not
+  give a number and withdraw it in the next sentence: measure the relevant condition and publish
+  both.
 
 ## Javier's voice
 
 - **Nuance, as he thinks.** Claims as strong as the evidence and no stronger; scope them ("on these
   runs", "in this setup"). He writes from the centre of gravity of a practice, not as someone who
   just discovered it: good testing, reading the agent's trace and checking results were always
-  part of his work.
+  part of his work. His years of using consumer AI apps count as experience too: write "my
+  measured experiments don't cover X", never "I didn't test X" (2026-11-19).
 - **Tight prose where the point is simple.** Spend the words on the hard parts.
 - **His paragraphs are his.** When he writes or rewrites a passage, it goes in as he wrote it; you
   edit around it.

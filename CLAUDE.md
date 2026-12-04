@@ -160,6 +160,16 @@ Each page section is a self-contained `.astro` component with:
 3. Scoped `<style>` block
 4. Optional `<script>` for client-side interactivity
 
+### Home page clients
+
+Two logo groups in `src/components/Clients.astro` (`directClients`, `indirectClients`, each
+with `name` and `domain`). The criterion is who Javier worked with hands-on, not who signed
+the invoice: the direct group includes Gonvarri (contracted through Sapira, but he worked
+with them directly) and King's College London and University of Kent (employers, not
+education). `indirectClients` is end clients reached through someone else (American
+Express, Westpac, Telefónica, Tirea). logo.dev answers 200 for a generated monogram too:
+look at the logo before adding a client (Javier's correction, 2026-09-07).
+
 ## Deployment
 
 ### CI/CD Pipeline
@@ -208,8 +218,12 @@ before scheduling, moving or fixing an article. Key rules:
   (`scripts/publish/merge-schedule.mjs`) stops the merge on conflicting edits of the same
   entry. Simulate locally: configure the driver, `git merge --no-ff --no-commit`,
   `node scripts/publish/prune-schedule.mjs`, then `git merge --abort`.
-- **Cron runs arrive hours late** (GitHub queue delay, sometimes dropped): an article
-  dated D lands on `main` in the afternoon/evening UTC of D. Do not promise mornings.
+- **Cron runs arrive hours late** (GitHub queue delay, sometimes dropped), and the
+  **arrival time cannot be chosen.** Measured on November 2026: an article dated D reaches
+  `main` either at 00:28–01:16 UTC (the previous day's late crons) or at 15:00–20:15 UTC,
+  never around noon, and the manifest only holds a date. For date-sensitive pieces (holidays,
+  New Year's Eve), move the website a day earlier and use the native LinkedIn article (9:00)
+  as the fixed-time piece (2026-12-01).
 - **Editing an already-published article:** `detect-new-posts.js` only picks up added
   (`A`) files, so a modification produces no duplicate LinkedIn post but also never
   reaches Dev.to. Re-run `devto-post.yml` via `workflow_dispatch` with
