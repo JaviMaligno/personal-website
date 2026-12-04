@@ -2228,4 +2228,19 @@ Stage two adjacent workstations on a continuous graphite workbench facing the vi
 On the right, a visibly smaller amber-accented module has a crowded, scrolled terminal with repeated amber retry lines and a compact step counter reading “24 steps”. Make “attempt 5/7”, “attempt 6/7”, “attempt 7/7”, and “running tests...” readable in that sequence, then show a modest green “PASS” at the end so the two bills represent the same completed task. It has a tag reading “1× per token”, about half the physical size of the left tag. Its printer feeds one very long continuous off-white receipt over the bench edge and onto the floor, where it snakes through several broad folds, visibly many times longer than the short slip. Use simple itemization marks on the receipts and keep both slips visually distinct. Give the paper silhouette and the two terminal outcomes priority at thumbnail size.
 
 Refined technical editorial bitmap illustration for a professional AI and developer blog. Dark, softly textured graphite environment with a balanced palette of teal, amber, off-white and green test indicators. Use crisp contours, high contrast, restrained directional light, clean geometric composition, clear separation between the two lanes, and enough margin to keep both modules and both receipt ends visible in a 2:1 crop. Keep lettering sparse and confined to the terminals, counters and tags. No rendered headline, balance scale, logos, brand names, people, text-heavy poster layout, purple gradient blobs, or bokeh.
+
+## Why Prompt Caching Only Keeps the Beginning
+
+- Article: `src/content/blog/en/why-only-the-prefix-is-cached.md`
+- Image: `public/blog/why-only-the-prefix-is-cached.png`
+- Generated: 2026-12-01 (Codex image_gen, resized to 1020x510)
+
+```text
+Create a 1020 × 510 px blog hero image, a wide 2:1 composition, for the technical article “Why Prompt Caching Only Keeps the Beginning.” Do not render the title. Show a working inference system as a refined technical editorial illustration on a dark graphite surface, with slightly raised components, precise edges, restrained lighting, and a clear left-to-right reading order. Keep all important elements comfortably inside the frame.
+
+Make a single long horizontal row of layered prompt blocks the main subject, feeding into a compact model module on the right. In sequence, show teal “system” and “tools” blocks, one amber “doc” block with a tiny edit mark, then dim graphite “chat” and “question” blocks. The first two blocks have a controlled teal edge glow and short connections to a cache rack above them. The amber block is the first change. Every block to its right remains visible and continues into the model, but is gray and has no cache-rack connection. Under the row, show a cumulative hash chain as small linked tags aligned one per block, with the same teal-to-amber-to-gray transition. Use distinct shapes and brightness so the boundary reads instantly.
+
+To one side, below the main row, show a smaller secondary scene of an independently cached document card sliding from a faint outline of its old slot into a later slot on a short separate rail. Put a small rotation dial beside the card to indicate the position fix. Faint dashed attention traces from earlier blocks stop just short of the inserted card, leaving a visible gap that shows the cached document never read them. Add a small monitor beside the model with a simple per-layer line chart: two traces meet at the first point and separate on later layers. Keep the card, dial, and monitor subordinate to the main cache boundary.
+
+Crisp bitmap illustration, clean geometric composition, high contrast, professional AI developer blog aesthetic. Balance teal, amber, graphite, and off-white accents. Keep the five prompt labels short, legible, and correctly spelled. No headline, dense annotations, logos, brand names, people, purple gradient blobs, or bokeh.
 ```

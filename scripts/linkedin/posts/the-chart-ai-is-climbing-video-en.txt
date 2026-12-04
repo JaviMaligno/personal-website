@@ -1,0 +1,16 @@
+A joke chart went viral in November: maths results ranked by how much trouble we're in if an AI solves them. This year AI has been climbing it.
+
+The chart is a tier list posted on X by Binkg on 26 November.
+
+Two million-dollar problems solved with AI this autumn, proofs checked by computer. An old assumption about how fast computers can be, the Exponential Time Hypothesis, gone in October. And on 30 November an AI found a new kind of attack on the new locks, the ones your phone is moving to. On paper only: it would take more steps than there are atoms in the universe.
+
+The top row, the locks your bank still runs on, no AI has touched. But a quantum computer would open them, and that has been known for thirty years.
+
+Five marks in five months, and the newest is the highest.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/post-quantum-warning-mathematics/#a-joke-that-turned-out-to-be-a-map
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #Mathematics #QuantumComputing #Cryptography #PostQuantum

@@ -1,0 +1,18 @@
+Three AI habits I'm keeping in 2027.
+
+1. Check the good news too. If the scale says you lost two kilos you believe it; if it says you gained two, you weigh yourself again. We do the same with AI: the answer we hoped for goes unchecked. Last year, in three studies, the tools I measured with kept breaking, and most of the breaks leaned toward the result I was expecting.
+https://www.javieraguilar.ai/en/blog/the-instrument-fails-in-your-favour/
+
+2. Get a second opinion from a different AI. I had GPT-5.5, Grok-4.3 and Claude Sonnet 4.6 judge each other's answers blind: each rated its own higher than the other two did. On matters of taste they disagreed a lot, so it's a second opinion, not a verdict. The final call is yours.
+https://www.javieraguilar.ai/en/blog/three-judges-three-rankings/
+
+3. Stuck after several fixes? Try redoing just the piece that's wrong before wiping everything. On 29 real coding tasks, with the same four tries each, the stronger model solved 69% starting from scratch every try, and 86% fixing its own work. In the 4 runs where it chose to throw work away, it rescued 3, two of them by redoing a single file; patching on rescued none of those 4. A small sample, so take it as a hint.
+https://www.javieraguilar.ai/en/blog/restart-vs-iterate/
+
+Happy New Year!
+
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #LLMs #NewYear

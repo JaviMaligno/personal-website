@@ -1,0 +1,16 @@
+On 2 December eight of the biggest tech companies asked everyone to change the internet's locks. Nothing was broken, and Bitcoin fell about 10% the next morning anyway.
+
+The companies: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle.
+
+Every lock on the internet is a maths problem nobody has proved hard: we trust RSA and elliptic curves because clever people have tried for decades and failed. A quantum computer would open both, and nobody has built a big enough one yet.
+
+So why now? This autumn AI started solving maths that had beaten people for a century, and the new locks are ready.
+
+Your phone will switch by itself. Bitcoin can't: only the owner can move each coin, and about 30% of all coins sit behind keys that are already visible.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/post-quantum-warning-mathematics/
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #Bitcoin #QuantumComputing #Cryptography #PostQuantum

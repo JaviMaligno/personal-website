@@ -29,6 +29,12 @@
   ],
   "articles": [
     {
+      "slug": "post-quantum-warning-mathematics",
+      "branch": "blog/post-quantum-warning-mathematics",
+      "article": "src/content/blog/en/post-quantum-warning-mathematics.md",
+      "date": "2026-12-04"
+    },
+    {
       "slug": "more-than-one-way-to-prove-it",
       "branch": "blog/more-than-one-way-to-prove-it",
       "article": "src/content/blog/en/more-than-one-way-to-prove-it.md",
@@ -71,9 +77,15 @@
       "date": "2026-12-23"
     },
     {
-      "slug": "why-only-the-prefix-is-cached",
-      "branch": "blog/why-only-the-prefix-is-cached",
-      "article": "src/content/blog/en/why-only-the-prefix-is-cached.md",
+      "slug": "the-bigger-model-can-be-cheaper",
+      "branch": "blog/the-bigger-model-can-be-cheaper",
+      "article": "src/content/blog/en/the-bigger-model-can-be-cheaper.md",
+      "date": "2026-12-27"
+    },
+    {
+      "slug": "letting-the-cache-choose-the-order",
+      "branch": "blog/letting-the-cache-choose-the-order",
+      "article": "src/content/blog/en/letting-the-cache-choose-the-order.md",
       "date": "2026-12-29"
     },
     {
