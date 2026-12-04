@@ -77,6 +77,12 @@
       "date": "2026-12-23"
     },
     {
+      "slug": "the-bigger-model-can-be-cheaper",
+      "branch": "blog/the-bigger-model-can-be-cheaper",
+      "article": "src/content/blog/en/the-bigger-model-can-be-cheaper.md",
+      "date": "2026-12-27"
+    },
+    {
       "slug": "letting-the-cache-choose-the-order",
       "branch": "blog/letting-the-cache-choose-the-order",
       "article": "src/content/blog/en/letting-the-cache-choose-the-order.md",
