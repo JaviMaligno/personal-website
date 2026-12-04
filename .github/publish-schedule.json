@@ -77,6 +77,12 @@
       "date": "2026-12-23"
     },
     {
+      "slug": "letting-the-cache-choose-the-order",
+      "branch": "blog/letting-the-cache-choose-the-order",
+      "article": "src/content/blog/en/letting-the-cache-choose-the-order.md",
+      "date": "2026-12-29"
+    },
+    {
       "slug": "law-of-the-useless-galactic-constant",
       "branch": "ccr-a90bae81-egs792",
       "article": "src/content/blog/en/law-of-the-useless-galactic-constant.md",

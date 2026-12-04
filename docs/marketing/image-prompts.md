@@ -2,6 +2,24 @@
 
 Exact prompts used to generate blog hero images (via Codex `image_gen`), for reproducibility and iteration. Newest first.
 
+## letting-the-cache-choose-the-order
+
+- **Article:** `src/content/blog/en/letting-the-cache-choose-the-order.md`
+- **Image:** `public/blog/letting-the-cache-choose-the-order.png`
+- **Generated:** 2026-12-04, built-in `image_gen`. Original 1774x887, resized to 1020x510.
+
+```text
+Create a 1020×510 pixel, 2:1 landscape blog hero image for “Letting the Cache Choose the Order.” Do not print the title. Use a refined technical editorial illustration with crisp bitmap rendering and the visual clarity of a working system.
+
+Show one graphite workbench from a slightly elevated, near-frontal angle. On the left two-thirds, mount two horizontal guide rails with exactly six solid rectangular prompt tiles per rail. The settled upper rail reads, from left to right, “instr.”, “A”, “B”, “C”, “D”, “question”. The lower rail reads “instr.”, “A”, “B”, “C”, “E”, “question” as it settles into place. Show the lower A and E tiles slightly off their rails, with two thin directional arrows indicating A sliding into its matching column and E sliding toward the fifth slot. Make their destinations obvious and keep exactly one of each tile per row. All letters face the viewer.
+
+Make the first four columns the focal point: a continuous restrained teal light runs beneath the matching prefix, from “instr.” through “C” in both rows. Route a thin teal trace from that run into a compact cache cabinet with visible memory trays, positioned just above and alongside the rails. The light stops sharply before D and E. Use amber on the incoming E tile and keep both question tiles graphite so the end of the shared prefix is immediately apparent.
+
+On the right, place a small instrument dashboard with a physical beam scale. A teal hit-rate dial sits on one pan and an amber meter labeled “Quality” sits on the other. Keep the beam approximately level as a visual expression of the trade-off. Integrate a compact terminal below the rails with two readable monospace lines: “follow(cached_prefix)” and “hit rate 42.9%”. Use this figure as a small readout, not a headline.
+
+Use clean geometric composition, graphite hardware with subtle tactile surfaces, rich teal and amber in balance, off-white labels, controlled edge lighting, and strong contrast. Keep all essential content comfortably within the central 85 percent of the frame and readable at thumbnail size. The scene should feel like a professional AI developer blog illustration. No logos, brand names, people, hands, watermarks, extra text blocks, poster typography, purple gradient blobs, bokeh, or excessive glow. Opaque background.
+```
+
 ## oracle-or-tool
 
 - **Article:** `src/content/blog/en/oracle-or-tool.md`
