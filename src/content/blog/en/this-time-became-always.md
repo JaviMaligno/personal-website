@@ -24,7 +24,9 @@ linkedinSummary: |
 
 The one I correct most often was never true at the size it was written. Something happens once, in a specific case or under a specific condition, and the memory comes out as a rule: *always*, *never*, *whenever*. The case was real. The rule is bigger than the case.
 
-[[PENDING — Javier: one or two real memories you corrected: what happened, what the agent saved, how you changed it.]]
+Two examples from this autumn. My agent showed me five reel scripts at once for me to approve as a batch, and I told it not like that: approving five and then redoing them was chaos. It saved: "Reels are worked on one at a time, never in a batch." What bothered me was five full scripts waiting for approval; the memory banned any batch at all. Weeks later, my own video workflow asks for the opposite in the cheap phase: show the five-line premise cards together, since they take a minute to read. The rule now reads: full scripts one at a time; cards and mechanical tasks in a batch.
+
+The other one is from September. A planning skill asked me at the end of every plan whether to run it with subagents or inline, and I told it to stop asking: always orchestrate. It saved: "after a plan, always multi-agent orchestration." My complaint was the repeated question; the memory turned it into a standing permission to launch several agents, even for a two-step plan, and it stayed in force after that skill had been switched off. It now says: after a plan with several tasks, don't ask; if it is one or two steps, just do it.
 
 I had always taken this as a quirk to fix by hand. A paper published in November measures it, gives it a name, and shows it isn't a quirk.
 
@@ -98,7 +100,9 @@ I didn't copy the line across as it was. Each rule arrived with the case it came
 
 Not every *never* is a lost condition. The `git stash` one came from a single incident and is still right, because the condition it was born in, several sessions in parallel on the same repositories, is mine almost all the time. That's why in `CLAUDE.md` it sits under that heading: the condition is written above the rule.
 
-[[PENDING — an example of a memory dropped instead of promoted because it was a single case (from the new audit).]]
+This week I did another, bigger one: four memory folders, this blog's and those of three work projects, around 380 memories. About 210 were really rules or documentation, and about 60 of those were already written in a document: they were copies. Some copies had gone false without anyone noticing: the memory summarising how this blog publishes still said a model writes the LinkedIn text, when since November I write it by hand. Another 17 said *always* or *never* and came from one case. And there was one I dropped instead of promoting: a rule about the access a scheduled cloud task needs, born the day one of them failed to publish an article because it couldn't see the repository. Articles are published another way now, and the tool already warned about that failure when the task was created; what was left of the rule was "listen to the warning", which doesn't need a memory.
+
+The case that taught me most was the opposite one. A memory said that approving a video has to be a judgement on the video I watched, and that a bare "go ahead" isn't one; it was born the day my agent took a "go ahead" as approval. The document I was going to promote it to said *after the author's go-ahead*: literally, "go ahead". Had I deleted it as a duplicate, I'd have promoted the broad version and lost exactly the scope. Promoting isn't copying the line: it's taking the case with it.
 
 ## What I take away
 

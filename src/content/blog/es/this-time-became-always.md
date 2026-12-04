@@ -11,7 +11,9 @@ translationKey: this-time-became-always
 
 La que más corrijo nunca fue cierta al tamaño con el que se escribió. Algo pasa una vez, en un caso concreto o bajo una condición concreta, y la memoria sale como regla: *siempre*, *nunca*, *cada vez que*. El caso era real. La regla es más grande que el caso.
 
-[[PENDIENTE — Javier: una o dos memorias reales que hayas corregido: qué pasó, qué guardó el agente, cómo lo cambiaste.]]
+Dos ejemplos de este otoño. Mi agente me enseñó cinco guiones de reels a la vez para que los aprobara en bloque, y le dije que así no: aprobar cinco y luego rehacerlos era un caos. Guardó: «Los reels se trabajan de uno en uno, nunca en tanda». Lo que me molestaba eran cinco guiones completos esperando aprobación; la memoria prohibió cualquier lote. Semanas después, el propio flujo de vídeos pide lo contrario en la fase barata: enseñar juntas las tarjetas de premisa de cinco líneas, que se leen en un minuto. La regla quedó así: los guiones completos, de uno en uno; las tarjetas y lo mecánico, en lote.
+
+El otro es de septiembre. Una skill de planificación me preguntaba al final de cada plan si lo ejecutaba con subagentes o en línea, y le dije que dejara de preguntarlo, que siempre con orquestación. Guardó: «tras un plan, siempre orquestación multiagente». Mi queja era la pregunta repetida; la memoria la convirtió en un permiso permanente para lanzar varios agentes, también para un plan de dos pasos, y siguió vigente cuando esa skill ya estaba desactivada. Ahora dice: tras un plan de varias tareas, no preguntar; si son uno o dos pasos, hacerlo directamente.
 
 Siempre lo había tomado como una manía que se arregla a mano. Un paper publicado en noviembre lo mide, le pone nombre y muestra que no es una manía.
 
@@ -87,7 +89,9 @@ Al moverlas no copié la línea tal cual. Cada regla llegó con el caso del que 
 
 No todo *nunca* es una condición perdida. El de `git stash` salió de un único incidente, y aun así es correcto, porque la condición en la que nació, varias sesiones en paralelo sobre los mismos repositorios, es la mía casi siempre. Por eso en el `CLAUDE.md` vive bajo ese título: la condición va escrita encima de la regla.
 
-[[PENDIENTE — ejemplo de una memoria borrada en vez de promovida por ser un caso suelto (sale de la auditoría nueva).]]
+Esta semana hice otra, más grande: cuatro carpetas de memoria, la de este blog y las de tres proyectos de trabajo, unas 380 memorias. Unas 210 eran en realidad reglas o documentación, y de esas, unas 60 ya estaban escritas en un documento: eran copias. Algunas copias se habían quedado falsas sin que nadie lo notara: la memoria que resumía cómo se publica este blog seguía diciendo que un modelo genera el texto de LinkedIn, cuando desde noviembre lo escribo yo a mano. Otras 17 decían *siempre* o *nunca* y venían de un caso. Y hubo una que borré sin promoverla: una regla sobre el acceso que necesita una tarea programada en la nube, nacida el día en que una de ellas no llegó a publicar un artículo porque no veía el repositorio. Hoy los artículos se publican con otro mecanismo, y la herramienta ya avisaba de ese fallo al crear la tarea; lo que quedaba de la regla era «haz caso al aviso», y eso no necesita memoria.
+
+El caso que más me enseñó fue el contrario. Una memoria decía que el visto bueno a un vídeo tiene que ser un juicio sobre el vídeo que he visto, y que un «adelante» suelto no lo es; nació el día que mi agente tomó un «adelante» por aprobación. El documento al que la iba a promover decía *after the author's go-ahead*: literalmente, «adelante». Si la hubiera borrado por duplicada, habría promovido la versión amplia y perdido justo el alcance. Promover no es copiar la línea: es llevar el caso con ella.
 
 ## Lo que me llevo
 
