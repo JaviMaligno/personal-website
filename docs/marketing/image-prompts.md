@@ -2214,6 +2214,20 @@ On the right, show an engineer's messy real workbench during a collaboration wit
 Communicate the article's point through the objects: passing well-specified tests is real evidence, while open-ended work still involves ambiguity, changing context and deciding what to ask. Do not imply cheating, failed exams or a broken AI. Use clean geometric composition and strong visual hierarchy, crisp edges, subtle tactile paper texture, controlled shadows, and enough breathing room for the scene to read at thumbnail size. Balance teal, amber, graphite and off-white accents; reserve green for the exam check marks. Keep all text short, legible, generic and integrated naturally into objects. No headline or article title printed in the image. No logos, model names, company names, brand names, people, faces, hands, humanoid robots, text-heavy poster, purple gradient blobs, bokeh or watermark.
 ```
 
+## The Bigger Model Can Be the Cheaper One (the-bigger-model-can-be-cheaper) — 2026-12-02
+
+- Articles: `src/content/blog/en/the-bigger-model-can-be-cheaper.md`, `src/content/blog/es/the-bigger-model-can-be-cheaper.md`
+- Image: `public/blog/the-bigger-model-can-be-cheaper.png`
+- Generated: 2026-12-02 with Codex (`image_gen`), prompt written by Codex from the article and the style constraints (no balance scale, two lanes and two receipts):
+
+```text
+Create a 1020×510 pixel (2:1 landscape) blog hero image for the technical article “The Bigger Model Can Be the Cheaper One.” Depict one hard coding task run side by side by two AI agents using the same terminal command and the same test suite. The visual story is a higher price per token yielding a lower total bill when a job takes fewer steps and retries.
+
+Stage two adjacent workstations on a continuous graphite workbench facing the viewer, with two large, nearly front-facing terminal windows side by side. Show each agent as a non-humanoid compute module linked to its own terminal and thermal receipt printer. On the left, a large, steady teal-accented module has a clean terminal with three readable monospace lines: “patch applied”, “running tests...”, and a bright green check beside “PASS”. A small counter reads “3 steps”. Its printer has issued a very short off-white receipt with a visible torn end. Beside the module, hang a price tag reading “2× per token”.
+
+On the right, a visibly smaller amber-accented module has a crowded, scrolled terminal with repeated amber retry lines and a compact step counter reading “24 steps”. Make “attempt 5/7”, “attempt 6/7”, “attempt 7/7”, and “running tests...” readable in that sequence, then show a modest green “PASS” at the end so the two bills represent the same completed task. It has a tag reading “1× per token”, about half the physical size of the left tag. Its printer feeds one very long continuous off-white receipt over the bench edge and onto the floor, where it snakes through several broad folds, visibly many times longer than the short slip. Use simple itemization marks on the receipts and keep both slips visually distinct. Give the paper silhouette and the two terminal outcomes priority at thumbnail size.
+
+Refined technical editorial bitmap illustration for a professional AI and developer blog. Dark, softly textured graphite environment with a balanced palette of teal, amber, off-white and green test indicators. Use crisp contours, high contrast, restrained directional light, clean geometric composition, clear separation between the two lanes, and enough margin to keep both modules and both receipt ends visible in a 2:1 crop. Keep lettering sparse and confined to the terminals, counters and tags. No rendered headline, balance scale, logos, brand names, people, text-heavy poster layout, purple gradient blobs, or bokeh.
 
 ## Why Prompt Caching Only Keeps the Beginning
 
