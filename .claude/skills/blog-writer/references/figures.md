@@ -96,6 +96,28 @@ A figure is right when a reader who skipped the text gets its point:
 - **Breakdowns are explicit.** A multiplier made of steps ("10× the token price, 6.4× the cost,
   +23 % on the task") shows or states each step.
 
+### Recording a GIF of a web demo
+
+No browser extension is needed: Playwright records, ffmpeg makes the GIF.
+
+1. `npm i -D playwright && npx playwright install chromium` in a scratch folder.
+2. A `record.mjs` with `chromium.launch()` and `newContext({ recordVideo: { dir, size },
+   viewport, deviceScaleFactor: 2 })`. Navigate with `waitUntil: 'domcontentloaded'`, never
+   `networkidle` (a streaming chat never goes idle). Drive it with `getByPlaceholder` /
+   `getByText`, type with `page.keyboard.type(ch, { delay })`, wait for widgets with
+   `getByText(...).waitFor()`; `context.close()` writes the `.webm`.
+3. Look at it before converting: frames (`ffmpeg -i v.webm -vf fps=1 f%03d.png`) or a contact
+   sheet (`-vf "fps=1/2,scale=300:-1,tile=4x4"`), read as images.
+4. Two-pass palette, cropped and sped up:
+   `ffmpeg -ss 5 -i v.webm -vf "crop=W:H:X:Y,setpts=PTS/1.6,fps=14,scale=460:-1:flags=lanczos,palettegen=stats_mode=diff" palette.png`,
+   then the same filters with `paletteuse=dither=bayer`. `crop` removes floating widgets;
+   `setpts` compresses the model's waits. A smaller, faster model for the recording shortens
+   dead time without changing what the demo shows. A typical result is ~2 MB for ~17 s.
+
+### Display maths
+
+Write display maths with `$$` on lines of their own.
+
 ### Prose maths
 
 KaTeX renders `$…$` in the prose too, so two dollar amounts in one paragraph ("$0.02 … $0.20")
