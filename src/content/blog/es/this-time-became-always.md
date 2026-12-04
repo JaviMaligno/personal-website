@@ -81,7 +81,13 @@ Lo que le queda a la memoria, entonces, es lo que decía: lo que está a medias.
 
 **Por eso hago periódicamente auditorías de qué memorias deben pasar a estructura.** Una memoria que se sigue usando ya no es una memoria: es una convención, un paso de un proceso, una regla del proyecto, y su sitio es el documento donde vive eso, escrita con su alcance y revisada como lo demás.
 
-[[PENDIENTE — Javier: uno o dos ejemplos de tus auditorías: una memoria que pasó a estructura (adónde: CLAUDE.md, una skill, un doc…) y, si lo hay, una memoria que borraste en vez de promoverla porque era un caso suelto.]]
+La última la hice en noviembre, en un proyecto de trabajo: un servicio de clasificación en el que llevo meses trabajando con el mismo agente. El índice de memorias del proyecto había llegado a decenas de reglas, y diez ya no eran memorias, sino la forma de trabajar en ese repositorio. Siete pasaron al `AGENTS.md` del repositorio, que leen igual Claude Code, Codex y cualquier compañero: un brazo medido y no adoptado se queda en su rama; antes de refactorizar una zona se revisan las ramas sin fusionar que la tocan; un test que fija justo lo contrario de tu cambio es una decisión de alguien; los identificadores de un script de medida se leen del fixture, nunca se teclean; antes de medir se comprueba que el despliegue ha terminado. Las otras tres no eran del proyecto, sino de cómo trabajo con varias sesiones a la vez en la misma máquina: nunca `git stash`, porque la lista es una sola para todos los worktrees y otra sesión puede recuperar el tuyo; `git checkout <rama> -- <ruta>` deja el fichero preparado y se cuela en el siguiente commit; los procesos se matan por PID, nunca por patrón. Esas fueron a mi `CLAUDE.md` global, el que se carga en todos los repositorios.
+
+Al moverlas no copié la línea tal cual. Cada regla llegó con el caso del que salió y su fecha: «dos PR se revirtieron el 15 de octubre», «desde el 21 de septiembre». Es el alcance del que habla el paper, puesto donde se puede revisar. En la memoria quedó solo un puntero («promovida a `AGENTS.md`, sección Branching») y el detalle del caso, en un histórico que no se carga.
+
+No todo *nunca* es una condición perdida. El de `git stash` salió de un único incidente, y aun así es correcto, porque la condición en la que nació, varias sesiones en paralelo sobre los mismos repositorios, es la mía casi siempre. Por eso en el `CLAUDE.md` vive bajo ese título: la condición va escrita encima de la regla.
+
+[[PENDIENTE — ejemplo de una memoria borrada en vez de promovida por ser un caso suelto (sale de la auditoría nueva).]]
 
 ## Lo que me llevo
 

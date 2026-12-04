@@ -92,7 +92,13 @@ What's left for memory, then, is what I said: the work in progress. Which is, pr
 
 **That's why I audit my memories periodically, asking which ones should become structure.** A memory that keeps getting used isn't a memory any more: it's a convention, a step in a process, a rule of the project, and its place is the document where that lives, written with its scope and reviewed like the rest.
 
-[[PENDING — Javier: one or two examples from your audits: a memory that moved to structure (where it went: CLAUDE.md, a skill, a doc…) and, if there is one, a memory you dropped instead of promoting because it was a single case.]]
+The latest one I did in November, on a work project: a classification service I've been working on with the same agent for months. The project's memory index had grown to dozens of rules, and ten of them weren't memories any more but the way work is done in that repository. Seven moved to the repository's `AGENTS.md`, which Claude Code, Codex and any teammate all read: a measured arm that wasn't adopted stays in its branch; before refactoring an area, check the unmerged branches that touch it; a test that pins exactly the opposite of your change is someone's decision; identifiers in a measurement script are read from the fixture, never typed; before measuring, check the deployment has finished. The other three weren't about the project but about how I work with several sessions at once on the same machine: never `git stash`, because there is one list for every worktree and another session can pop yours; `git checkout <branch> -- <path>` stages the file and it slips into the next commit; processes are killed by PID, never by pattern. Those went to my global `CLAUDE.md`, the one loaded in every repository.
+
+I didn't copy the line across as it was. Each rule arrived with the case it came from and its date: "two PRs were reverted on 15 October", "since 21 September". That is the scope the paper talks about, put where it can be reviewed. What stayed in memory was a pointer ("promoted to `AGENTS.md`, Branching section") and the detail of the case, in a history file that isn't loaded.
+
+Not every *never* is a lost condition. The `git stash` one came from a single incident and is still right, because the condition it was born in, several sessions in parallel on the same repositories, is mine almost all the time. That's why in `CLAUDE.md` it sits under that heading: the condition is written above the rule.
+
+[[PENDING — an example of a memory dropped instead of promoted because it was a single case (from the new audit).]]
 
 ## What I take away
 
