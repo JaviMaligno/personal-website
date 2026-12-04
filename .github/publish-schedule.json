@@ -71,6 +71,12 @@
       "date": "2026-12-23"
     },
     {
+      "slug": "this-time-became-always",
+      "branch": "ccr-d2537ea3-76s679",
+      "article": "src/content/blog/en/this-time-became-always.md",
+      "date": "2026-12-26"
+    },
+    {
       "slug": "the-bigger-model-can-be-cheaper",
       "branch": "blog/the-bigger-model-can-be-cheaper",
       "article": "src/content/blog/en/the-bigger-model-can-be-cheaper.md",
