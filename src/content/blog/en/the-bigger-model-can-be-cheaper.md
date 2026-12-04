@@ -1,7 +1,7 @@
 ---
 title: "The Bigger Model Can Be the Cheaper One"
 description: "A model that costs twice as much per token can cost less per finished task, when it needs far fewer tokens to get there. The published cases where that happens, the ones where it doesn't, and what to measure before choosing."
-pubDate: 2026-12-26
+pubDate: 2026-12-27
 tags: ["AI", "LLM", "Economics", "Agents", "Evaluation"]
 lang: en
 translationKey: the-bigger-model-can-be-cheaper

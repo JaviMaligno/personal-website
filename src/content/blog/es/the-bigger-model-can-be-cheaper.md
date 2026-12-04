@@ -1,7 +1,7 @@
 ---
 title: "El modelo grande puede ser el barato"
 description: "Un modelo que cuesta el doble por token puede costar menos por tarea terminada, cuando necesita muchos menos tokens para llegar. Los casos publicados en los que pasa, en los que no, y qué medir antes de elegir."
-pubDate: 2026-12-26
+pubDate: 2026-12-27
 tags: ["IA", "LLM", "Economía", "Agentes", "Evaluación"]
 lang: es
 translationKey: the-bigger-model-can-be-cheaper
