@@ -152,9 +152,12 @@ afternoon, so just its last two slots existed. Both fired, 3h55m and 2h44m late.
 Two things changed, one did not:
 
 - **Lateness roughly doubled.** July's median was 2h13m; the first slot now sits
-  at 4h30m and has been as bad as 7h51m. **An article dated D reaches `main` in
-  the afternoon or evening of D, UTC — not in the morning.** Say so when someone
-  is waiting for a publication.
+  at 4h30m and has been as bad as 7h51m. **An article dated D reaches `main`
+  either at 00:28–01:16 UTC (the previous day's late crons) or at 15:00–20:15 UTC
+  — never around noon, and which one cannot be chosen** (measured over November
+  2026). Say so when someone is waiting for a publication. For a date-sensitive
+  piece, move the website a day earlier and let the native LinkedIn article (9:00)
+  be the fixed-time piece.
 - **The shape held.** Later slots are still both less late and less variable:
   4h30m median at 08:19 against 2h48m at 16:41. The first slot earns its place by
   covering the day, not by being fast.
@@ -222,15 +225,18 @@ Checklist when scheduling:
    with an explicit error listing the real `blog/*` branches — a typo here
    previously surfaced only on publication day as an opaque `couldn't find remote
    ref` (2026-07-23).
-3. Pick a **free date** — and free means free in **two** calendars:
+3. Pick a **free date** — and free means free in **three** calendars:
    - the other `date` values in `.github/publish-schedule.json` (one article per day);
    - the dates in `scripts/linkedin/posts/schedule.json`, read daily by
      `linkedin-scheduled-posts.yml`. That workflow is legacy for *articles*, but it
      is very much alive. Publishing an article also fires `linkedin-post.yml`, so a
      date carrying a `schedule.json` entry puts **two LinkedIn posts out the same
-     day**, which the alternating pattern of those dates exists to avoid.
+     day**, which the alternating pattern of those dates exists to avoid;
+   - the native LinkedIn articles scheduled by hand
+     (`linkedin.com/article/manage/scheduled/`), which neither the repo nor `npm test`
+     sees. On 2026-10-08 a date swap left two LinkedIn appearances on one day.
 
-   Both collisions are now enforced by `npm test`, so a clash fails in CI instead
+   The first two collisions are enforced by `npm test`, so a clash fails in CI instead
    of on publication day. It went unnoticed once by hand: on 2026-08-23,
    `infer-the-rule-in-one-dimension` was nearly scheduled for 08-24, which looked
    free against the article crons alone while `schedule.json` held
@@ -257,8 +263,14 @@ is already done, so nothing retries by itself and a red run would otherwise sit
 unnoticed among the green ones.
 
 Note the asymmetry in what you can do about it: Dev.to has `workflow_dispatch`
-and can be replayed from `main` (see below), while LinkedIn is push-only — there
-the options are re-running the failed run or posting by hand.
+and can be replayed from `main` (see below), while LinkedIn is push-only.
+
+**LinkedIn: do not re-run, post through the API.** `gh run rerun` fails ("cannot be
+retried") and the local `LINKEDIN_ACCESS_TOKEN` in `.env` is usually expired. Instead,
+add a `.txt` with the post text in `scripts/linkedin/posts/` and a `{date: <today>,
+file}` entry in `scripts/linkedin/posts/schedule.json` on `main`, then
+`gh workflow run linkedin-scheduled-posts.yml` (2026-09-24). Note that this legacy
+workflow builds no link preview (see CLAUDE.md, LinkedIn automation).
 
 The three publish workflows are independent, so one can fail while the others
 succeed — on 2026-07-28 `expensive-form` went out to Vercel and LinkedIn but

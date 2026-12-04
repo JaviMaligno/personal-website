@@ -20,6 +20,9 @@ Sweep the outline. A figure is **required**, not optional, whenever a section co
 | The argument runs along N axes (cost, quality, speed) | A figure that shows all N: a 3D view, a density, small multiples, or colour/size for the extra axis. |
 | A layered stack, ladder, or hierarchy | The stack, top to bottom. |
 
+A figure with only two distinct values shows nothing: draw the structure instead (for instance,
+one cell per decision) (2026-09-04).
+
 If a section trips the test and you decide *not* to draw it, that's a judgement you should be
 able to defend in one sentence ("the three-item list is already the clearest form"). Silence is
 not a decision.

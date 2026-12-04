@@ -25,7 +25,9 @@ the steps and what goes with the article.
 
 ## On the publication day
 
-The cron lands the article on `main` in the afternoon or evening UTC. That day, check that the page
+The cron lands the article on `main` either at 00:28–01:16 UTC or at 15:00–20:15 UTC, and which
+one cannot be chosen (November 2026); for a date-sensitive piece, move the website a day earlier
+and let the native article (9:00) be the fixed-time piece. That day, check that the page
 is live (`https://www.javieraguilar.ai/en/blog/<slug>/` answers 200) before the native article's
 time. If it is not, look at the `scheduled-publish.yml` run first: an expired `PUBLISH_PAT` stops
 the push silently, and the native article then links to a 404.
@@ -34,7 +36,9 @@ the push silently, and the native article then links to a 404.
 
 `detect-new-posts.js` only picks up added files, so an edit produces no duplicate LinkedIn post and
 also never reaches Dev.to: re-run `devto-post.yml` with `post_path=src/content/blog/en/<slug>.md`.
-The original LinkedIn feed post has no automatic fix.
+The original LinkedIn feed post has no automatic fix. If the edit changes the thesis or the example
+(not just a typo), also edit the LinkedIn feed post (in the browser; the API returns 403) and the
+native article (a scheduled one must go back to drafts to be edited) (2026-11-14).
 
 ## Video Embeds
 

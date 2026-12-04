@@ -167,6 +167,8 @@ javieraguilar.ai
 - **Bold matching tech**: If job says "Langfuse", bold **Langfuse** in skills and bullets
 - **Adapt title**: Match role title to job (AI Engineer, MLOps, GenAI Consultant, etc.)
 - **Never put AGILabs under EXPERIENCE**: it is Javier's own brand, not an employer. Listed alongside two live contracts it produces three consecutive "Present" entries and readers conclude he is working three jobs at once — this has already cost him in real applications. It goes in its own section after EXPERIENCE (see template), where placement alone signals "independent practice" without needing a disclaimer.
+- **No model names, no end clients** (Javier, 2026-10-08): no specific model in a CV that goes out ("Claude Haiku 4.5 via AWS Bedrock" → AWS Bedrock; the vendor family, e.g. Anthropic Claude, is fine in skills), and no end-client names (Tirea, American Express, Westpac…): describe them by sector ("a major bank and a card issuer", "a steel corporation"). The master still has both, so sweep them before generating the PDF.
+- **Linkable "shipped" work**: client code is private, so the strongest link is a written case study of a system in production with its metrics; hard proof of adoption is the Bitbucket MCP server he authored (republished under his employer's npm scope for company-wide use: say "author", precisely). Never offer as a shipped link `oss-agent` (a personal toy he removed from the CV), the Carsa `AI-Complaints-Assistant` (an interview take-home) or `polymarket-trader` (no edge survived, wound down: a story to tell, not a link).
 - **Location**: Show "London, UK (EU/Schengen)" when EU location is relevant
 - **Languages section**: Move up if multilingual requirement mentioned
 
@@ -224,6 +226,7 @@ Note: `fontsize` only accepts 10/11/12pt — LaTeX silently ignores anything els
 - [ ] Job requirements extracted and listed
 - [ ] Top 3-4 projects matched with justification
 - [ ] AGILabs kept OUT of EXPERIENCE, in its own section
+- [ ] No model names and no end-client names in the generated CV
 - [ ] CV written to `docs/cvs/sources/`, cover letter to `docs/cvs/sources/`
 - [ ] DOCX + PDF built with the `cvfix.tex` header, landing in `docs/cvs/` and `docs/cvs/cover-letters/`
 - [ ] Page count checked with `pdfinfo` (CV ≈ 2 pages), arrows verified with `pdftotext`
