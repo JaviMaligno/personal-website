@@ -51,7 +51,7 @@ That rule has an awkward consequence for blocks that have no order of their own.
 <div class="cco-short">
 <p><strong>The short version</strong></p>
 <ul>
-<li><strong>Blocks with no order of their own can follow the cache.</strong> Reordering few-shot examples, retrieved documents or tool definitions so they match an already cached beginning is published work, not mine.</li>
+<li><strong>Blocks with no order of their own can follow the cache.</strong> Reordering few-shot examples, retrieved documents or tool definitions so they match an already cached beginning is published work.</li>
 <li><strong>Where the order meant nothing and the sets overlapped, it was close to free.</strong> On one open 3B model, the share of those tokens served from cache went from 12.8 % to 42.9 % (few-shot) and from 6.2 % to 22.6 % (news questions), and mean quality stayed within the 2-point margin I fixed in advance. Individual answers still changed, in both directions.</li>
 <li><strong>Where the order carried relevance, it cost 7.2 F1 points</strong>, and bought nothing, because nothing repeated.</li>
 <li><strong>Before reordering, check two things:</strong> whether your current order is worth anything, and whether your requests share enough blocks to clear about 22 % hits.</li>

@@ -38,7 +38,7 @@ Esa regla tiene una consecuencia incómoda para los bloques que no tienen un ord
 <div class="cco-short">
 <p><strong>La versión corta</strong></p>
 <ul>
-<li><strong>Los bloques sin orden propio pueden seguir a la caché.</strong> Reordenar ejemplos de few-shot, documentos recuperados o definiciones de herramientas para que coincidan con un principio ya cacheado es trabajo publicado, no mío.</li>
+<li><strong>Los bloques sin orden propio pueden seguir a la caché.</strong> Reordenar ejemplos de few-shot, documentos recuperados o definiciones de herramientas para que coincidan con un principio ya cacheado es trabajo publicado.</li>
 <li><strong>Donde el orden no significaba nada y los conjuntos se solapaban, salió casi gratis.</strong> En un modelo abierto de 3B, la parte de esos tokens servida desde la caché pasó del 12,8 % al 42,9 % (few-shot) y del 6,2 % al 22,6 % (preguntas sobre noticias), y la calidad media se quedó dentro del margen de 2 puntos que fijé de antemano. Aun así, respuestas concretas cambiaron, en las dos direcciones.</li>
 <li><strong>Donde el orden llevaba relevancia, costó 7,2 puntos de F1</strong>, a cambio de nada, porque nada se repetía.</li>
 <li><strong>Antes de reordenar, comprueba dos cosas:</strong> si tu orden actual vale algo y si tus peticiones comparten suficientes bloques como para pasar de un 22 % de aciertos.</li>
