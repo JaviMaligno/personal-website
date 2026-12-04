@@ -2213,3 +2213,15 @@ On the right, show an engineer's messy real workbench during a collaboration wit
 
 Communicate the article's point through the objects: passing well-specified tests is real evidence, while open-ended work still involves ambiguity, changing context and deciding what to ask. Do not imply cheating, failed exams or a broken AI. Use clean geometric composition and strong visual hierarchy, crisp edges, subtle tactile paper texture, controlled shadows, and enough breathing room for the scene to read at thumbnail size. Balance teal, amber, graphite and off-white accents; reserve green for the exam check marks. Keep all text short, legible, generic and integrated naturally into objects. No headline or article title printed in the image. No logos, model names, company names, brand names, people, faces, hands, humanoid robots, text-heavy poster, purple gradient blobs, bokeh or watermark.
 ```
+
+## "This Time" Became "Always" (this-time-became-always) — 2026-12-04
+
+- Articles: `src/content/blog/en/this-time-became-always.md`, `src/content/blog/es/this-time-became-always.md`
+- Image: `public/blog/this-time-became-always.png`
+- Generated: 2026-12-04 with Codex (`image_gen`), prompt written by Codex from the article and the style constraints:
+
+```text
+Create a 1020×510 blog hero, wide 2:1. Show the moment an agent turns one editorial decision into a permanent memory. Draw a close overhead view of a graphite work surface. On the left, five off-white script sheets are fanned just enough to count, with sparse typesetting marks and a teal paper band reading “One at a time”. A single fine arrow leads from the band to an open editor pane on the right. Its small header reads “Memory index”. Among a few muted index rows, one selected entry reads “Never batch” in crisp amber monospace, with an insertion cursor at its end. Halfway along the arrow, a torn teal scope tag reading “Full scripts” has fallen just below the line. Give the tag a perforated edge that visibly matches the end of the paper band. The eye should catch what was left behind as it follows the instruction across the desk.
+
+Refined technical editorial illustration for a professional developer blog. Use clean geometric shapes, subtle ink grain, shallow paper shadows and precise, high-contrast lettering. Balance graphite, deep teal, amber and warm off-white across the frame. Keep the objects and all four short labels legible at thumbnail size, with generous breathing room around the edges. Use only the quoted text. Omit the article title, people, logos, brand names, poster headlines, purple gradient blobs and bokeh.
+```

@@ -5,6 +5,7 @@ pubDate: 2026-12-26
 tags: ["Agents", "Memory", "Context", "AI Safety"]
 lang: en
 translationKey: this-time-became-always
+heroImage: "/blog/this-time-became-always.png"
 linkedinLinks:
   - label: "The Memory Trap (paper)"
     url: "https://arxiv.org/abs/2611.07554"

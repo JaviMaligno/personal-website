@@ -5,6 +5,7 @@ pubDate: 2026-12-26
 tags: ["Agentes", "Memoria", "Contexto", "Seguridad IA"]
 lang: es
 translationKey: this-time-became-always
+heroImage: "/blog/this-time-became-always.png"
 ---
 
 [En septiembre audité las memorias que guarda mi agente](/es/blog/the-memory-that-was-true) y encontré tres caducadas: ciertas cuando se escribieron, y caducadas solas porque el trabajo siguió adelante. Esa es una forma de fallar de una memoria. No es la que más corrijo.
