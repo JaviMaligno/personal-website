@@ -560,6 +560,9 @@
     "subtitle": "Get insights on AI automation and agentic systems",
     "placeholder": "Your email",
     "submit": "Subscribe",
+    "sending": "Subscribing…",
+    "success": "Done! You're on the list.",
+    "error": "Something went wrong. Please try again in a moment.",
     "privacy": "No spam. Unsubscribe anytime."
   },
   "footer": {
