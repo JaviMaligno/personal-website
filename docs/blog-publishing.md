@@ -19,6 +19,12 @@ triggers, in parallel, three independent workflows:
 There is no un-publish. Stagger articles **one per day** — never merge two on the
 same day.
 
+**Cadence.** The owner's preferred rhythm (since 2026-09-18) is **one article every three
+days**, not one a day: a daily rhythm empties the backlog in a week and leaves no time to
+review the LinkedIn post each publication fires. A reactive or topical article can take the
+first free date on his call; the rest keep the three-day step. Each article is merged on his
+explicit signal, never two because "both are ready".
+
 ## Scheduling a publication
 
 Publishing is driven by **one manifest and one daily workflow**:
@@ -102,6 +108,23 @@ after its entry has been removed; unknown slugs still fail.
 The canary rehearses exactly this merge/cleanup/commit sequence. It retains a
 snapshot of the initial queue for orphan detection and fails the run after
 reporting blockers, rather than leaving a green workflow with only an issue.
+
+### When the canary fails: the auto-fix routine
+
+`notify-failure.yml` pings Telegram when the canary goes red, and the canary opens a **new**
+issue on every failure (closing the previous one as superseded). A Claude Code cloud routine,
+"Publish canary auto-fix (personal-website)", is triggered by GitHub `issues.opened` on this
+repo: it diagnoses the failure and fixes it. Conflicts and content failures on an article
+branch are pushed straight to that `blog/*` branch (the owner's choice, knowing it publishes
+without review); failures on `main` become a PR to `main`, never a push or merge. It reports in
+the issue, signed "🤖 canary auto-fix", and finds its earlier reports in the closed issues.
+Before opening a session for a red canary, check whether the routine already commented.
+Deterministic checks belong in CI instead: since #220, PRs to `main` run
+`node --test scripts/*/*.test.mjs`, which stops date collisions between the manifest and the
+LinkedIn `schedule.json` at the PR.
+
+The canary stays in `notify-failure.yml` until a first real failure has gone through the
+routine; then only the canary is removed from that list.
 
 ### The cron runs late — and can be dropped entirely
 

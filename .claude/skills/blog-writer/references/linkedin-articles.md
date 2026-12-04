@@ -148,6 +148,15 @@ text and press Schedule ("Post schedule updated"). Leaving the editor with Back
 asks to discard changes; with no changes made, discarding keeps the entry. The
 "View scheduled posts" link in the toast reopens the list.
 
+If the "…" menu of a scheduled article offers no "Move to drafts" (seen on 2026-11-05: only
+Post now / Delete / Modify post schedule / Edit post / Duplicate as draft), or a draft moved
+back fails to reschedule ("Oops - we were unable to complete your request"): **Duplicate as
+draft** opens a full copy (cover, figures, captions) titled "Copy of …". Fix the copy, remove
+"Copy of " from its title, let Javier press Delete on the original (the agent does not delete),
+then schedule the copy and write its intro after the date. The Scheduled list has no ids and is
+not sorted across pages: press "Show more" before deciding an entry is gone, and with two
+entries of the same title act only when one is left.
+
 **The intro is a feed post.** Write it with the same rule as the
 `linkedinSummary` (see `linkedin-post.md`): the general lesson first, the case
 as evidence, then what the article adds. Two or three sentences.

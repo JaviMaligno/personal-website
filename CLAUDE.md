@@ -138,6 +138,20 @@ interface Project {
    - Under `projectDetails.<key>`: `problem`, `solution`, `outcomes[]`
 3. (Optional) Add diagram to `src/diagrams/index.ts` if `hasDiagram: true`
 
+### Plugins & Skills section
+
+- **Home teaser + full page.** The home shows a Skills teaser between `Services` and `Projects`
+  (`Skills.astro`, the skills with `featured: true` in `src/data/skills.ts`, plus "View all
+  skills"); the full grouped grid lives at `/en/skills` and `/es/skills` (`Skills.astro` with
+  `full`). Each card is a `SkillCard.astro`. Skills is also a Project Type in Pricing.
+- **Skill cards.** Public skills deep-link to their folder in the public skills repo; internal
+  ones get the grey badge and are anonymised (no client name, no code link). No client names in
+  cards, copy or commit messages of either public repo.
+- **Plugin cards** come from `src/data/plugins.ts` with their copy under `skills.plugins.<key>`
+  in `en.json` / `es.json`. `PluginHero.astro` plays each plugin's vertical videos from
+  `public/videos/plugins/<slug>.mp4` with `<slug>.jpg` as the poster. When a plugin's phases or
+  skills change, update both the data entry and its i18n copy.
+
 ### Component Architecture
 
 Each page section is a self-contained `.astro` component with:
@@ -222,7 +236,10 @@ Use the API tooling in the repo, not browser automation, for posting:
   standalone `.txt` posts from `scripts/linkedin/posts/schedule.json` via
   `scripts/linkedin/post-standalone.js` (supports `--dry-run`, multi-image, mentions as
   `@[Name](urn:li:organization:ID)`, and media at the repo root: `video-linkedin.*` or
-  `image.png`). It uses the legacy v2 `ugcPosts` API, which builds no link preview: a
+  `image.png`). A video post is `scripts/linkedin/posts/<name>.txt` plus a folder of the
+  same name holding its `video.mp4` (with audio); `scripts/linkedin/media.js` picks that
+  folder first, so several scheduled video posts can coexist. It uses the legacy v2
+  `ugcPosts` API, which builds no link preview: a
   post with no media of its own that links a YouTube video gets the video's thumbnail
   as its image (`youtube-thumbnail.js`) — the video must be public by then.
   It can be dispatched by hand safely: a run that posts leaves a `linkedin-posted-<date>`
