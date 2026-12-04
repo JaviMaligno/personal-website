@@ -39,9 +39,9 @@ Esa regla tiene una consecuencia incómoda para los bloques que no tienen un ord
 <p><strong>La versión corta</strong></p>
 <ul>
 <li><strong>Los bloques sin orden propio pueden seguir a la caché.</strong> Reordenar ejemplos de few-shot, documentos recuperados o definiciones de herramientas para que coincidan con un principio ya cacheado es trabajo publicado, no mío.</li>
-<li><strong>Donde el orden no significaba nada y los conjuntos se solapaban, salió casi gratis.</strong> En un modelo abierto de 3B, la parte de esos tokens servida desde la caché pasó del 12,8 % al 42,9 % (few-shot) y del 6,2 % al 22,6 % (preguntas sobre noticias), y la calidad media se quedó dentro del margen de 2 puntos que fijé de antemano. Aun así, respuestas concretas cambiaron, en las dos direcciones.</li>
+<li><strong>Donde el orden no significaba nada y los conjuntos se solapaban, salió casi gratis.</strong> En un modelo abierto de 3B, la parte de esos tokens servida desde la caché pasó del 12,8 % al 42,9 % (few-shot) y del 6,2 % al 22,6 % (preguntas sobre noticias), y la calidad media se quedó dentro del margen de 2 puntos que fijé de antemano. Aun así, respuestas concretas cambiaron, en las dos direcciones.</li>
 <li><strong>Donde el orden llevaba relevancia, costó 7,2 puntos de F1</strong>, a cambio de nada, porque nada se repetía.</li>
-<li><strong>Antes de reordenar, comprueba dos cosas:</strong> si tu orden actual vale algo y si tus peticiones comparten suficientes bloques como para pasar de un 22 % de aciertos.</li>
+<li><strong>Antes de reordenar, comprueba dos cosas:</strong> si tu orden actual vale algo y si tus peticiones comparten suficientes bloques como para pasar de un 22 % de aciertos.</li>
 </ul>
 </div>
 
@@ -88,9 +88,11 @@ Esa regla tiene una consecuencia incómoda para los bloques que no tienen un ord
 
 **Que merezca la pena depende de cuántas veces acierte.** En [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) y en los modelos actuales de [OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching), escribir un token en la caché cuesta 1,25 veces el precio normal de entrada (con duraciones de 5 y 30 minutos respectivamente), y volver a leerlo cuesta 0,1 veces en la mayoría de modelos. Si una parte $h$ de los tokens de una región sale de la caché y el resto se escribe, cachear esa región cuesta $0{,}1\,h + 1{,}25\,(1-h)$ veces lo que costaría no cachearla. Eso queda por debajo de 1 solo cuando
 
-$$h > \frac{1{,}25 - 1}{1{,}25 - 0{,}1} \approx 21{,}7\,\%$$
+$$
+h > \frac{1{,}25 - 1}{1{,}25 - 0{,}1} \approx 21{,}7\,\%
+$$
 
-**Conclusión de esta parte: cachear una región que acierta menos de un 22 % de las veces cuesta más que no cachearla.** Ese número vuelve al final.
+**Conclusión de esta parte: cachear una región que acierta menos de un 22 % de las veces cuesta más que no cachearla.** Ese número vuelve al final.
 
 ## La idea está publicada; su precio no
 
@@ -123,34 +125,34 @@ Para cada pregunta calculé la respuesta con hasta siete órdenes de los mismos 
 
 Para saber cuánto acertaría cada orden, pasé cada flujo de peticiones por una caché de prefijos simulada, en la que una entrada caduca 200 peticiones después de su último uso. **La tasa de aciertos es la parte de los tokens de ejemplos o pasajes que saldría de la caché**: un recuento de tokens, no un tiempo. Las preguntas que evalué son las últimas de cada flujo, así que la caché ya estaba caliente.
 
-La medida de calidad es el acierto en TREC (la parte de las preguntas bien clasificadas) y el [F1](https://es.wikipedia.org/wiki/Valor-F) en los conjuntos de preguntas y respuestas (el solapamiento de palabras entre la respuesta y la correcta), las dos en puntos de 0 a 100. Antes de lanzar nada fijé la regla: **reordenar es aceptable si el intervalo [bootstrap](https://es.wikipedia.org/wiki/Bootstrapping_(estad%C3%ADstica)) pareado del 95 % del cambio de calidad se queda por encima de −2 puntos.**
+La medida de calidad es el acierto en TREC (la parte de las preguntas bien clasificadas) y el [F1](https://es.wikipedia.org/wiki/Valor-F) en los conjuntos de preguntas y respuestas (el solapamiento de palabras entre la respuesta y la correcta), las dos en puntos de 0 a 100. Antes de lanzar nada fijé la regla: **reordenar es aceptable si el intervalo [bootstrap](https://es.wikipedia.org/wiki/Bootstrapping_(estad%C3%ADstica)) pareado del 95 % del cambio de calidad se queda por encima de −2 puntos.**
 
 ## Donde el orden no significaba nada: el triple de reutilización, la misma calidad media
 
-**Con ocho ejemplos, seguir a la caché subió la parte cacheada de los ejemplos del 12,8 % al 42,9 %, y el acierto no bajó: pasó del 70,1 % de preguntas bien al 72,3 %, un cambio de +2,2 puntos [+0,3, +4,0].** Eso cumple el margen. La subida en sí dice menos de la caché que de la referencia: el orden «el más parecido al final» de la aplicación no estaba ayudando, porque los dos órdenes aleatorios puntuaron más o menos igual.
+**Con ocho ejemplos, seguir a la caché subió la parte cacheada de los ejemplos del 12,8 % al 42,9 %, y el acierto no bajó: pasó del 70,1 % de preguntas bien al 72,3 %, un cambio de +2,2 puntos [+0,3, +4,0].** Eso cumple el margen. La subida en sí dice menos de la caché que de la referencia: el orden «el más parecido al final» de la aplicación no estaba ayudando, porque los dos órdenes aleatorios puntuaron más o menos igual.
 
-**En MultiHopRAG, la parte cacheada de los pasajes pasó del 6,2 % al 22,6 %, y el F1 se movió +1,3 puntos [−0,5, +3,1] desde 56,1.** También cumple el margen.
+**En MultiHopRAG, la parte cacheada de los pasajes pasó del 6,2 % al 22,6 %, y el F1 se movió +1,3 puntos [−0,5, +3,1] desde 56,1.** También cumple el margen.
 
-**Con dieciséis ejemplos el resultado no es concluyente.** La parte cacheada pasó del 4,1 % al 20,0 % y el acierto se movió −0,6 puntos [−2,3, +1,2] desde el 79,4 %: el intervalo admite tanto una pérdida mayor que el margen como una pequeña ganancia.
+**Con dieciséis ejemplos el resultado no es concluyente.** La parte cacheada pasó del 4,1 % al 20,0 % y el acierto se movió −0,6 puntos [−2,3, +1,2] desde el 79,4 %: el intervalo admite tanto una pérdida mayor que el margen como una pequeña ganancia.
 
-**Misma calidad media no es lo mismo que mismas respuestas.** Con ocho ejemplos, el orden de la caché convirtió 117 respuestas incorrectas en correctas y 84 correctas en incorrectas, de 1.500. En MultiHopRAG, el F1 subió en 39 preguntas y bajó en 27, de 850. Ese movimiento es normal en este modelo: dos órdenes aleatorios ya discrepan en 218 de las 1.500 respuestas de TREC (14,5 %). Pero mis datos no demuestran que el orden de la caché cambie menos respuestas que uno aleatorio, así que no lo afirmo. Si tu aplicación necesita la misma respuesta cada vez que ve los mismos bloques, cualquier reordenación es un cambio que vas a notar.
+**Misma calidad media no es lo mismo que mismas respuestas.** Con ocho ejemplos, el orden de la caché convirtió 117 respuestas incorrectas en correctas y 84 correctas en incorrectas, de 1.500. En MultiHopRAG, el F1 subió en 39 preguntas y bajó en 27, de 850. Ese movimiento es normal en este modelo: dos órdenes aleatorios ya discrepan en 218 de las 1.500 respuestas de TREC (14,5 %). Pero mis datos no demuestran que el orden de la caché cambie menos respuestas que uno aleatorio, así que no lo afirmo. Si tu aplicación necesita la misma respuesta cada vez que ve los mismos bloques, cualquier reordenación es un cambio que vas a notar.
 
 <figure class="cco-fig">
 <svg viewBox="0 0 600 400" role="img" aria-label="Por escenario, aciertos de caché comprados y cambio de calidad con intervalos del 95 por ciento: TREC con 8 ejemplos pasa del 12,8 al 42,9 por ciento de tokens en caché con +2,2 puntos de acierto; TREC con 16 ejemplos del 4,1 al 20,0 por ciento, −0,6 puntos, no concluyente; MultiHopRAG del 6,2 al 22,6 por ciento, +1,3 de F1; HotpotQA compra un 0,07 por ciento y pierde 7,2 de F1." font-family="Inter,system-ui,sans-serif">
 <text x="270.0" y="26" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">Tokens servidos de caché</text>
 <text x="495.0" y="26" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">Cambio de calidad frente a la app</text>
 <line x1="178.0" y1="52" x2="178.0" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="178.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">0 %</text>
+<text x="178.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">0 %</text>
 <line x1="214.8" y1="52" x2="214.8" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="214.8" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">10 %</text>
+<text x="214.8" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">10 %</text>
 <line x1="251.6" y1="52" x2="251.6" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="251.6" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">20 %</text>
+<text x="251.6" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">20 %</text>
 <line x1="288.4" y1="52" x2="288.4" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="288.4" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">30 %</text>
+<text x="288.4" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">30 %</text>
 <line x1="325.2" y1="52" x2="325.2" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="325.2" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">40 %</text>
+<text x="325.2" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">40 %</text>
 <line x1="362.0" y1="52" x2="362.0" y2="296" stroke="rgba(255,255,255,0.07)"/>
-<text x="362.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">50 %</text>
+<text x="362.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">50 %</text>
 <line x1="402.0" y1="52" x2="402.0" y2="296" stroke="rgba(255,255,255,0.07)"/>
 <text x="402.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">−12,0</text>
 <line x1="433.0" y1="52" x2="433.0" y2="296" stroke="rgba(255,255,255,0.07)"/>
@@ -166,7 +168,7 @@ La medida de calidad es el acierto en TREC (la parte de las preguntas bien clasi
 <line x1="588.0" y1="52" x2="588.0" y2="296" stroke="rgba(255,255,255,0.07)"/>
 <text x="588.0" y="312" text-anchor="middle" fill="#94a3b8" font-size="10">+6,0</text>
 <line x1="257.856" y1="52" x2="257.856" y2="296" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.3"/>
-<text x="261.856" y="62" fill="#fbbf24" font-size="10">umbral 21,7 %</text>
+<text x="261.856" y="62" fill="#fbbf24" font-size="10">umbral 21,7 %</text>
 <line x1="505.3333333333333" y1="52" x2="505.3333333333333" y2="296" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.3"/>
 <text x="501.3333333333333" y="62" text-anchor="end" fill="#fbbf24" font-size="10">margen −2</text>
 <text x="10" y="89" fill="#e2e8f0" font-size="12" font-weight="600">TREC few-shot</text>
@@ -216,14 +218,14 @@ La medida de calidad es el acierto en TREC (la parte de las preguntas bien clasi
 <text x="495.0" y="330" text-anchor="middle" fill="#64748b" font-size="9.5">puntos de acierto o de F1</text>
 <text x="270.0" y="330" text-anchor="middle" fill="#64748b" font-size="9.5">HotpotQA: orden por hash del contenido (nada que reutilizar)</text>
 </svg>
-<figcaption>Donde los bloques no tienen un orden útil y los conjuntos se solapan (las tres primeras filas), el orden elegido por la caché compró tres veces más tokens en caché sin pérdida medible en la calidad media; donde el orden llevaba relevancia y nada se repite (HotpotQA), costó 7,2 puntos de F1 a cambio de casi nada. Las barras son intervalos pareados del 95 %; los aciertos son simulados, con entradas que caducan 200 peticiones después de su último uso.</figcaption>
+<figcaption>Donde los bloques no tienen un orden útil y los conjuntos se solapan (las tres primeras filas), el orden elegido por la caché compró tres veces más tokens en caché sin pérdida medible en la calidad media; donde el orden llevaba relevancia y nada se repite (HotpotQA), costó 7,2 puntos de F1 a cambio de casi nada. Las barras son intervalos pareados del 95 %; los aciertos son simulados, con entradas que caducan 200 peticiones después de su último uso.</figcaption>
 </figure>
 
 ## Donde el orden llevaba relevancia: 7,2 puntos a cambio de nada
 
 **En HotpotQA el orden de la aplicación hacía un trabajo real, y todos los órdenes que lo descartaron perdieron.** Ordenar los diez párrafos de cada pregunta por BM25 puso un párrafo de apoyo el primero en 448 de 500 prompts, frente a 97 de 500 en el orden del propio dataset, y los dos párrafos de apoyo en las dos primeras posiciones en 187 prompts, frente a 9. El orden por hash perdió 7,2 puntos de F1 [−10,6, −3,9] (desde 60,6) y 7,6 puntos de coincidencia exacta; el anclado perdió 5,6, y los dos aleatorios 4,5 y 6,7.
 
-**Y no había nada que comprar.** Los párrafos de preguntas distintas de HotpotQA casi nunca se repiten, así que el orden por hash habría servido desde la caché un 0,07 % de sus tokens. Toda la pérdida, nada de ganancia.
+**Y no había nada que comprar.** Los párrafos de preguntas distintas de HotpotQA casi nunca se repiten, así que el orden por hash habría servido desde la caché un 0,07 % de sus tokens. Toda la pérdida, nada de ganancia.
 
 La objeción obvia es que HotpotQA es injusto con la caché, porque ahí nada se repite. Para eso está: así es la recuperación abierta sobre un corpus grande, y en esa situación lo único que puede hacer la reordenación es afectar a las respuestas. En los contextos de LongBench, donde el orden no llevaba ningún ranking, el orden por hash movió el F1 −0,2 puntos [−4,4, +3,9]: demasiado pocas preguntas para decir nada en ningún sentido.
 
@@ -231,14 +233,14 @@ La objeción obvia es que HotpotQA es injusto con la caché, porque ahí nada se
 
 ## Dos caminos intermedios y una costumbre que no aguantó
 
-**Devolver el ejemplo más relevante junto a la pregunta redujo cuántas respuestas cambiaban, a costa de aciertos.** Con ocho ejemplos, el orden anclado cambió la respuesta, frente al orden de la aplicación, en el 10,8 % de las preguntas en lugar del 16,3 % de la popularidad sin más, y su parte cacheada bajó del 30,6 % al 26,3 %. Con dieciséis ejemplos, un 11,9 % en lugar de un 14,0 %, con un 10,7 % de aciertos en lugar de un 11,7 %. En MultiHopRAG no redujo los cambios (15,2 % frente a 14,0 %).
+**Devolver el ejemplo más relevante junto a la pregunta redujo cuántas respuestas cambiaban, a costa de aciertos.** Con ocho ejemplos, el orden anclado cambió la respuesta, frente al orden de la aplicación, en el 10,8 % de las preguntas en lugar del 16,3 % de la popularidad sin más, y su parte cacheada bajó del 30,6 % al 26,3 %. Con dieciséis ejemplos, un 11,9 % en lugar de un 14,0 %, con un 10,7 % de aciertos en lugar de un 11,7 %. En MultiHopRAG no redujo los cambios (15,2 % frente a 14,0 %).
 
-**Ordenar por un hash del contenido da parte de la ganancia sin ningún estado.** No necesita registro de lo que hay en caché, solo que todas las peticiones usen la misma ordenación. Llegó al 28,0 % de aciertos con ocho ejemplos (frente al 42,9 % siguiendo a la caché) y al 12,2 % en MultiHopRAG (frente al 22,6 %): entre un tercio y la mitad de la ganancia, según el escenario.
+**Ordenar por un hash del contenido da parte de la ganancia sin ningún estado.** No necesita registro de lo que hay en caché, solo que todas las peticiones usen la misma ordenación. Llegó al 28,0 % de aciertos con ocho ejemplos (frente al 42,9 % siguiendo a la caché) y al 12,2 % en MultiHopRAG (frente al 22,6 %): entre un tercio y la mitad de la ganancia, según el escenario.
 
 ```python
 import hashlib
 
-# Bloques sin orden propio, ordenados igual en todas las peticiones
+# Mismos bloques, mismo orden, en cada petición
 blocks.sort(key=lambda text: hashlib.sha1(text.encode()).hexdigest())
 ```
 
@@ -246,27 +248,27 @@ blocks.sort(key=lambda text: hashlib.sha1(text.encode()).hexdigest())
 
 ## Cuánto compra depende de tu tráfico
 
-**Las tasas de aciertos de arriba son un escenario, y la misma reordenación compra cantidades muy distintas en otro.** En la simulación una entrada vive 200 peticiones después de su último uso. Sobre las mismas preguntas de MultiHopRAG, con entradas que caducan a las 20 peticiones el orden de la caché sube la parte cacheada del 1,8 % al 10,0 %; con entradas que no caducan nunca, del 30,7 % al 49,9 %. (Con cada una de esas duraciones la caché elegiría otros órdenes, así que los resultados de calidad de arriba valen solo para el escenario de 200 peticiones.)
+**Las tasas de aciertos de arriba son un escenario, y la misma reordenación compra cantidades muy distintas en otro.** En la simulación una entrada vive 200 peticiones después de su último uso. Sobre las mismas preguntas de MultiHopRAG, con entradas que caducan a las 20 peticiones el orden de la caché sube la parte cacheada del 1,8 % al 10,0 %; con entradas que no caducan nunca, del 30,7 % al 49,9 %. (Con cada una de esas duraciones la caché elegiría otros órdenes, así que los resultados de calidad de arriba valen solo para el escenario de 200 peticiones.)
 
 <figure class="cco-fig">
 <svg viewBox="0 0 600 230" role="img" aria-label="Aciertos de caché en MultiHopRAG con el orden de la aplicación y el elegido por la caché con tres duraciones: del 1,8 al 10,0 por ciento si las entradas caducan tras 20 peticiones, del 6,2 al 22,6 tras 200, del 30,7 al 49,9 si no caducan; el umbral de rentabilidad es el 21,7 por ciento." font-family="Inter,system-ui,sans-serif">
 <text x="382.5" y="26" text-anchor="middle" fill="#e2e8f0" font-size="11.5" font-weight="600">MultiHopRAG: parte de los tokens de pasajes servida de caché</text>
 <line x1="190.0" y1="44" x2="190.0" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="190.0" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">0 %</text>
+<text x="190.0" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">0 %</text>
 <line x1="254.16666666666669" y1="44" x2="254.16666666666669" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="254.16666666666669" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">10 %</text>
+<text x="254.16666666666669" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">10 %</text>
 <line x1="318.33333333333337" y1="44" x2="318.33333333333337" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="318.33333333333337" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">20 %</text>
+<text x="318.33333333333337" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">20 %</text>
 <line x1="382.5" y1="44" x2="382.5" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="382.5" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">30 %</text>
+<text x="382.5" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">30 %</text>
 <line x1="446.6666666666667" y1="44" x2="446.6666666666667" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="446.6666666666667" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">40 %</text>
+<text x="446.6666666666667" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">40 %</text>
 <line x1="510.8333333333333" y1="44" x2="510.8333333333333" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="510.8333333333333" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">50 %</text>
+<text x="510.8333333333333" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">50 %</text>
 <line x1="575.0" y1="44" x2="575.0" y2="185" stroke="rgba(255,255,255,0.07)"/>
-<text x="575.0" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">60 %</text>
+<text x="575.0" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">60 %</text>
 <line x1="329.2416666666667" y1="44" x2="329.2416666666667" y2="185" stroke="#f59e0b" stroke-dasharray="4 4" stroke-width="1.3"/>
-<text x="333.2416666666667" y="54" fill="#fbbf24" font-size="10">umbral 21,7 %</text>
+<text x="333.2416666666667" y="54" fill="#fbbf24" font-size="10">umbral 21,7 %</text>
 <text x="10" y="84" fill="#e2e8f0" font-size="11.5">caducan tras 20 peticiones</text>
 <line x1="201.3575" y1="80" x2="253.91" y2="80" stroke="#64748b" stroke-width="2"/>
 <circle cx="201.3575" cy="80" r="5" fill="#1a1a24" stroke="#94a3b8" stroke-width="2"/>
@@ -291,14 +293,14 @@ blocks.sort(key=lambda text: hashlib.sha1(text.encode()).hexdigest())
 <figcaption>La misma reordenación sobre las mismas preguntas compra cantidades muy distintas según cuánto tráfico llega a la caché antes de que caduquen las entradas. Solo por encima de la línea discontinua cachear esta región cuesta menos que no cachearla, con la escritura a 1,25× y la lectura a 0,1× del precio de entrada.</figcaption>
 </figure>
 
-**Conclusión de esta parte: que reordenar compense depende menos de la política que de cuántas peticiones llegan a la caché mientras sus bloques siguen en ella.** En el escenario de 200 peticiones, el orden de la aplicación queda por debajo del umbral del 21,7 % en todos los escenarios; seguir a la caché sube los prompts de ocho ejemplos muy por encima (42,9 %) y deja MultiHopRAG justo en él (22,6 %).
+**Conclusión de esta parte: que reordenar compense depende menos de la política que de cuántas peticiones llegan a la caché mientras sus bloques siguen en ella.** En el escenario de 200 peticiones, el orden de la aplicación queda por debajo del umbral del 21,7 % en todos los escenarios; seguir a la caché sube los prompts de ocho ejemplos muy por encima (42,9 %) y deja MultiHopRAG justo en él (22,6 %).
 
 ## Qué haría con mis propios prompts
 
 **Antes de reordenar nada, comprobaría dos cosas.**
 
 1. **¿Vale algo mi orden actual?** Lanza las mismas preguntas con los bloques barajados y compara. Si la calidad baja, como con el ranking BM25 en HotpotQA, el orden lleva información: mantenlo, o al menos deja el bloque más relevante donde el modelo lo espera. Si no se mueve nada, el orden se puede regalar.
-2. **¿Comparten bloques mis peticiones?** Registra qué bloques usa cada petición y pásalos por una caché de prefijos sencilla con la duración que te da tu proveedor. Si la tasa de aciertos se queda por debajo del 22 % y tu proveedor cobra las escrituras en caché, cachear esa región cuesta más de lo que ahorra, sea cual sea el orden.
+2. **¿Comparten bloques mis peticiones?** Registra qué bloques usa cada petición y pásalos por una caché de prefijos sencilla con la duración que te da tu proveedor. Si la tasa de aciertos se queda por debajo del 22 % y tu proveedor cobra las escrituras en caché, cachear esa región cuesta más de lo que ahorra, sea cual sea el orden.
 
 Si las dos respuestas son favorables, ordenar los bloques por un hash de su contenido es el paso que no necesita infraestructura, y seguir a la caché es el paso que compra el resto. En cualquier caso, el cambio se nota en respuestas concretas antes que en la media.
 
@@ -307,8 +309,8 @@ Si las dos respuestas son favorables, ordenar los bloques por un hash de su cont
 - Un modelo (Qwen2.5-3B-Instruct, media precisión, siempre el token más probable) y un único flujo de peticiones por escenario.
 - Las tasas de aciertos son partes simuladas de los tokens de ejemplos o pasajes, con una sola duración de caché y contando solo bloques enteros: sin instrucciones compartidas, sin bloques parciales, sin tiempo de búsqueda. No se cronometró nada.
 - Los ejemplos de TREC son cortos: toda la región de ejemplos ocupa unos 125 o 250 tokens, por debajo del mínimo cacheable de cualquier proveedor. Lo que se traslada es la proporción y el efecto en la calidad, no la factura de este prompt concreto.
-- En HotpotQA, los órdenes por popularidad y de la caché de la ejecución eran por error copias del orden por hash, así que ahí solo el hash, el anclado y los aleatorios son comparaciones distintas. Órdenes de popularidad reales habrían acertado un 0,12 % de los tokens: no cambia nada de la lectura.
-- Las cinco comparaciones principales no están corregidas por multiplicidad. Al 99 %, las dos que cumplen el margen siguen por encima de −2, pero el intervalo de ocho ejemplos pasa a incluir el cero.
+- En HotpotQA, los órdenes por popularidad y de la caché de la ejecución eran por error copias del orden por hash, así que ahí solo el hash, el anclado y los aleatorios son comparaciones distintas. Órdenes de popularidad reales habrían acertado un 0,12 % de los tokens: no cambia nada de la lectura.
+- Las cinco comparaciones principales no están corregidas por multiplicidad. Al 99 %, las dos que cumplen el margen siguen por encima de −2, pero el intervalo de ocho ejemplos pasa a incluir el cero.
 - No probé definiciones de herramientas, que son el tercer tipo de bloque sin orden propio.
 
 ---
