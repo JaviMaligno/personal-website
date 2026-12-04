@@ -1,7 +1,7 @@
 ---
 title: "«Esta vez» se convirtió en «siempre»"
 description: "La memoria que más corrijo en mis agentes no está caducada: nunca fue cierta al tamaño con el que se escribió. Un caso concreto o una condición se convierte en una regla absoluta. Un paper nuevo mide lo mismo: el 93% de 599 notas de agentes salieron más amplias que lo que dijo el usuario. El arreglo que apunta es conservar el alcance en el que nació cada una. Para casi todo lo que recuerdan los agentes, yo iría más lejos: sacarlo de la memoria."
-pubDate: 2026-12-26
+pubDate: 2026-12-28
 tags: ["Agentes", "Memoria", "Contexto", "Seguridad IA"]
 lang: es
 translationKey: this-time-became-always

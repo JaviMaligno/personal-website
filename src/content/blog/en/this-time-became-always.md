@@ -1,7 +1,7 @@
 ---
 title: "\"This Time\" Became \"Always\""
 description: "The memory I correct most often in my agents isn't stale: it was never true at the size it was written. A specific case or a condition turns into an absolute rule. A new paper measures the same thing: 93% of 599 agent notes came out broader than what the user said. The fix it points to is keeping the scope each rule was born in. For most of what agents remember, I'd go further: take it out of memory."
-pubDate: 2026-12-26
+pubDate: 2026-12-28
 tags: ["Agents", "Memory", "Context", "AI Safety"]
 lang: en
 translationKey: this-time-became-always
