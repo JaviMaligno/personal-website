@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "more-than-one-way-to-prove-it",
-      "branch": "blog/more-than-one-way-to-prove-it",
-      "article": "src/content/blog/en/more-than-one-way-to-prove-it.md",
-      "date": "2026-12-05"
-    },
-    {
       "slug": "the-task-not-the-model",
       "branch": "blog/the-task-not-the-model",
       "article": "src/content/blog/en/the-task-not-the-model.md",
