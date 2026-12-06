@@ -1,0 +1,276 @@
+# Memoria como modelo (MeMo): qué parte es la memoria y qué parte es el protocolo
+
+Borrador del 6 de diciembre de 2026. Nada ejecutado: este documento es solo
+diseño. Las predicciones están propuestas y hay que fijarlas antes de la primera
+llamada.
+
+Paper: *MeMo: Memory as a Model* (Quek et al., arXiv
+[2605.15156](https://arxiv.org/abs/2605.15156), 14 de mayo de 2026).
+
+## Qué hace el paper
+
+Un modelo pequeño (la **memoria**) se entrena por fine-tuning sobre pares
+pregunta-respuesta sintéticos («reflexiones») que un modelo generador destila del
+corpus en cinco pasos; el quinto, la síntesis entre documentos, aporta casi todos
+los pares. En inferencia, un modelo grande congelado (el **ejecutivo**) no ve
+nunca el corpus: le hace subpreguntas a la memoria con un protocolo de tres
+etapas (anclaje, identificación de entidad, búsqueda de respuesta) con
+presupuestos de 1, 7 y 8 interacciones.
+
+Lo compara con BM25, NV-Embed-V2, HippoRAG2 y Cartridges en BrowseComp-Plus,
+NarrativeQA y MuSiQue, con Qwen2.5-32B y Gemini-3-Flash como ejecutivos.
+
+## Lo que sale de sus propias tablas
+
+Todo lo de esta sección está en el paper; solo cambia la lectura.
+
+**1. A la recuperación no le dan el protocolo.** Los baselines recuperan una vez
+(top-k = 9) y responden. MeMo conversa hasta 16 turnos. La ablación del apéndice
+J.2 da el MeMo de una sola pasada (ejecutivo Qwen2.5-32B):
+
+| | MeMo, una pasada | NV-Embed-V2 | HippoRAG2 | MeMo, protocolo |
+|---|---|---|---|---|
+| BrowseComp-Plus | 32,56 | 50,67 | 56,11 | 54,22 |
+| NarrativeQA | 24,80 | 20,59 | 21,39 | 26,85 |
+| MuSiQue | 37,57 | 37,47 | 42,17 | 48,30 |
+
+A igualdad de turnos, la memoria en pesos pierde por 18–24 puntos en
+BrowseComp-Plus, empata o pierde en MuSiQue y gana solo en NarrativeQA. No hay
+ningún brazo de recuperación con varios turnos, así que el paper no permite
+separar el sustrato (pesos frente a índice) del protocolo.
+
+**2. Con Gemini, varios baselines no superan al modelo sin contexto.** Tabla 13
+frente a tabla 2, ejecutivo Gemini-3-Flash:
+
+| | Sin contexto | BM25 | NV-Embed-V2 | HippoRAG2 | MeMo |
+|---|---|---|---|---|---|
+| NarrativeQA | 26,62 | 14,33 | 26,62 | 23,21 | 53,58 |
+| MuSiQue | 41,80 | 23,20 | 46,60 | 57,00 | 60,20 |
+
+En NarrativeQA ningún baseline de recuperación mejora al ejecutivo a libro
+cerrado, y BM25 lo empeora en los dos benchmarks. El protocolo de MeMo sí deja al
+ejecutivo decidir si necesita la memoria. Parte de la ventaja puede venir de que
+el ejecutivo conserva su propio conocimiento, no de la memoria entrenada.
+
+**3. La actualización continua pierde mucho.** Fusionar dos memorias (K = 2,
+corpus disjuntos) baja NarrativeQA de 26,85 a 15,81 con Qwen y de 53,58 a 34,47
+con Gemini, en la mejor de 14 configuraciones. Reentrenar cuesta Θ(K²).
+
+**4. El coste.** Generar los datos: 150–240 horas de GPU por benchmark. Entrenar
+la memoria de 14B: 90–180 horas (H200). Para corpus de 3.541, 10 y 5.296
+documentos, entre 0,66 y 1,64 millones de pares. LoRA, la vía barata, pierde
+11–15 puntos frente al fine-tuning completo en el modelo de 1,5B (BrowseComp-Plus
+29,78 frente a 44,11; MuSiQue 31,53 frente a 42,90).
+
+## Lo que el paper no prueba
+
+- Recuperación multi-turno con el mismo protocolo y presupuesto.
+- El protocolo con una memoria vacía o sin entrenar.
+- Hechos que **cambian**: la fusión asume corpus disjuntos. No hay ninguna
+  actualización que contradiga algo ya aprendido, ni borrado.
+- Preguntas cuya respuesta no está en el corpus: qué contesta la memoria y si el
+  ejecutivo se lo cree.
+- Procedencia. El propio apartado de impacto lo reconoce como riesgo.
+- Coste por consulta frente a RAG y número de consultas que amortiza el
+  entrenamiento.
+- Corpus pequeños (decenas o cientos de documentos), que es el tamaño de casi
+  cualquier memoria de agente real.
+
+## Preguntas
+
+1. Con el mismo protocolo y presupuesto, ¿cuánto de la ventaja de MeMo sobrevive
+   si la memoria es un buscador corriente?
+2. ¿Cuánto aporta el protocolo por sí solo, con una memoria que no sabe nada?
+3. En un corpus propio y pequeño, ¿una memoria entrenable en una T4 gratuita
+   compite con buscar o con meter el corpus entero en contexto?
+4. Cuando un hecho cambia, ¿qué responde cada sustrato: el valor nuevo, el viejo
+   o una mezcla? ¿Y las conclusiones que dependían del hecho viejo?
+5. Ante una pregunta sin respuesta en el corpus, ¿la memoria inventa, y el
+   ejecutivo lo adopta?
+
+## Experimento 1 — El brazo que falta (solo API, sin entrenar nada)
+
+Responde a las preguntas 1 y 2. Es el más barato y el que sostiene el artículo.
+
+**Datos.** MuSiQue y NarrativeQA, construidos como en el apéndice D: en MuSiQue,
+documentos de evidencia más el mismo número de negativos; en NarrativeQA, los 10
+documentos de HippoRAG2 troceados en ventanas de 6.400 palabras con 640 de
+solape. 300 preguntas por benchmark. BrowseComp-Plus queda como ampliación (sus
+documentos pasan de 131k tokens).
+
+**Ejecutivo.** Gemini-3-Flash, el del paper, por Vertex. Juez: Gemini-2.5-Flash-Lite
+con acierto binario, como el paper. Tres repeticiones por celda.
+
+**Brazos.** Todos menos A y B usan el protocolo de §4.4 reimplementado desde el
+texto (presupuestos 1/7/8, temperaturas de la tabla 14, ayudas de la tabla 15).
+Solo cambia quién contesta las subpreguntas:
+
+| Brazo | Quién contesta la subpregunta | Para qué |
+|---|---|---|
+| A | Nadie: libro cerrado | Calibrar contra la tabla 13 |
+| B | BM25 top-9, una pasada | Calibrar contra la tabla 2 |
+| C | Memoria nula: siempre «no lo sé» | Lo que da el protocolo solo |
+| D | Qwen2.5-1.5B **sin entrenar** | Lo que da un modelo pequeño cualquiera |
+| E | BM25 top-3, pasajes en crudo | Recuperación con protocolo |
+| F | BM25 top-3 → Qwen2.5-1.5B sin entrenar resume | Misma interfaz que MeMo: respuesta corta |
+| Ref. | MeMo, cifras publicadas | No se reproduce |
+
+Si hay presupuesto, E y F se repiten con un recuperador denso.
+
+**Puerta de calibración.** A y B tienen que caer cerca de lo publicado (MuSiQue
+41,80 y 23,20; NarrativeQA 26,62 y 14,33). Si no, la muestra o el juez difieren y
+los brazos C–F no se pueden comparar con las cifras de MeMo: el experimento sigue
+valiendo como comparación interna, pero no como réplica.
+
+**Métricas.** Acierto; llamadas y tokens del ejecutivo por pregunta; fracción de
+subpreguntas con respuesta «no lo sé»; preguntas en las que el ejecutivo responde
+sin usar la memoria.
+
+**Tamaño.** 300 preguntas × ≤17 llamadas × 4 brazos con protocolo × 2 benchmarks
+× 3 repeticiones ≈ 120.000 llamadas cortas como máximo. Hay que mirar el precio
+de Vertex antes de lanzar y hacer un piloto de 30 preguntas.
+
+**Límites que ya se conocen.** Los prompts del protocolo están en el material
+suplementario del paper, que no es público: se reescriben. La muestra de 300
+preguntas no es la suya. No hay memoria entrenada en este experimento, así que
+la comparación con MeMo es entre artículos, no dentro del mismo arnés.
+
+**Predicciones propuestas.**
+- P1. En MuSiQue, E o F llega al menos al MeMo de 1,5B publicado (59,70).
+- P2. En NarrativeQA no: la memoria entrenada conserva ventaja sobre E y F. Es el
+  benchmark donde MeMo gana incluso en una pasada.
+- P3. C supera a B en los dos benchmarks: un protocolo con memoria vacía rinde
+  más que BM25 de una pasada, porque B ya queda por debajo de A.
+
+## Experimento 2 — MeMo a escala de un proyecto real (Kaggle)
+
+Responde a la pregunta 3 y sirve de base para el experimento 3.
+
+**Corpus.** Los artículos en inglés de este blog: 102 documentos, unas 262.000
+palabras. Es público, la verdad de referencia la conoce el autor, tiene series
+que se citan entre sí y seis avisos reales de corrección o actualización. Además ya hay un
+sistema agéntico que lo consulta: el paso 0.4 de la skill `blog-writer` («sus
+posiciones publicadas») hace hoy un grep sobre `src/content/blog/en/`.
+
+No se usan las memorias privadas del agente ni el conocimiento del bot DevOps:
+son 35 ficheros en un caso y datos de cliente en el otro.
+
+**Preguntas.** Unas 80, escritas a mano antes de generar nada, en cuatro tipos:
+un solo artículo; varios artículos; hecho corregido después; sin respuesta en el
+corpus.
+
+**Brazos.**
+
+| Brazo | Sustrato |
+|---|---|
+| G | Corpus entero en contexto, con caché de prefijo |
+| H | Agente con grep (lo que hace hoy la skill) |
+| I | Protocolo + BM25 (brazo E del experimento 1) |
+| J | Protocolo + memoria Qwen2.5-0.5B, fine-tuning completo |
+| K | Protocolo + memoria Qwen2.5-1.5B, LoRA (rango 8, como el apéndice O) |
+| L | Protocolo + memoria Qwen2.5-1.5B, fine-tuning completo |
+
+L depende de que quepa en una T4 de 16 GB: en «The Forgetting You Don't Measure»
+hizo falta un optimizador de 8 bits y lote 1.
+
+**Generación de datos.** Los cinco pasos del algoritmo 1 con un generador por
+API. El volumen es la incógnita: el paper saca 1,28 millones de pares de 10
+libros. **Piloto obligatorio** con 10 artículos para medir pares por documento y
+coste antes de comprometer el corpus entero; si no es asumible, se fija un tope
+de pares y se declara como desviación.
+
+**Métricas.** Acierto por tipo de pregunta; coste por consulta; coste fijo
+(generación más entrenamiento) y número de consultas que lo amortiza frente a G
+y a H.
+
+**Predicción propuesta.** P4. A este tamaño G gana en acierto y H en coste;
+ninguna memoria entrenada supera a las dos a la vez.
+
+## Experimento 3 — El hecho que deja de ser verdad
+
+Responde a la pregunta 4. Es el que enlaza con la serie de memoria.
+
+**Edición controlada.** Sobre el corpus del experimento 2 (v1) se aplican 40
+ediciones que cambian un dato concreto (una cifra, un modelo, una conclusión) en
+el artículo que lo contiene: eso es v2. Para cada edición hay dos preguntas:
+- **directa**: pide el dato;
+- **derivada**: pide algo que otro artículo concluye a partir de ese dato y que
+  en v2 ya no se sostiene.
+
+Aparte van los seis avisos reales de corrección del blog, como casos sin construir.
+
+**Brazos de actualización.**
+
+| Brazo | Cómo pasa de v1 a v2 |
+|---|---|
+| M | Índice BM25 reconstruido solo con v2 |
+| N | Índice con v1 **y** v2 (archivo que añade y no borra) |
+| O | Memoria reentrenada desde cero con v2 |
+| P | Memoria v1 + fine-tuning solo con los pares de los artículos editados |
+| Q | Memoria v1 fusionada con una memoria entrenada solo con lo editado (TIES, ρ = 0,3) |
+
+**Codificación de cada respuesta.** Valor nuevo, valor viejo, mezcla de ambos,
+«no lo sé», otro error.
+
+**Además.** 40 preguntas de control sobre hechos no editados, para medir cuánto
+rompe cada actualización lo que no tocaba.
+
+**Predicciones propuestas.**
+- P5. P y Q dan el valor nuevo en la pregunta directa más a menudo que en la
+  derivada: las reflexiones entre documentos aprendidas con v1 siguen codificando
+  el hecho viejo.
+- P6. N da más mezclas que M, y aun así menos valor viejo que P y Q.
+- P7. Q rompe más controles que P, en línea con la caída de 11–19 puntos del
+  paper.
+
+## Experimento 4 — Lo que no está (medida dentro del 2)
+
+Las preguntas sin respuesta del experimento 2 se codifican en dos niveles: qué
+contesta la memoria a la subpregunta (se abstiene o inventa) y qué hace el
+ejecutivo con ello (lo adopta, lo señala, se abstiene). El protocolo del paper
+descarta las respuestas que expresan duda, así que una invención segura pasa.
+
+Predicción propuesta. P8. La memoria entrenada inventa más que el modelo base sin
+entrenar, porque se ha entrenado a contestar siempre.
+
+## Orden y puertas
+
+1. Experimento 1, piloto de 30 preguntas y puerta de calibración.
+2. Experimento 1 completo. Con esto ya hay artículo.
+3. Experimento 2, piloto de generación con 10 artículos.
+4. Experimentos 2 y 4.
+5. Experimento 3.
+
+## Con qué enlaza
+
+| Trabajo previo | Qué midió | Qué añade esto |
+|---|---|---|
+| [The Memory That Was True](../../src/content/blog/en/the-memory-that-was-true.md) | 3 de 35 memorias caducadas; ninguna era falsa al escribirse | Una memoria en pesos no tiene fichero que auditar ni fecha que caduque (exp. 3) |
+| [When the Fact Stops Being True](../../src/content/blog/en/when-the-fact-stops-being-true.md) y [Explicit State Doesn't Forget](../../src/content/blog/en/explicit-state-misremembers.md) | Corrección retroactiva: estado explícito frente a transcripción | La misma sonda de corrección, ahora sobre pesos frente a índice (exp. 3) |
+| `compact-or-look-it-up` (programado el 11 de diciembre) | Buscar solo sirve si el agente sabe que hay algo que buscar | El protocolo de MeMo es una forma de obligar a preguntar (exp. 1, brazo E) |
+| [Why Prompt Caching Only Keeps the Beginning](../../src/content/blog/en/why-only-the-prefix-is-cached.md) | Reusar una lectura vieja falla cuando el texto posterior depende de lo editado (180 de 189) | El mismo fallo en reflexiones entre documentos (P5). Cartridges, baseline del paper, es una caché KV entrenada |
+| [The Forgetting You Don't Measure](../../src/content/blog/en/forgetting-you-dont-measure.md) | Fine-tuning completo frente a LoRA en Qwen2.5-0.5B y 1.5B en una T4 | Arnés de entrenamiento reutilizable; aquí LoRA es la opción que pierde (exp. 2) |
+| [The Subagent Said So](../../src/content/blog/en/the-subagent-said-so.md) | El padre adopta el informe de un subagente sin comprobar | La memoria es un subagente sin procedencia (exp. 4) |
+| [Beyond RAG: Recursive Language Model](../../src/content/blog/en/recursive-language-models-prototype.md) | Corpus fuera del prompt, consultado con herramientas | El brazo H es la misma idea |
+
+## Artículo: tesis candidata
+
+Sujeta al resultado del experimento 1; si P1 falla, la tesis cambia.
+
+> El paper compara una memoria a la que se le pueden hacer dieciséis preguntas
+> con un buscador al que solo se le hace una. Antes de entrenar un modelo para
+> recordar, hay que darle la conversación al buscador.
+
+Segunda pieza posible, con los experimentos 2–4: una memoria en pesos no se
+puede auditar, caducar ni corregir a trozos, que es justo lo que las memorias de
+agente necesitan.
+
+## Implementación
+
+- `transport.py` de `experiments/subagent-trust/` para Gemini por Vertex.
+- BM25 con `rank_bm25`; el recuperador denso es opcional.
+- Protocolo: un `protocol.py` con la interfaz `answer(subquery) -> str`, de modo
+  que cada brazo es una implementación distinta de la memoria.
+- Entrenamiento: cuaderno de Kaggle, partiendo del arnés de
+  `language-world-model-forgetting`.
+- `run.py` que salta las celdas ya medidas, como en los experimentos anteriores.
