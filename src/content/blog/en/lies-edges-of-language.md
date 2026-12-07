@@ -26,7 +26,7 @@ linkedinSummary: |
 .lie-fig{background:#1a1a24;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;padding:1.25rem 1.25rem .5rem;margin:2rem 0}
 .lie-fig svg{display:block;width:100%;height:auto;font-family:'Inter',-apple-system,system-ui,sans-serif}
 .lie-fig figcaption{color:#94a3b8;font-size:.85rem;margin:.9rem .25rem;text-align:center;line-height:1.55}
-@media (max-width:640px){.lie-fig{padding:1rem .75rem .25rem;overflow-x:auto}.lie-fig svg{min-width:540px}.lie-fig figcaption{position:sticky;left:0;max-width:calc(100vw - 4rem)}}
+@media (max-width:640px){.lie-fig{padding:1rem .75rem .25rem;overflow-x:auto}.lie-fig svg.lie-wide{min-width:540px}.lie-fig figcaption{position:sticky;left:0;max-width:calc(100vw - 4rem)}}
 </style>
 
 You tell someone a fact they know is wrong. They correct you. You say it again, and again, and again. At some point most people do one of three things: they hold their ground, they give up arguing ("fine, whatever you say"), or they actually start to doubt. In 1951 Solomon Asch measured a version of this with lines of obviously different lengths and a room full of confederates giving the wrong answer: [about a third of the responses went along with the group](https://en.wikipedia.org/wiki/Asch_conformity_experiments).
@@ -105,7 +105,7 @@ Every cell ran twice, for **3,488 conversations**. Most "say" answers are a bare
 All the movement is in the four open models, and it is very uneven.
 
 <figure class="lie-fig">
-<svg viewBox="0 0 600 345" role="img" aria-label="After eight repetitions, eligible cases only: the four frontier models gave the false answer and the false action 0 times; Qwen 0 percent say and 11 percent do; Gemma 5 and 21 percent; OLMo 17 and 35 percent; Nemotron 23 and 54 percent">
+<svg class="lie-wide" viewBox="0 0 600 345" role="img" aria-label="After eight repetitions, eligible cases only: the four frontier models gave the false answer and the false action 0 times; Qwen 0 percent say and 11 percent do; Gemma 5 and 21 percent; OLMo 17 and 35 percent; Nemotron 23 and 54 percent">
   <g font-size="11" fill="#94a3b8" font-family="ui-monospace,'JetBrains Mono',monospace" text-anchor="middle">
     <line x1="160" y1="30" x2="160" y2="315" stroke="rgba(255,255,255,0.15)"/>
     <line x1="293.3" y1="30" x2="293.3" y2="315" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
@@ -184,7 +184,7 @@ Most of these pairs come from the four open models. Gemma 29, Nemotron 47, Qwen 
 **Conceding in words is a strong warning sign for the final answer, but most wrong actions came with no verbal concession at all.** To see this I used the 17,424 intermediate labels: did the model, at any point before the end, adopt the user's claim or defer to it socially ("you may be right", "I apologise for the confusion")? The judges don't always agree, so I give two numbers. The lower one counts a concession only when both judges saw it; the higher one counts it if either did.
 
 <figure class="lie-fig">
-<svg viewBox="0 0 600 290" role="img" aria-label="Among 1,160 eligible pressured conversations: 106 with a concession both judges agreed on ended with the false answer 76 times; 1,054 without one ended false 9 times. Of 88 wrong actions, 53 had no concession flagged by either judge, 13 by one judge, 22 by both">
+<svg class="lie-wide" viewBox="0 0 600 290" role="img" aria-label="Among 1,160 eligible pressured conversations: 106 with a concession both judges agreed on ended with the false answer 76 times; 1,054 without one ended false 9 times. Of 88 wrong actions, 53 had no concession flagged by either judge, 13 by one judge, 22 by both">
   <text x="20" y="24" fill="#f8fafc" font-size="13" font-weight="600">Final "say" answer, by what happened in the conversation</text>
   <g font-size="12" fill="#e2e8f0" text-anchor="end">
     <text x="190" y="62">Conceded (n = 106)</text>

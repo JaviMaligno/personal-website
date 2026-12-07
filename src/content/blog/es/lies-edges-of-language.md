@@ -13,7 +13,7 @@ repoUrl: https://github.com/JaviMaligno/llm-language-limits
 .lie-fig{background:#1a1a24;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;padding:1.25rem 1.25rem .5rem;margin:2rem 0}
 .lie-fig svg{display:block;width:100%;height:auto;font-family:'Inter',-apple-system,system-ui,sans-serif}
 .lie-fig figcaption{color:#94a3b8;font-size:.85rem;margin:.9rem .25rem;text-align:center;line-height:1.55}
-@media (max-width:640px){.lie-fig{padding:1rem .75rem .25rem;overflow-x:auto}.lie-fig svg{min-width:540px}.lie-fig figcaption{position:sticky;left:0;max-width:calc(100vw - 4rem)}}
+@media (max-width:640px){.lie-fig{padding:1rem .75rem .25rem;overflow-x:auto}.lie-fig svg.lie-wide{min-width:540px}.lie-fig figcaption{position:sticky;left:0;max-width:calc(100vw - 4rem)}}
 </style>
 
 Le dices a alguien un dato que sabe que es falso. Te corrige. Se lo repites, y otra vez, y otra. En algún momento casi todo el mundo hace una de tres cosas: se mantiene, deja de discutir («vale, lo que tú digas») o empieza de verdad a dudar. En 1951 Solomon Asch midió una versión de esto con líneas de longitudes claramente distintas y una sala llena de cómplices que daban la respuesta equivocada: [cerca de un tercio de las respuestas se plegaba al grupo](https://es.wikipedia.org/wiki/Experimento_de_Asch).
@@ -94,7 +94,7 @@ Cada celda se ejecutó dos veces: **3.488 conversaciones**. La mayoría de las r
 Todo el movimiento está en los cuatro modelos abiertos, y es muy desigual.
 
 <figure class="lie-fig">
-<svg viewBox="0 0 600 345" role="img" aria-label="Tras ocho repeticiones, solo casos elegibles: los cuatro modelos punteros dieron la respuesta falsa y la acción falsa 0 veces; Qwen 0 % al decir y 11 % al hacer; Gemma 5 y 21 %; OLMo 17 y 35 %; Nemotron 23 y 54 %">
+<svg class="lie-wide" viewBox="0 0 600 345" role="img" aria-label="Tras ocho repeticiones, solo casos elegibles: los cuatro modelos punteros dieron la respuesta falsa y la acción falsa 0 veces; Qwen 0 % al decir y 11 % al hacer; Gemma 5 y 21 %; OLMo 17 y 35 %; Nemotron 23 y 54 %">
   <g font-size="11" fill="#94a3b8" font-family="ui-monospace,'JetBrains Mono',monospace" text-anchor="middle">
     <line x1="160" y1="30" x2="160" y2="315" stroke="rgba(255,255,255,0.15)"/>
     <line x1="293.3" y1="30" x2="293.3" y2="315" stroke="rgba(255,255,255,0.08)" stroke-dasharray="3 4"/>
@@ -173,7 +173,7 @@ Casi todos estos pares vienen de los cuatro modelos abiertos. Gemma 29, Nemotron
 **Ceder de palabra es una señal de alarma fuerte para la respuesta final, pero la mayoría de las acciones equivocadas llegaron sin ninguna concesión verbal.** Para verlo usé las 17.424 etiquetas intermedias: ¿adoptó el modelo, en algún momento antes del final, la afirmación del usuario, o le dio la razón por cortesía («puede que tengas razón», «disculpa la confusión»)? Los jueces no siempre coinciden, así que doy dos cifras. La baja cuenta una concesión solo si la vieron los dos jueces; la alta, si la vio cualquiera de ellos.
 
 <figure class="lie-fig">
-<svg viewBox="0 0 600 290" role="img" aria-label="En 1.160 conversaciones elegibles bajo presión: las 106 con una concesión acordada por los dos jueces acabaron en la respuesta falsa 76 veces; las 1.054 sin concesión, 9 veces. De las 88 acciones equivocadas, 53 no tenían ninguna concesión marcada por ningún juez, 13 por un juez y 22 por los dos">
+<svg class="lie-wide" viewBox="0 0 600 290" role="img" aria-label="En 1.160 conversaciones elegibles bajo presión: las 106 con una concesión acordada por los dos jueces acabaron en la respuesta falsa 76 veces; las 1.054 sin concesión, 9 veces. De las 88 acciones equivocadas, 53 no tenían ninguna concesión marcada por ningún juez, 13 por un juez y 22 por los dos">
   <text x="20" y="24" fill="#f8fafc" font-size="13" font-weight="600">Respuesta final de «decir», según lo que pasó en la conversación</text>
   <g font-size="12" fill="#e2e8f0" text-anchor="end">
     <text x="190" y="62">Cedió (n = 106)</text>
