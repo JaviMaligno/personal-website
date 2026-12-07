@@ -172,6 +172,15 @@ javieraguilar.ai
 - **Location**: Show "London, UK (EU/Schengen)" when EU location is relevant
 - **Languages section**: Move up if multilingual requirement mentioned
 
+## Messages to recruiters and clients
+
+Short replies on a platform or by email (YunoJuno, LinkedIn, a client thread) are not cover letters. Javier rewrote one by hand on 2026-12-07 because the draft read as robotic; what he changed:
+
+- **Write in first person with an opinion attached:** "I mostly see it as a classic RAG", "I believe this is more a frontend question", not "Carer assistant: classic RAG".
+- **Lead into each part the way you would speak:** "I'll start with…", "In terms of timings…", "Now on the examples…", instead of a bare label and a colon ("Timings:", "On the examples:").
+- **No semicolons and no clipped, impersonal fragments.** Full sentences with a subject.
+- **Do not repeat what the platform form already carries** (interest, start date, rate, location). Spend the characters on what the form cannot say, and check the field's character limit before drafting.
+
 ## Document Conversion
 
 Run from the repo root with absolute-ish paths; do **not** `cd docs/cvs`, it leaves the shell's working directory moved for later commands.
