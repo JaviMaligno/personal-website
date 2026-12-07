@@ -69,3 +69,28 @@ Studio, which the account's zero-data-retention setting excludes (HTTP 404 "ZDR 
 The judge is `google/gemini-3.1-flash-lite` instead, which has ZDR-eligible endpoints. It is one
 more source of difference at the calibration gate; the pilot's hand review of the 30 answers per
 benchmark checks the judge against a human reading.
+
+## Pilot (7 Dec 2026): 30 questions per benchmark, arms A, B, C, E, 3 reps
+
+720 cells, all ok. Executive with OpenRouter's default (0 reasoning tokens). OpenRouter
+reports $7.47 for the whole pilot (key usage endpoint).
+
+| bench | A | B | C | E |
+|---|---|---|---|---|
+| MuSiQue | 24.4 ± 1.9 | 51.1 ± 1.9 | 38.9 ± 3.8 | 71.1 ± 5.1 |
+| NarrativeQA | 28.9 ± 1.9 | 71.1 ± 5.1 | 41.1 ± 5.1 | 67.8 ± 1.9 |
+
+Published (Gemini-3-Flash): MuSiQue A 41.80, B 23.20; NarrativeQA A 26.62, B 14.33. The
+gate is not applied at n = 30, but B is far from the paper on both benchmarks and A on MuSiQue.
+
+- Arm B on NarrativeQA retrieves on average 82 % of the question's book (the whole book in
+  13 of 30 questions; books have 3–16 chunks of 6,400 words). This is what k = 9 does on
+  this corpus, and the paper's setup is the same (no backoff with a 1M window), so it does
+  not explain the gap with 14.33 by itself.
+- Reasoning diagnostic (runs/diag_reasoning.jsonl, `reasoning.effort = medium`, MuSiQue,
+  17 questions before the time limit): A 58.8, B 64.7, against 24.4 and 51.1 without
+  reasoning. The executive's reasoning setting moves A by more than the gate tolerance;
+  the paper does not state it.
+- Judge hand review (30 sampled verdicts per benchmark): MuSiQue 30/30 agree.
+  NarrativeQA 27/30; the three disagreements are strict calls on partly right answers
+  (e.g. "lost interest once they fell in love" for "finds love dull").
