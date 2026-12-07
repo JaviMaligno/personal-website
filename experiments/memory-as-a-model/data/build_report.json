@@ -1,0 +1,50 @@
+{
+ "narrativeqa": {
+  "entries": 293,
+  "questions_after_dedup": 293,
+  "duplicates_removed": 0,
+  "near_duplicates_kept": 2,
+  "documents": 10,
+  "chunks": 75,
+  "chunks_per_doc": {
+   "4b30ab1c49": 5,
+   "4f485054f9": 5,
+   "5339e9db4a": 4,
+   "86fc18a4b6": 16,
+   "8b801dd3b6": 8,
+   "94dc6d01df": 12,
+   "c7c075c490": 7,
+   "ea371ba9cc": 11,
+   "ebbac675f4": 4,
+   "ffa719867c": 3
+  },
+  "docs_match_hipporag2_corpus": true,
+  "doc_sources": [
+   "http://www.gutenberg.org/ebooks/166.txt.utf-8",
+   "http://www.gutenberg.org/ebooks/7031.txt.utf-8",
+   "http://www.gutenberg.org/ebooks/720.txt.utf-8",
+   "http://www.imsdb.com/scripts/All-About-Steve.html",
+   "http://www.imsdb.com/scripts/Awakenings.html",
+   "http://www.imsdb.com/scripts/Capote.html",
+   "http://www.imsdb.com/scripts/Light-Sleeper.html",
+   "http://www.imsdb.com/scripts/Magnolia.html",
+   "http://www.imsdb.com/scripts/Raising-Arizona.html",
+   "http://www.imsdb.com/scripts/Reservoir-Dogs.html"
+  ]
+ },
+ "musique": {
+  "questions": 1000,
+  "corpus_paragraphs": 11656,
+  "supporting_mentions": 2648,
+  "evidence_unique": 1456,
+  "negatives": 1456,
+  "documents": 2912
+ },
+ "paper": {
+  "narrativeqa_questions": 293,
+  "narrativeqa_chunks": 75,
+  "musique_questions": 1000,
+  "musique_evidence": 2648,
+  "musique_negatives": 2648
+ }
+}
