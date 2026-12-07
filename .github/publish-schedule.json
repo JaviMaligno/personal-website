@@ -87,6 +87,12 @@
       "branch": "ccr-a90bae81-egs792",
       "article": "src/content/blog/en/law-of-the-useless-galactic-constant.md",
       "date": "2026-12-30"
+    },
+    {
+      "slug": "lies-edges-of-language",
+      "branch": "blog/lies-edges-of-language",
+      "article": "src/content/blog/en/lies-edges-of-language.md",
+      "date": "2027-01-02"
     }
   ]
 }
