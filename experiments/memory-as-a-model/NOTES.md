@@ -1,0 +1,63 @@
+# Notas de implementación del experimento 1
+
+7 de diciembre de 2026. Desviaciones respecto a DESIGN.md y decisiones que el diseño no
+fija, tomadas al construir el arnés. Ninguna llamada a un LLM se ha hecho todavía.
+
+## Datos (cifras en `data/build_report.json`)
+
+- **NarrativeQA.** El fichero de HippoRAG 2 ya trae 293 preguntas: el duplicado que el
+  paper quita de 294 viene quitado. Duplicados exactos: 0. Hay dos pares que solo se
+  distinguen por un espacio final («How does Marianne die?», «Who is Ann?», ambos de
+  *Light Sleeper*) y tienen respuestas de referencia distintas; se conservan como
+  preguntas separadas, que es lo que da 293. Los 10 documentos coinciden con los del
+  corpus de HippoRAG 2 (mismos ids; 3 de Gutenberg y 7 guiones de IMSDb). Con ventanas
+  de 6.400 palabras (separadas por espacios) y 640 de solape salen **75 trozos**, como en
+  el paper.
+- **MuSiQue: evidencia 1.456, no 2.648.** Las 1.000 preguntas suman 2.648 menciones de
+  párrafos de apoyo (518×2 + 316×3 + 166×4), pero muchas se repiten entre preguntas: los
+  párrafos de apoyo distintos son 1.456. El 2.648 del paper cuenta menciones, no
+  documentos distintos. Aquí el corpus usa los 1.456 distintos más 1.456 negativos
+  muestreados del resto del corpus de HippoRAG 2 (11.656 párrafos) con semilla 20261207:
+  **2.912 documentos frente a 5.296**. Con la mitad de negativos, BM25 lo tiene algo más
+  fácil que en el paper; afecta a la puerta de calibración del brazo B en MuSiQue.
+- **Muestra.** Semilla 20261207 para los negativos, las 300 de MuSiQue y el orden de
+  NarrativeQA. NarrativeQA va entera, pero barajada: sin barajar, un piloto de 30
+  preguntas serían las 30 del primer guion.
+
+## Protocolo
+
+- **Qué es una «interacción».** Cada paso del ejecutivo es una llamada y lanza como mucho
+  una subpregunta a la memoria. El paso que confirma la entidad (etapa 2) o declara la
+  respuesta encontrada (etapa 3) no pregunta y cierra su etapa, pero cuenta dentro del
+  presupuesto. Máximo por pregunta: 1 + 7 + 8 + 1 = 17 llamadas del ejecutivo y 16
+  subpreguntas, que es el «≤17 llamadas» del apartado Tamaño.
+- **Responder sin memoria** solo se ofrece en la etapa 1. La síntesis final también
+  permite usar el conocimiento propio cuando la memoria no ayuda.
+- **Filtro de duda.** Solo se aplica a memorias que generan respuesta (C, y D y F en
+  Kaggle). A los pasajes en crudo del brazo E no: un guion que cita «I don't know» en un
+  diálogo es evidencia, no la memoria dudando, y filtrarlo descartaría trozos enteros.
+- **Racha de dudas.** Un candidato con 2 o más respuestas seguidas sin corroborar se
+  señala al ejecutivo en el prompt de la etapa 2. El umbral es mío.
+- **Selector del mejor candidato.** Más apoyo neto (apoyos − sin corroborar), luego más
+  apoyos, luego el primero en aparecer. Pasa a la etapa 3 marcado como no confirmado.
+- **Brazos A y B** responden en una llamada con temperatura 0,3 (la de la síntesis final);
+  el paper no da temperatura para los baselines.
+- **Juez:** prompt directo, temperatura 0. Una respuesta vacía se marca incorrecta sin
+  llamar al juez.
+- **Razonamiento de Gemini-3-Flash:** `models.json` no fija ningún parámetro de
+  razonamiento, así que vale el valor por defecto del proveedor. El paper no lo dice.
+  Conviene decidirlo antes del piloto, porque multiplica tokens y latencia en 17 llamadas.
+
+## Lo que mide el arnés falso sobre el tamaño de los prompts
+
+Con el transporte falso (tokens ≈ caracteres / 4, contando los prompts reales):
+
+- Un camino típico (7 llamadas, 4 subpreguntas): C ≈ 2.700–3.000 tokens de prompt por
+  pregunta; E ≈ 9.700 en MuSiQue y ≈ 437.000 en NarrativeQA.
+- Presupuesto entero (17 llamadas, 16 subpreguntas): C ≈ 8.400–8.900; E ≈ 61.000 en
+  MuSiQue y **≈ 3,7 millones en NarrativeQA**, porque cada subpregunta devuelve tres
+  trozos de 6.400 palabras y la transcripción se reenvía entera en cada paso.
+- B en NarrativeQA: ≈ 78.600 tokens por pregunta (9 trozos).
+
+El brazo E en NarrativeQA no son «llamadas cortas». No se ha recortado nada: cambiar k o
+el tamaño del trozo es una decisión de diseño que queda abierta.
