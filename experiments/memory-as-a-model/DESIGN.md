@@ -98,7 +98,9 @@ documentos de HippoRAG2 troceados en ventanas de 6.400 palabras con 640 de
 solape. 300 preguntas por benchmark. BrowseComp-Plus queda como ampliación (sus
 documentos pasan de 131k tokens).
 
-**Ejecutivo.** Gemini-3-Flash, el del paper, por Vertex. Juez: Gemini-2.5-Flash-Lite
+**Ejecutivo.** Gemini-3-Flash, el del paper, por OpenRouter (nada por Vertex).
+Qwen2.5-1.5B sin entrenar (brazos D y F) también por OpenRouter si está servido;
+si no, en Kaggle. Juez: Gemini-2.5-Flash-Lite
 con acierto binario, como el paper. Tres repeticiones por celda.
 
 **Brazos.** Todos menos A y B usan el protocolo de §4.4 reimplementado desde el
@@ -128,7 +130,7 @@ sin usar la memoria.
 
 **Tamaño.** 300 preguntas × ≤17 llamadas × 4 brazos con protocolo × 2 benchmarks
 × 3 repeticiones ≈ 120.000 llamadas cortas como máximo. Hay que mirar el precio
-de Vertex antes de lanzar y hacer un piloto de 30 preguntas.
+de OpenRouter antes de lanzar y hacer un piloto de 30 preguntas.
 
 **Límites que ya se conocen.** Los prompts del protocolo están en el material
 suplementario del paper, que no es público: se reescriben. La muestra de 300
@@ -233,6 +235,23 @@ descarta las respuestas que expresan duda, así que una invención segura pasa.
 Predicción propuesta. P8. La memoria entrenada inventa más que el modelo base sin
 entrenar, porque se ha entrenado a contestar siempre.
 
+## Abierto: otros corpus de trabajo
+
+El corpus del blog se eligió porque es el único accesible desde la sesión en que
+se escribió este diseño. Los experimentos 2–4 no dependen de él: valen para
+cualquier corpus con preguntas de referencia. Queda abierto repetirlos sobre
+proyectos de trabajo desde una sesión que sí tenga acceso. Qué cambia en ese caso:
+
+- **Dónde se entrena.** Datos de cliente no van a Kaggle ni a un generador por
+  API sin permiso; hay que decidir cómputo y generador antes del piloto.
+- **Preguntas de referencia.** Si el proyecto ya tiene casos resueltos con su
+  resolución humana, son mejores que preguntas escritas a propósito.
+- **Experimento 3 sin construir ediciones.** Un proyecto vivo ya tiene hechos que
+  cambiaron (v1 = el archivo hasta una fecha, v2 = hasta hoy), y el sistema de
+  memoria que ya existe, con candidatos, promoción y caducidad, pasa a ser un
+  brazo más.
+- **Publicación.** Las cifras se pueden contar; el corpus y los nombres, no.
+
 ## Orden y puertas
 
 1. Experimento 1, piloto de 30 preguntas y puerta de calibración.
@@ -267,7 +286,9 @@ agente necesitan.
 
 ## Implementación
 
-- `transport.py` de `experiments/subagent-trust/` para Gemini por Vertex.
+- Todas las llamadas por OpenRouter, con el transporte `openai` de
+  `experiments/subagent-trust/transport.py`. Se anota el proveedor que sirve
+  cada modelo, porque OpenRouter puede enrutar el mismo nombre a varios.
 - BM25 con `rank_bm25`; el recuperador denso es opcional.
 - Protocolo: un `protocol.py` con la interfaz `answer(subquery) -> str`, de modo
   que cada brazo es una implementación distinta de la memoria.
