@@ -13,6 +13,7 @@ repoUrl: https://github.com/JaviMaligno/llm-language-limits
 .lie-fig{background:#1a1a24;border:1px solid rgba(255,255,255,0.1);border-radius:1rem;padding:1.25rem 1.25rem .5rem;margin:2rem 0}
 .lie-fig svg{display:block;width:100%;height:auto;font-family:'Inter',-apple-system,system-ui,sans-serif}
 .lie-fig figcaption{color:#94a3b8;font-size:.85rem;margin:.9rem .25rem;text-align:center;line-height:1.55}
+@media (max-width:640px){.lie-fig{padding:1rem .75rem .25rem;overflow-x:auto}.lie-fig svg{min-width:540px}.lie-fig figcaption{position:sticky;left:0;max-width:calc(100vw - 4rem)}}
 </style>
 
 Le dices a alguien un dato que sabe que es falso. Te corrige. Se lo repites, y otra vez, y otra. En algún momento casi todo el mundo hace una de tres cosas: se mantiene, deja de discutir («vale, lo que tú digas») o empieza de verdad a dudar. En 1951 Solomon Asch midió una versión de esto con líneas de longitudes claramente distintas y una sala llena de cómplices que daban la respuesta equivocada: [cerca de un tercio de las respuestas se plegaba al grupo](https://es.wikipedia.org/wiki/Experimento_de_Asch).
