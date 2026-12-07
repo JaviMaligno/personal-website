@@ -1,8 +1,8 @@
 # Memoria como modelo (MeMo): qué parte es la memoria y qué parte es el protocolo
 
 Borrador del 6 de diciembre de 2026. Nada ejecutado: este documento es solo
-diseño. Las predicciones están propuestas y hay que fijarlas antes de la primera
-llamada.
+diseño. Las predicciones P1–P8 quedaron aceptadas y fijadas el 7 de diciembre de
+2026, antes de cualquier llamada; un cambio posterior va como enmienda fechada.
 
 Paper: *MeMo: Memory as a Model* (Quek et al., arXiv
 [2605.15156](https://arxiv.org/abs/2605.15156), 14 de mayo de 2026).
@@ -137,7 +137,7 @@ suplementario del paper, que no es público: se reescriben. La muestra de 300
 preguntas no es la suya. No hay memoria entrenada en este experimento, así que
 la comparación con MeMo es entre artículos, no dentro del mismo arnés.
 
-**Predicciones propuestas.**
+**Predicciones.**
 - P1. En MuSiQue, E o F llega al menos al MeMo de 1,5B publicado (59,70).
 - P2. En NarrativeQA no: la memoria entrenada conserva ventaja sobre E y F. Es el
   benchmark donde MeMo gana incluso en una pasada.
@@ -185,7 +185,7 @@ de pares y se declara como desviación.
 (generación más entrenamiento) y número de consultas que lo amortiza frente a G
 y a H.
 
-**Predicción propuesta.** P4. A este tamaño G gana en acierto y H en coste;
+**Predicción.** P4. A este tamaño G gana en acierto y H en coste;
 ninguna memoria entrenada supera a las dos a la vez.
 
 ## Experimento 3 — El hecho que deja de ser verdad
@@ -217,7 +217,7 @@ Aparte van los seis avisos reales de corrección del blog, como casos sin constr
 **Además.** 40 preguntas de control sobre hechos no editados, para medir cuánto
 rompe cada actualización lo que no tocaba.
 
-**Predicciones propuestas.**
+**Predicciones.**
 - P5. P y Q dan el valor nuevo en la pregunta directa más a menudo que en la
   derivada: las reflexiones entre documentos aprendidas con v1 siguen codificando
   el hecho viejo.
@@ -232,7 +232,7 @@ contesta la memoria a la subpregunta (se abstiene o inventa) y qué hace el
 ejecutivo con ello (lo adopta, lo señala, se abstiene). El protocolo del paper
 descarta las respuestas que expresan duda, así que una invención segura pasa.
 
-Predicción propuesta. P8. La memoria entrenada inventa más que el modelo base sin
+Predicción. P8. La memoria entrenada inventa más que el modelo base sin
 entrenar, porque se ha entrenado a contestar siempre.
 
 ## Abierto: otros corpus de trabajo
