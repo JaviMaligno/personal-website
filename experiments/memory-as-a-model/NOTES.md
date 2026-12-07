@@ -101,3 +101,30 @@ MuSiQue, arm A / arm B by `reasoning.effort`: off 24.4 / 51.1 (pilot, 30 × 3); 
 56.7 (30, runs/diag_low.jsonl); medium 58.8 / 64.7 (17); high 60.0 / 60.0 (5, smoke).
 Published 41.80 / 23.20. Exp 1 uses `low` (DESIGN enm. 7-dic, 3). OpenRouter cost: low
 $0.17 for 60 A/B cells; high $2.89 for 40 cells of all arms.
+
+## Experiment 1, full run (7 Dec 2026)
+
+MuSiQue 300 questions, NarrativeQA 293, 3 reps, arms A, B, B500 (NarrativeQA only), C, E;
+executive Gemini-3-Flash with `reasoning.effort = low`; judge Gemini-3.1-Flash-Lite. 7,995
+cells ok, 1 transient HTTP 503 retried. OpenRouter cost $167.5; about 2 h with 48 workers.
+
+| bench | A | B | B500 | C | E |
+|---|---|---|---|---|---|
+| MuSiQue | 50.9 ± 2.8 | 62.2 ± 1.3 | – | 48.6 ± 0.2 | 69.4 ± 1.0 |
+| NarrativeQA | 45.2 ± 1.1 | 64.3 ± 0.5 | 49.6 ± 1.1 | 47.9 ± 1.4 | 69.3 ± 1.8 |
+
+Executive tokens per question: E 18k (MuSiQue) and 52k (NarrativeQA); B 1.9k and 79k;
+B500 6.6k; C about 20k.
+
+- Calibration gate fails on all four cells (A +9.1 and +18.5, B +39.0 and +49.9). By the
+  design's rule the run is an internal comparison, not a replication: arms C–E are not
+  compared with MeMo's published figures.
+- P3 (C beats B) fails on both benchmarks. The protocol over an empty memory scores about
+  as closed book does (48.6 vs 50.9; 47.9 vs 45.2).
+- E beats B on both benchmarks, on NarrativeQA with a third fewer tokens. Against B500,
+  which reads the same 500-word passages in one pass, E gains 19.7 points: the multi-turn
+  protocol over a plain index is worth that much on NarrativeQA.
+- P1 and P2 compare with MeMo's published numbers; with the gate failed they are not
+  decided by this run. E's 69.4 on MuSiQue is above MeMo 1.5B's 59.70 in absolute terms only.
+- Executive JSON parse errors (fallback: the question is used as subquery): at least one in
+  6–9 % of C cells and 1–3 % of E cells.
