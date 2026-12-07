@@ -61,3 +61,11 @@ Con el transporte falso (tokens ≈ caracteres / 4, contando los prompts reales)
 
 El brazo E en NarrativeQA no son «llamadas cortas». No se ha recortado nada: cambiar k o
 el tamaño del trozo es una decisión de diseño que queda abierta.
+
+## Judge model (7 Dec 2026, smoke test)
+
+The paper's judge, `google/gemini-2.5-flash-lite`, is served on OpenRouter only by Google AI
+Studio, which the account's zero-data-retention setting excludes (HTTP 404 "ZDR violation").
+The judge is `google/gemini-3.1-flash-lite` instead, which has ZDR-eligible endpoints. It is one
+more source of difference at the calibration gate; the pilot's hand review of the 30 answers per
+benchmark checks the judge against a human reading.
