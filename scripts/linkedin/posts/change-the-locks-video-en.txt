@@ -9,6 +9,7 @@ So why now? This autumn AI started solving maths that had beaten people for a ce
 Your phone will switch by itself. Bitcoin can't: only the owner can move each coin, and about 30% of all coins sit behind keys that are already visible.
 
 📖 Read more: https://www.javieraguilar.ai/en/blog/post-quantum-warning-mathematics/
+▶️ Full video on YouTube: https://youtu.be/V4G6o6CL1K8
 🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
 
 Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/

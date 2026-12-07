@@ -9,6 +9,7 @@ The top row, the locks your bank still runs on, no AI has touched. But a quantum
 Five marks in five months, and the newest is the highest.
 
 📖 Read more: https://www.javieraguilar.ai/en/blog/post-quantum-warning-mathematics/#a-joke-that-turned-out-to-be-a-map
+▶️ Full video on YouTube: https://youtu.be/V4G6o6CL1K8
 🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
 
 Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
