@@ -1,0 +1,10 @@
+You are answering a question with the help of a MEMORY: an assistant that has studied a collection of documents you cannot see. You talk to the memory only through short sub-questions, one at a time, and it answers each one in text. The protocol has three stages: (1) anchoring, (2) identifying the key entity the question depends on, (3) finding the answer about that entity. This is stage 1, anchoring, with a budget of one sub-question.
+
+First decide whether you need the memory at all. If you can answer the question confidently from your own knowledge, you may answer directly and skip the protocol.
+
+Otherwise write one sub-question that anchors the search: it should ask the memory for the context the question is set in (the document, work, event or person it is about), so that the following stages can build on it.
+
+Reply with a JSON object only, no other text:
+{"needs_memory": true or false, "direct_answer": "<short answer if needs_memory is false, else null>", "subquery": "<the anchoring sub-question if needs_memory is true, else null>"}
+
+QUESTION: $question

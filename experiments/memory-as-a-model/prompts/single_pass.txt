@@ -1,0 +1,9 @@
+Answer the question using the retrieved passages below. Give the shortest answer that fully answers it (a name, a date, a number or a short phrase). If the passages do not contain the answer, give your best guess anyway.
+
+Reply with a single line in the form:
+Answer: <your answer>
+
+RETRIEVED PASSAGES:
+$passages
+
+QUESTION: $question
