@@ -3,8 +3,12 @@
   "model": "google/gemini-3-flash-preview",
   "endpoint": "https://openrouter.ai/api/v1/chat/completions",
   "key_file": "~/.openrouter-key",
-  "max_tokens": 8192,
-  "params": {}
+  "max_tokens": 32768,
+  "params": {
+   "reasoning": {
+    "effort": "high"
+   }
+  }
  },
  "judge": {
   "model": "google/gemini-3.1-flash-lite",

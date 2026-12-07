@@ -129,6 +129,19 @@ de NarrativeQA son los de HippoRAG2: el texto leído no nombra la fuente.
   palabras sin solape. B mantiene los trozos de 6.400 palabras del paper porque
   sirve para calibrar.
 
+(enm. 7-dic, 3) Tras el piloto de 30 preguntas, antes del experimento completo:
+- **Razonamiento del ejecutivo.** OpenRouter servía Gemini-3-Flash sin razonamiento
+  (0 tokens). Con razonamiento medio, A pasó de 24,4 a 58,8 en MuSiQue (17
+  preguntas). El paper no dice qué usó. Se fija `reasoning.effort = high`, el nivel
+  por defecto de Gemini 3 en la API de Google, para todos los brazos. Es el
+  supuesto más probable sobre el paper, no una cifra suya.
+- **Brazo B500.** En NarrativeQA, B con k = 9 trozos de 6.400 palabras recibe de
+  media el 82 % del libro de la pregunta (el libro entero en 13 de 30). Es fiel al
+  paper y se queda. Se añade B500: una pasada con los 9 mejores pasajes de 500
+  palabras, los mismos que usa E (unos 6.000 tokens). Permite comparar C y E con
+  una búsqueda de tamaño parecido. En MuSiQue los dos corpus coinciden, así que
+  B500 no se corre allí.
+
 **Ejecutivo.** Gemini-3-Flash, el del paper, por OpenRouter (nada por Vertex).
 Qwen2.5-1.5B sin entrenar (brazos D y F) también por OpenRouter si está servido;
 si no, en Kaggle. Juez: Gemini-2.5-Flash-Lite
@@ -152,6 +165,7 @@ Solo cambia quién contesta las subpreguntas:
 |---|---|---|
 | A | Nadie: libro cerrado | Calibrar contra la tabla 13 |
 | B | BM25 top-9, una pasada | Calibrar contra la tabla 2 |
+| B500 | BM25 top-9 de pasajes de 500 palabras, una pasada (solo NarrativeQA; enm. 7-dic, 3) | Búsqueda del tamaño de E |
 | C | Memoria nula: siempre «no lo sé» | Lo que da el protocolo solo |
 | D | Qwen2.5-1.5B **sin entrenar** | Lo que da un modelo pequeño cualquiera |
 | E | BM25 top-3, pasajes en crudo | Recuperación con protocolo |

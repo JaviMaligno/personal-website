@@ -5,8 +5,13 @@ from __future__ import annotations
 from memories import BM25PassagesMemory, BM25QwenMemory, NullMemory, QwenMemory, format_passages
 from protocol import EXEC_TEMPS, extract_answer, prompt, run_protocol
 
-ARMS = ("A", "B", "C", "D", "E", "F")
-API_ARMS = ("A", "B", "C", "E")
+ARMS = ("A", "B", "B500", "C", "D", "E", "F")
+API_ARMS = ("A", "B", "B500", "C", "E")
+# DESIGN enm. 7-dic (3): B500 is B over the 500-word passages arm E retrieves from, so a
+# single pass reads about as much text as one protocol step. MuSiQue's corpus is the same at
+# both granularities, so there B500 would repeat B and is not run.
+PASSAGE_ARMS = ("B500", "E")
+SKIP = {("musique", "B500")}
 SINGLE_PASS_K = 9
 PROTOCOL_K = 3
 # One-shot arms use the final-synthesis temperature (0.3): the paper does not give one.
@@ -46,6 +51,6 @@ def make_memory(arm, index):
 def run_arm(arm, question, executive, index):
     if arm == "A":
         return closed_book(question, executive)
-    if arm == "B":
+    if arm in ("B", "B500"):
         return single_pass(question, executive, index)
     return run_protocol(question, make_memory(arm, index), executive)

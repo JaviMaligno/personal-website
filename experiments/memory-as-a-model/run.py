@@ -2,16 +2,18 @@
 question-arm-rep is appended to runs/; cells already recorded with status ok are skipped.
 
   uv run python run.py --fake --pilot 5                     # no API calls
-  uv run python run.py --pilot 30 --arms A,B,C,E --max-calls 6000
+  uv run python run.py --pilot 30 --arms A,B,C,E --max-calls 6000 --workers 8
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 import json
 from pathlib import Path
+import threading
 import time
 
-from arms import API_ARMS, ARMS, run_arm
+from arms import API_ARMS, ARMS, PASSAGE_ARMS, SKIP, run_arm
 from benchdata import BENCHES, E_PASSAGE_WORDS, load_corpus, load_questions, load_sample
 from judge import judge
 from memories import BM25Index
@@ -22,9 +24,13 @@ HERE = Path(__file__).parent
 MAX_CONSECUTIVE_ERRORS = 5
 
 
+def params_tag(cfg):
+    return json.dumps(cfg.get("params", {}), sort_keys=True)
+
+
 def cell_key(rec):
     return (rec["bench"], rec["qid"], rec["arm"], rec["rep"], rec["executive_model"],
-            rec["judge_model"])
+            rec.get("executive_params", "{}"), rec["judge_model"])
 
 
 def done_cells(path):
@@ -38,6 +44,26 @@ def done_cells(path):
     return done
 
 
+def run_cell(base, q, index, models, fake, counter):
+    """One question-arm-rep. Each cell gets its own transport and agents, so per-question
+    accounting is never shared between threads; only the call counter is."""
+    transport = FakeTransport() if fake else OpenRouterTransport()
+    executive = Agent(transport, models["executive"], counter)
+    judge_agent = Agent(transport, models["judge"], counter)
+    t0 = time.time()
+    try:
+        res = run_arm(base["arm"], q.text, executive, index)
+        verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"])
+        rec = {**base, "status": "ok", "question": q.text, "gold": q.gold, **res,
+               "verdict": verdict, "judge_raw": judge_raw, "executive": executive.stats,
+               "executive_calls_by_stage": executive.by_tag, "judge": judge_agent.stats}
+    except CallError as exc:
+        rec = {**base, "status": "error", "error": str(exc)[:500], "executive": executive.stats}
+    rec["wall_s"] = round(time.time() - t0, 2)
+    rec["ts"] = time.strftime("%Y-%m-%dT%H:%M:%S")
+    return rec
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--arms", default=",".join(API_ARMS))
@@ -46,6 +72,7 @@ def main(argv=None):
     ap.add_argument("--pilot", type=int, default=None, help="first N questions of each bench")
     ap.add_argument("--fake", action="store_true", help="FakeTransport, no API calls")
     ap.add_argument("--max-calls", type=int, default=None, help="stop before exceeding N calls")
+    ap.add_argument("--workers", type=int, default=1, help="cells run in parallel")
     ap.add_argument("--out", default=None)
     ap.add_argument("--models", default=str(HERE / "models.json"))
     args = ap.parse_args(argv)
@@ -61,65 +88,81 @@ def main(argv=None):
     out.parent.mkdir(parents=True, exist_ok=True)
 
     models = load_models(args.models)
-    transport = FakeTransport() if args.fake else OpenRouterTransport()
     counter = CallCounter(args.max_calls)
-    executive = Agent(transport, models["executive"], counter)
-    judge_agent = Agent(transport, models["judge"], counter)
     done = done_cells(out)
     sample = load_sample()
     stats = {"written": 0, "skipped": 0, "errors": 0}
-    consecutive_errors = 0
 
-    try:
-        for bench in benches:
-            qids = sample[bench][: args.pilot] if args.pilot else sample[bench]
-            questions = load_questions(bench)
-            index = BM25Index(load_corpus(bench)) if "B" in arms else None
-            index_e = (BM25Index(load_corpus(bench, passage_words=E_PASSAGE_WORDS))
-                       if "E" in arms else None)
-            for rep in range(1, args.reps + 1):
-                for qid in qids:
-                    q = questions[qid]
-                    for arm in arms:
-                        base = {"bench": bench, "qid": qid, "arm": arm, "rep": rep,
-                                "executive_model": models["executive"]["model"],
-                                "judge_model": models["judge"]["model"],
-                                "transport": "fake" if args.fake else "openrouter"}
-                        if cell_key(base) in done:
-                            stats["skipped"] += 1
-                            continue
-                        if hasattr(transport, "reset"):
-                            transport.reset()
-                        executive.reset()
-                        judge_agent.reset()
-                        t0 = time.time()
-                        try:
-                            res = run_arm(arm, q.text, executive,
-                                          index_e if arm == "E" else index)
-                            verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"])
-                            rec = {**base, "status": "ok", "question": q.text, "gold": q.gold,
-                                   **res, "verdict": verdict, "judge_raw": judge_raw,
-                                   "executive": executive.stats, "executive_calls_by_stage":
-                                   executive.by_tag, "judge": judge_agent.stats}
-                            consecutive_errors = 0
-                        except CallError as exc:
-                            rec = {**base, "status": "error", "error": str(exc)[:500],
-                                   "executive": executive.stats}
-                            stats["errors"] += 1
-                            consecutive_errors += 1
-                        rec["wall_s"] = round(time.time() - t0, 2)
-                        rec["ts"] = time.strftime("%Y-%m-%dT%H:%M:%S")
-                        with out.open("a", encoding="utf-8") as f:
-                            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                        stats["written"] += 1
-                        if rec["status"] == "ok":
-                            done.add(cell_key(base))
-                        if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
-                            print(f"stopping: {consecutive_errors} consecutive errors; last: {rec['error']}")
-                            raise SystemExit(2)
-    except BudgetStop as exc:
-        print(f"stopped: {exc} (the interrupted cell was not recorded)")
+    tasks = []  # (base, question, index) in bench, rep, question, arm order
+    for bench in benches:
+        qids = sample[bench][: args.pilot] if args.pilot else sample[bench]
+        questions = load_questions(bench)
+        index = BM25Index(load_corpus(bench)) if "B" in arms else None
+        index_p = (BM25Index(load_corpus(bench, passage_words=E_PASSAGE_WORDS))
+                   if any(a in arms for a in PASSAGE_ARMS) else None)
+        for rep in range(1, args.reps + 1):
+            for qid in qids:
+                for arm in arms:
+                    if (bench, arm) in SKIP:
+                        continue
+                    base = {"bench": bench, "qid": qid, "arm": arm, "rep": rep,
+                            "executive_model": models["executive"]["model"],
+                            "executive_params": params_tag(models["executive"]),
+                            "judge_model": models["judge"]["model"],
+                            "transport": "fake" if args.fake else "openrouter"}
+                    if cell_key(base) in done:
+                        stats["skipped"] += 1
+                        continue
+                    tasks.append((base, questions[qid], index_p if arm in PASSAGE_ARMS else index))
+
+    lock, stop = threading.Lock(), threading.Event()
+    consecutive_errors = 0
+    stop_reason = None
+
+    def record(rec):
+        nonlocal consecutive_errors, stop_reason
+        with lock:
+            with out.open("a", encoding="utf-8") as f:
+                f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            stats["written"] += 1
+            if rec["status"] == "ok":
+                consecutive_errors = 0
+            else:
+                stats["errors"] += 1
+                consecutive_errors += 1
+                if consecutive_errors >= MAX_CONSECUTIVE_ERRORS:
+                    stop_reason = f"{consecutive_errors} consecutive errors; last: {rec['error']}"
+                    stop.set()
+
+    def work(task):
+        if stop.is_set():
+            return
+        try:
+            record(run_cell(*task, models, args.fake, counter))
+        except BudgetStop as exc:  # the interrupted cell is not recorded
+            nonlocal stop_reason
+            with lock:
+                stop_reason = stop_reason or f"stopped: {exc}"
+            stop.set()
+
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        pending, it = set(), iter(tasks)
+        for task in it:  # keep at most 2 x workers queued so a stop takes effect quickly
+            pending.add(pool.submit(work, task))
+            if len(pending) >= 2 * max(1, args.workers):
+                finished, pending = wait(pending, return_when=FIRST_COMPLETED)
+                for fut in finished:
+                    fut.result()
+            if stop.is_set():
+                break
+        for fut in pending:
+            fut.result()
+
+    if stop_reason:
+        print(stop_reason)
     print(json.dumps({**stats, "calls": counter.n, "out": str(out)}))
+    if stop_reason and "consecutive errors" in stop_reason:
+        raise SystemExit(2)
     return stats
 
 

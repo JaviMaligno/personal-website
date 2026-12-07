@@ -127,3 +127,44 @@ def test_resume_skips_measured_cells(tmp_path, monkeypatch):
     assert s2["written"] == 0 and s2["skipped"] == 8
     lines = out.read_text(encoding="utf-8").splitlines()
     assert len(lines) == 8 and all(json.loads(x)["status"] == "ok" for x in lines)
+
+
+def test_parallel_workers_write_every_cell_once(tmp_path, monkeypatch):
+    sample = {"musique": [f"q{i}" for i in range(6)], "narrativeqa": []}
+    from benchdata import Question
+    qs = {q: Question(q, "musique", f"{q}?", ["a"]) for q in sample["musique"]}
+    monkeypatch.setattr(runmod, "load_sample", lambda: sample)
+    monkeypatch.setattr(runmod, "load_questions", lambda b: qs)
+    out = tmp_path / "p.jsonl"
+    args = ["--fake", "--arms", "A,C", "--bench", "musique", "--reps", "2", "--workers", "4",
+            "--out", str(out)]
+    s = runmod.main(args)
+    recs = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
+    keys = {runmod.cell_key(r) for r in recs}
+    assert s["written"] == 24 and len(recs) == 24 and len(keys) == 24
+    assert all(r["executive"]["calls"] >= 1 for r in recs)
+    assert runmod.main(args)["skipped"] == 24
+
+
+def test_max_calls_stops_parallel_run(tmp_path, monkeypatch):
+    sample = {"musique": [f"q{i}" for i in range(10)], "narrativeqa": []}
+    from benchdata import Question
+    qs = {q: Question(q, "musique", f"{q}?", ["a"]) for q in sample["musique"]}
+    monkeypatch.setattr(runmod, "load_sample", lambda: sample)
+    monkeypatch.setattr(runmod, "load_questions", lambda b: qs)
+    s = runmod.main(["--fake", "--arms", "A", "--bench", "musique", "--reps", "1",
+                     "--workers", "3", "--max-calls", "7", "--out", str(tmp_path / "m.jsonl")])
+    assert s["written"] <= 3  # A + judge = 2 calls per cell
+
+
+def test_b500_skipped_on_musique(tmp_path, monkeypatch):
+    sample = {"musique": ["q1"], "narrativeqa": []}
+    from benchdata import Question
+    qs = {"q1": Question("q1", "musique", "Q?", ["a"])}
+    monkeypatch.setattr(runmod, "load_sample", lambda: sample)
+    monkeypatch.setattr(runmod, "load_questions", lambda b: qs)
+    monkeypatch.setattr(runmod, "load_corpus", lambda b, passage_words=None: [])
+    monkeypatch.setattr(runmod, "BM25Index", lambda passages: None)
+    s = runmod.main(["--fake", "--arms", "A,B500", "--bench", "musique", "--reps", "1",
+                     "--out", str(tmp_path / "b.jsonl")])
+    assert s["written"] == 1

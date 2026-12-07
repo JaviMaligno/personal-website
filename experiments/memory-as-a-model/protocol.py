@@ -24,6 +24,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 import re
+import threading
 from string import Template
 
 HERE = Path(__file__).parent
@@ -80,13 +81,17 @@ class CallError(Exception):
 
 
 class CallCounter:
+    """Shared by every worker thread, so the check and the increment go under a lock."""
+
     def __init__(self, max_calls=None):
         self.max_calls, self.n = max_calls, 0
+        self._lock = threading.Lock()
 
     def take(self):
-        if self.max_calls is not None and self.n >= self.max_calls:
-            raise BudgetStop(f"--max-calls {self.max_calls} reached")
-        self.n += 1
+        with self._lock:
+            if self.max_calls is not None and self.n >= self.max_calls:
+                raise BudgetStop(f"--max-calls {self.max_calls} reached")
+            self.n += 1
 
 
 class Agent:
@@ -99,7 +104,7 @@ class Agent:
     def reset(self):
         self.stats = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0,
                       "total_tokens": 0, "reasoning_tokens": 0, "latency_s": 0.0,
-                      "rate_limit_retries": 0, "providers": []}
+                      "rate_limit_retries": 0, "truncated": 0, "providers": []}
         self.by_tag = {}
 
     def ask(self, tag, content, temperature):
@@ -113,6 +118,8 @@ class Agent:
         s["rate_limit_retries"] += r.get("rate_limit_retries", 0)
         if r.get("status") != "ok":
             raise CallError(f"{tag}: {r.get('error')}")
+        if r.get("finish_reason") == "length":
+            s["truncated"] += 1
         u = r.get("usage") or {}
         for k in ("prompt_tokens", "completion_tokens", "total_tokens"):
             s[k] += u.get(k) or 0
