@@ -1,0 +1,27 @@
+{
+ "executive": {
+  "model": "google/gemini-3-flash-preview",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "max_tokens": 32768,
+  "params": {
+   "reasoning": {
+    "effort": "low"
+   }
+  },
+  "key_env": "OPENROUTER_API_KEY"
+ },
+ "judge": {
+  "model": "google/gemini-3.1-flash-lite",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "max_tokens": 256,
+  "params": {},
+  "key_env": "OPENROUTER_API_KEY"
+ },
+ "memory": {
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "transport": "local_hf",
+  "max_batch": 32,
+  "max_tokens": 128,
+  "params": {}
+ }
+}

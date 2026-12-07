@@ -1,0 +1,6 @@
+Answer the question using only the passages below, in one short sentence or phrase. If the passages do not contain the answer, reply exactly: I don't know.
+
+PASSAGES:
+$passages
+
+QUESTION: $question

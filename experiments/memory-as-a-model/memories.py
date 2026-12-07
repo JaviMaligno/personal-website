@@ -72,17 +72,32 @@ class BM25PassagesMemory(Memory):
 
 class QwenMemory(Memory):
     """Arm D: untrained Qwen2.5-1.5B-Instruct answers the subquery from its weights.
-    Runs in a Kaggle notebook (not served by OpenRouter, DESIGN enm. 7-dic)."""
+    `agent` is a protocol.Agent on the memory model; on Kaggle it points at a local vLLM
+    server (OpenRouter does not serve this model, DESIGN enm. 7-dic)."""
     name = "qwen1.5b_untrained"
 
-    def __init__(self, *args, **kwargs):
-        raise NotImplementedError("arm D runs on Kaggle; see DESIGN.md (enm. 7-dic)")
+    def __init__(self, agent):
+        self.agent = agent
+
+    def answer(self, subquery):
+        from protocol import prompt
+        return self.agent.ask("memory", prompt("memory_answer", question=subquery),
+                              self.temperature if self.temperature is not None else 0.1)
 
 
 class BM25QwenMemory(Memory):
-    """Arm F: BM25 top-3 passages, summarised into a short answer by untrained
-    Qwen2.5-1.5B-Instruct (same interface as MeMo: short text answer). Kaggle only."""
+    """Arm F: BM25 top-3 passages (the same index as arm E), turned into a short answer by
+    untrained Qwen2.5-1.5B-Instruct: the same interface as MeMo, a short text answer."""
     name = "bm25_top3_qwen1.5b"
 
-    def __init__(self, *args, **kwargs):
-        raise NotImplementedError("arm F runs on Kaggle; see DESIGN.md (enm. 7-dic)")
+    def __init__(self, index, agent, k=3):
+        self.index, self.agent, self.k = index, agent, k
+        self.last_ids = []
+
+    def answer(self, subquery):
+        from protocol import prompt
+        hits = self.index.top_k(subquery, self.k)
+        self.last_ids = [p.pid for p in hits]
+        return self.agent.ask("memory", prompt("memory_read", passages=format_passages(hits),
+                                               question=subquery),
+                              self.temperature if self.temperature is not None else 0.1)

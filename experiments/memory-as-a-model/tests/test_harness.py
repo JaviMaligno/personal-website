@@ -168,3 +168,55 @@ def test_b500_skipped_on_musique(tmp_path, monkeypatch):
     s = runmod.main(["--fake", "--arms", "A,B500", "--bench", "musique", "--reps", "1",
                      "--out", str(tmp_path / "b.jsonl")])
     assert s["written"] == 1
+
+
+def test_memory_model_arms_query_the_memory_agent(tmp_path, monkeypatch):
+    from benchdata import Passage, Question
+    sample = {"musique": ["q1"], "narrativeqa": []}
+    qs = {"q1": Question("q1", "musique", "Who?", ["a"])}
+    monkeypatch.setattr(runmod, "load_sample", lambda: sample)
+    monkeypatch.setattr(runmod, "load_questions", lambda b: qs)
+    monkeypatch.setattr(runmod, "load_corpus", lambda b, passage_words=None:
+                        [Passage("p1", "T", "alpha beta"), Passage("p2", "U", "gamma delta")])
+    models = json.loads((runmod.HERE / "models.json").read_text(encoding="utf-8"))
+    models["memory"] = {"model": "fake-qwen", "endpoint": "x", "key_file": None,
+                        "max_tokens": 16, "params": {}}
+    mpath = tmp_path / "m.json"
+    mpath.write_text(json.dumps(models), encoding="utf-8")
+    out = tmp_path / "d.jsonl"
+    s = runmod.main(["--fake", "--arms", "D,F", "--bench", "musique", "--reps", "1",
+                     "--models", str(mpath), "--out", str(out)])
+    recs = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
+    assert s["written"] == 2 and all(r["status"] == "ok" for r in recs)
+    for r in recs:
+        if r["memory_queries"]:
+            assert r["memory_model"]["calls"] == r["memory_queries"]
+
+
+def test_memory_model_arms_refused_without_memory_entry(tmp_path):
+    import pytest
+    with pytest.raises(SystemExit):
+        runmod.main(["--fake", "--arms", "D", "--out", str(tmp_path / "x.jsonl")])
+
+
+def test_batching_transport_groups_by_temperature():
+    import threading
+    from local_transport import BatchingTransport
+    seen = []
+
+    def gen(batch, temperature, max_tokens):
+        seen.append((len(batch), temperature))
+        return [(f"t{temperature}:{m[0]['content']}", {"prompt_tokens": 1}) for m in batch]
+
+    t = BatchingTransport(gen, max_batch=8, wait_s=0.2)
+    out = {}
+
+    def call(i):
+        temp = 0.1 if i % 2 else 0.3
+        out[i] = t.chat({}, [{"role": "user", "content": str(i)}], temp)
+
+    th = [threading.Thread(target=call, args=(i,)) for i in range(8)]
+    [x.start() for x in th]
+    [x.join() for x in th]
+    assert all(out[i]["text"] == f"t{0.1 if i % 2 else 0.3}:{i}" for i in range(8))
+    assert all(temp in (0.1, 0.3) for _, temp in seen) and sum(n for n, _ in seen) == 8

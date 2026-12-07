@@ -7,10 +7,11 @@ from protocol import EXEC_TEMPS, extract_answer, prompt, run_protocol
 
 ARMS = ("A", "B", "B500", "C", "D", "E", "F")
 API_ARMS = ("A", "B", "B500", "C", "E")
+MEMORY_MODEL_ARMS = ("D", "F")  # need a "memory" entry in models.json (Kaggle, vLLM)
 # DESIGN enm. 7-dic (3): B500 is B over the 500-word passages arm E retrieves from, so a
 # single pass reads about as much text as one protocol step. MuSiQue's corpus is the same at
 # both granularities, so there B500 would repeat B and is not run.
-PASSAGE_ARMS = ("B500", "E")
+PASSAGE_ARMS = ("B500", "E", "F")
 SKIP = {("musique", "B500")}
 SINGLE_PASS_K = 9
 PROTOCOL_K = 3
@@ -36,21 +37,21 @@ def single_pass(question, executive, index, k=SINGLE_PASS_K):
             "retrieved": [p.pid for p in hits]}
 
 
-def make_memory(arm, index):
+def make_memory(arm, index, memory_agent=None):
     if arm == "C":
         return NullMemory()
     if arm == "E":
         return BM25PassagesMemory(index, k=PROTOCOL_K)
     if arm == "D":
-        return QwenMemory()
+        return QwenMemory(memory_agent)
     if arm == "F":
-        return BM25QwenMemory()
+        return BM25QwenMemory(index, memory_agent, k=PROTOCOL_K)
     raise ValueError(f"arm {arm} has no memory")
 
 
-def run_arm(arm, question, executive, index):
+def run_arm(arm, question, executive, index, memory_agent=None):
     if arm == "A":
         return closed_book(question, executive)
     if arm in ("B", "B500"):
         return single_pass(question, executive, index)
-    return run_protocol(question, make_memory(arm, index), executive)
+    return run_protocol(question, make_memory(arm, index, memory_agent), executive)

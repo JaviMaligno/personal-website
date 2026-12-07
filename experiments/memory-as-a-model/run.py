@@ -13,7 +13,7 @@ from pathlib import Path
 import threading
 import time
 
-from arms import API_ARMS, ARMS, PASSAGE_ARMS, SKIP, run_arm
+from arms import API_ARMS, ARMS, MEMORY_MODEL_ARMS, PASSAGE_ARMS, SKIP, run_arm
 from benchdata import BENCHES, E_PASSAGE_WORDS, load_corpus, load_questions, load_sample
 from judge import judge
 from memories import BM25Index
@@ -50,13 +50,24 @@ def run_cell(base, q, index, models, fake, counter):
     transport = FakeTransport() if fake else OpenRouterTransport()
     executive = Agent(transport, models["executive"], counter)
     judge_agent = Agent(transport, models["judge"], counter)
+    # The memory model is not an API call against the spending cap: its own counter.
+    memory_agent = None
+    if base["arm"] in MEMORY_MODEL_ARMS:
+        mcfg = models["memory"]
+        mtransport = transport
+        if mcfg.get("transport") == "local_hf" and not fake:
+            from local_transport import shared_local_transport
+            mtransport = shared_local_transport(mcfg)
+        memory_agent = Agent(mtransport, mcfg, CallCounter())
     t0 = time.time()
     try:
-        res = run_arm(base["arm"], q.text, executive, index)
+        res = run_arm(base["arm"], q.text, executive, index, memory_agent)
         verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"])
         rec = {**base, "status": "ok", "question": q.text, "gold": q.gold, **res,
                "verdict": verdict, "judge_raw": judge_raw, "executive": executive.stats,
                "executive_calls_by_stage": executive.by_tag, "judge": judge_agent.stats}
+        if memory_agent:
+            rec["memory_model"] = {**memory_agent.stats, "model": models["memory"]["model"]}
     except CallError as exc:
         rec = {**base, "status": "error", "error": str(exc)[:500], "executive": executive.stats}
     rec["wall_s"] = round(time.time() - t0, 2)
@@ -77,17 +88,17 @@ def main(argv=None):
     ap.add_argument("--models", default=str(HERE / "models.json"))
     args = ap.parse_args(argv)
 
+    models = load_models(args.models)
     arms = [a.strip() for a in args.arms.split(",") if a.strip()]
     benches = [b.strip() for b in args.bench.split(",") if b.strip()]
     for a in arms:
         if a not in ARMS:
             ap.error(f"unknown arm {a}")
-        if a not in API_ARMS:
-            ap.error(f"arm {a} runs on Kaggle (DESIGN enm. 7-dic), not in this harness")
+        if a in MEMORY_MODEL_ARMS and "memory" not in models:
+            ap.error(f"arm {a} needs a memory model: run it on Kaggle with models_kaggle.json")
     out = Path(args.out) if args.out else HERE / "runs" / ("fake.jsonl" if args.fake else "exp1.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    models = load_models(args.models)
     counter = CallCounter(args.max_calls)
     done = done_cells(out)
     sample = load_sample()

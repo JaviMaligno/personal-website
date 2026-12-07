@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import time
@@ -32,6 +33,10 @@ class OpenRouterTransport:
         self.max_429_retries = max_429_retries
 
     def _key(self, cfg):
+        if "key_env" in cfg:  # Kaggle: the key comes from a notebook secret, never a file
+            return os.environ[cfg["key_env"]].strip()
+        if cfg.get("key_file") is None and "key_file" in cfg:  # local vLLM server
+            return "EMPTY"
         return Path(cfg.get("key_file", "~/.openrouter-key")).expanduser().read_text().strip()
 
     def chat(self, cfg, messages, temperature, tag=None):
