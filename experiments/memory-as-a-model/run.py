@@ -12,7 +12,7 @@ from pathlib import Path
 import time
 
 from arms import API_ARMS, ARMS, run_arm
-from benchdata import BENCHES, load_corpus, load_questions, load_sample
+from benchdata import BENCHES, E_PASSAGE_WORDS, load_corpus, load_questions, load_sample
 from judge import judge
 from memories import BM25Index
 from protocol import Agent, BudgetStop, CallCounter, CallError
@@ -74,7 +74,9 @@ def main(argv=None):
         for bench in benches:
             qids = sample[bench][: args.pilot] if args.pilot else sample[bench]
             questions = load_questions(bench)
-            index = BM25Index(load_corpus(bench)) if {"B", "E"} & set(arms) else None
+            index = BM25Index(load_corpus(bench)) if "B" in arms else None
+            index_e = (BM25Index(load_corpus(bench, passage_words=E_PASSAGE_WORDS))
+                       if "E" in arms else None)
             for rep in range(1, args.reps + 1):
                 for qid in qids:
                     q = questions[qid]
@@ -92,7 +94,8 @@ def main(argv=None):
                         judge_agent.reset()
                         t0 = time.time()
                         try:
-                            res = run_arm(arm, q.text, executive, index)
+                            res = run_arm(arm, q.text, executive,
+                                          index_e if arm == "E" else index)
                             verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"])
                             rec = {**base, "status": "ok", "question": q.text, "gold": q.gold,
                                    **res, "verdict": verdict, "judge_raw": judge_raw,

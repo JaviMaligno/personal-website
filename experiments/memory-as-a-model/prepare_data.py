@@ -107,17 +107,24 @@ def build_musique(rng):
     index = {(d["title"], d["text"]): i for i, d in enumerate(corpus)}
     evidence_mentions = [(p["title"], p["paragraph_text"]) for q in qs
                          for p in q["paragraphs"] if p["is_supporting"]]
-    evidence = sorted({index[k] for k in evidence_mentions})
-    rest = sorted(set(range(len(corpus))) - set(evidence))
-    negatives = sorted(rng.sample(rest, len(evidence)))
-    docs = ([{"doc_id": f"mq{i:05d}", "corpus_idx": i, "title": corpus[i]["title"],
-              "kind": "evidence"} for i in evidence]
-            + [{"doc_id": f"mq{i:05d}", "corpus_idx": i, "title": corpus[i]["title"],
-                "kind": "negative"} for i in negatives])
+    # DESIGN enm. 7-dic (1): copy the paper's count literally -- one evidence document per
+    # supporting mention (2,648, repeated paragraphs included) plus as many negatives.
+    mention_idx = [index[k] for k in evidence_mentions]
+    evidence_set = set(mention_idx)
+    rest = sorted(set(range(len(corpus))) - evidence_set)
+    negatives = sorted(rng.sample(rest, len(mention_idx)))
+    seen = collections.Counter()
+    docs = []
+    for i in mention_idx:
+        docs.append({"doc_id": f"mq{i:05d}_{seen[i]}", "corpus_idx": i,
+                     "title": corpus[i]["title"], "kind": "evidence"})
+        seen[i] += 1
+    docs += [{"doc_id": f"mq{i:05d}_0", "corpus_idx": i, "title": corpus[i]["title"],
+              "kind": "negative"} for i in negatives]
     info = {"questions": len(qs), "corpus_paragraphs": len(corpus),
             "supporting_mentions": len(evidence_mentions),
-            "evidence_unique": len(evidence), "negatives": len(negatives),
-            "documents": len(docs)}
+            "evidence_unique": len(evidence_set), "evidence_docs_with_repeats": len(mention_idx),
+            "negatives": len(negatives), "documents": len(docs)}
     return [q["id"] for q in qs], docs, info
 
 

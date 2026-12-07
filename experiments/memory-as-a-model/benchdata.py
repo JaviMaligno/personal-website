@@ -54,7 +54,21 @@ def load_questions(bench):
     raise ValueError(bench)
 
 
-def load_corpus(bench):
+E_PASSAGE_WORDS = 500  # DESIGN enm. 7-dic (2): arm E retrieves NarrativeQA in ~500-word passages
+
+
+def load_corpus(bench, passage_words=None):
+    """Paper granularity by default (B). With passage_words, NarrativeQA documents are split
+    into non-overlapping passages of that many words (arm E); MuSiQue is unchanged."""
+    if bench == "narrativeqa" and passage_words:
+        docs = {e["document"]["id"]: e["document"] for e in _json(RAW / "narrativeqa_dev_10_doc.json")}
+        out = []
+        for doc_id, d in docs.items():
+            words, title = d["text"].split(), d["url"].rsplit("/", 1)[-1]
+            for i in range(0, len(words), passage_words):
+                out.append(Passage(f"{doc_id[:10]}_p{i // passage_words:04d}", title,
+                                   " ".join(words[i:i + passage_words])))
+        return out
     if bench == "musique":
         corpus = _json(RAW / "musique_corpus.json")
         return [Passage(d["doc_id"], d["title"], corpus[d["corpus_idx"]]["text"])

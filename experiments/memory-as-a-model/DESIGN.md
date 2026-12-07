@@ -118,6 +118,17 @@ MuSiQue (5.296 documentos). NarrativeQA va entera (293). MuSiQue usa 300 de las
 primera llamada. Hay que comprobar al construir los datos que los 10 documentos
 de NarrativeQA son los de HippoRAG2: el texto leído no nombra la fuente.
 
+(enm. 7-dic, 2) Hay dos cambios más, antes de la primera llamada:
+- **MuSiQue.** El 2.648 del paper cuenta los párrafos de evidencia una vez por
+  cada pregunta que los usa, y solo 1.456 son distintos. Se copia la cuenta al pie
+  de la letra: una entrada por mención (2.648, con repetidos) más 2.648 negativos.
+  Es una suposición sobre su construcción. Si A pasa la puerta y B no, se repite B
+  sin repetidos.
+- **Brazo E en NarrativeQA.** Con tres trozos de 6.400 palabras por subpregunta,
+  una pregunta llegaba a 3,7 millones de tokens. E busca ahora en pasajes de 500
+  palabras sin solape. B mantiene los trozos de 6.400 palabras del paper porque
+  sirve para calibrar.
+
 **Ejecutivo.** Gemini-3-Flash, el del paper, por OpenRouter (nada por Vertex).
 Qwen2.5-1.5B sin entrenar (brazos D y F) también por OpenRouter si está servido;
 si no, en Kaggle. Juez: Gemini-2.5-Flash-Lite

@@ -37,8 +37,9 @@
   "corpus_paragraphs": 11656,
   "supporting_mentions": 2648,
   "evidence_unique": 1456,
-  "negatives": 1456,
-  "documents": 2912
+  "evidence_docs_with_repeats": 2648,
+  "negatives": 2648,
+  "documents": 5296
  },
  "paper": {
   "narrativeqa_questions": 293,
