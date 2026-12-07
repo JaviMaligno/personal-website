@@ -132,9 +132,12 @@ de NarrativeQA son los de HippoRAG2: el texto leído no nombra la fuente.
 (enm. 7-dic, 3) Tras el piloto de 30 preguntas, antes del experimento completo:
 - **Razonamiento del ejecutivo.** OpenRouter servía Gemini-3-Flash sin razonamiento
   (0 tokens). Con razonamiento medio, A pasó de 24,4 a 58,8 en MuSiQue (17
-  preguntas). El paper no dice qué usó. Se fija `reasoning.effort = high`, el nivel
-  por defecto de Gemini 3 en la API de Google, para todos los brazos. Es el
-  supuesto más probable sobre el paper, no una cifra suya.
+  preguntas). El paper no dice qué usó. Se midió A en MuSiQue con cada nivel:
+  apagado 24,4 (30 × 3), bajo 50,0 (30), medio 58,8 (17), alto 60,0 (5), frente
+  al 41,80 publicado. Se fija `reasoning.effort = low` para todos los brazos: es el
+  nivel que mejor reproduce el A del paper, y genera unas 3,5 veces menos tokens
+  que el alto. B queda entre 51 y 65 con cualquier nivel, lejos del 23,20: el
+  razonamiento no explica esa diferencia.
 - **Brazo B500.** En NarrativeQA, B con k = 9 trozos de 6.400 palabras recibe de
   media el 82 % del libro de la pregunta (el libro entero en 13 de 30). Es fiel al
   paper y se queda. Se añade B500: una pasada con los 9 mejores pasajes de 500

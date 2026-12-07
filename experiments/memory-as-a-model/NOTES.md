@@ -94,3 +94,10 @@ gate is not applied at n = 30, but B is far from the paper on both benchmarks an
 - Judge hand review (30 sampled verdicts per benchmark): MuSiQue 30/30 agree.
   NarrativeQA 27/30; the three disagreements are strict calls on partly right answers
   (e.g. "lost interest once they fell in love" for "finds love dull").
+
+## Executive reasoning level (7 Dec 2026)
+
+MuSiQue, arm A / arm B by `reasoning.effort`: off 24.4 / 51.1 (pilot, 30 × 3); low 50.0 /
+56.7 (30, runs/diag_low.jsonl); medium 58.8 / 64.7 (17); high 60.0 / 60.0 (5, smoke).
+Published 41.80 / 23.20. Exp 1 uses `low` (DESIGN enm. 7-dic, 3). OpenRouter cost: low
+$0.17 for 60 A/B cells; high $2.89 for 40 cells of all arms.

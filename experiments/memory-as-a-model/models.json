@@ -6,7 +6,7 @@
   "max_tokens": 32768,
   "params": {
    "reasoning": {
-    "effort": "high"
+    "effort": "low"
    }
   }
  },
