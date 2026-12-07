@@ -4,6 +4,13 @@ Borrador del 6 de diciembre de 2026. Nada ejecutado: este documento es solo
 diseño. Las predicciones P1–P8 quedaron aceptadas y fijadas el 7 de diciembre de
 2026, antes de cualquier llamada; un cambio posterior va como enmienda fechada.
 
+**Enmienda del 7 de diciembre de 2026 (revisión, antes de cualquier llamada).**
+Las predicciones no cambian. Cambian la muestra, la puerta de calibración, dónde
+corren los brazos D y F, y la sección de corpus abiertos (§«Abierto»). Cada
+cambio lleva la marca «(enm. 7-dic)» en su sitio. Origen de las cifras nuevas:
+el HTML v2 del paper (20 de mayo de 2026), leído el 7 de diciembre, y el catálogo
+público de OpenRouter consultado ese mismo día.
+
 Paper: *MeMo: Memory as a Model* (Quek et al., arXiv
 [2605.15156](https://arxiv.org/abs/2605.15156), 14 de mayo de 2026).
 
@@ -38,6 +45,13 @@ A igualdad de turnos, la memoria en pesos pierde por 18–24 puntos en
 BrowseComp-Plus, empata o pierde en MuSiQue y gana solo en NarrativeQA. No hay
 ningún brazo de recuperación con varios turnos, así que el paper no permite
 separar el sustrato (pesos frente a índice) del protocolo.
+
+(enm. 7-dic) El 26,85 de NarrativeQA sale de la tabla 2. La fila estructurada de
+la propia ablación J.2 da 26,39. La diferencia no cambia la lectura, pero el
+artículo debe citar la fuente de cada cifra. En el texto leído no consta el
+tamaño de memoria de estas filas. Los baselines usan k = 9 con *backoff*: bajan
+k hasta que el contexto cabe en la ventana del ejecutivo. Con Gemini (1M tokens)
+el *backoff* no se activa.
 
 **2. Con Gemini, varios baselines no superan al modelo sin contexto.** Tabla 13
 frente a tabla 2, ejecutivo Gemini-3-Flash:
@@ -95,13 +109,29 @@ Responde a las preguntas 1 y 2. Es el más barato y el que sostiene el artículo
 **Datos.** MuSiQue y NarrativeQA, construidos como en el apéndice D: en MuSiQue,
 documentos de evidencia más el mismo número de negativos; en NarrativeQA, los 10
 documentos de HippoRAG2 troceados en ventanas de 6.400 palabras con 640 de
-solape. 300 preguntas por benchmark. BrowseComp-Plus queda como ampliación (sus
-documentos pasan de 131k tokens).
+solape. BrowseComp-Plus queda como ampliación (sus documentos pasan de 131k
+tokens).
+
+(enm. 7-dic) El paper evalúa 293 preguntas de NarrativeQA (75 trozos) y 1.000 de
+MuSiQue (5.296 documentos). NarrativeQA va entera (293). MuSiQue usa 300 de las
+1.000, elegidas con semilla fija y registradas en `sample.json` antes de la
+primera llamada. Hay que comprobar al construir los datos que los 10 documentos
+de NarrativeQA son los de HippoRAG2: el texto leído no nombra la fuente.
 
 **Ejecutivo.** Gemini-3-Flash, el del paper, por OpenRouter (nada por Vertex).
 Qwen2.5-1.5B sin entrenar (brazos D y F) también por OpenRouter si está servido;
 si no, en Kaggle. Juez: Gemini-2.5-Flash-Lite
 con acierto binario, como el paper. Tres repeticiones por celda.
+
+(enm. 7-dic) OpenRouter no sirve Qwen2.5-1.5B (catálogo del 7 de diciembre; sí
+sirve `google/gemini-3-flash-preview` y `google/gemini-2.5-flash-lite`). Los
+brazos D y F corren en Kaggle: el bucle del protocolo se ejecuta en el cuaderno,
+con Qwen2.5-1.5B-Instruct local y el ejecutivo llamado por OpenRouter. El mismo
+cuaderno sirve después las memorias entrenadas del experimento 2, así que no es
+trabajo extra. El piloto empieza con A, B, C y E, que son solo API. El paper
+juzga con DeepEval y aquí se usa un prompt directo: es una fuente más de
+diferencia en la puerta de calibración. Además, el paper da las cifras de Gemini
+con una sola corrida, no con tres.
 
 **Brazos.** Todos menos A y B usan el protocolo de §4.4 reimplementado desde el
 texto (presupuestos 1/7/8, temperaturas de la tabla 14, ayudas de la tabla 15).
@@ -124,13 +154,24 @@ Si hay presupuesto, E y F se repiten con un recuperador denso.
 los brazos C–F no se pueden comparar con las cifras de MeMo: el experimento sigue
 valiendo como comparación interna, pero no como réplica.
 
+(enm. 7-dic) «Cerca» se fija así: a ±6 puntos en MuSiQue y a ±5 en NarrativeQA,
+con la media de las tres repeticiones. En MuSiQue, con p ≈ 0,42, una muestra de
+300 y la del paper de 1.000 en una sola corrida, dos errores típicos de la
+diferencia son unos 6,5 puntos. NarrativeQA usa las mismas 293 preguntas, así que
+solo queda el ruido entre corridas y el del juez. En el piloto de 30 preguntas la
+puerta no se aplica (el error típico pasa de 9 puntos). El piloto solo comprueba
+que el arnés funciona, que el juez coincide con una revisión a mano de las 30 y
+cuántos tokens se gastan por pregunta.
+
 **Métricas.** Acierto; llamadas y tokens del ejecutivo por pregunta; fracción de
 subpreguntas con respuesta «no lo sé»; preguntas en las que el ejecutivo responde
 sin usar la memoria.
 
-**Tamaño.** 300 preguntas × ≤17 llamadas × 4 brazos con protocolo × 2 benchmarks
-× 3 repeticiones ≈ 120.000 llamadas cortas como máximo. Hay que mirar el precio
-de OpenRouter antes de lanzar y hacer un piloto de 30 preguntas.
+**Tamaño.** (593 preguntas × ≤17 llamadas × 4 brazos con protocolo + 593 × 2
+brazos de una pasada) × 3 repeticiones ≈ 125.000 llamadas cortas como máximo
+(enm. 7-dic: 293 + 300 preguntas). Antes del experimento completo se hace un
+piloto de 30 preguntas. El gasto se limita con un tope en la propia clave de
+OpenRouter y se lee en su endpoint de uso. No se estima a mano.
 
 **Límites que ya se conocen.** Los prompts del protocolo están en el material
 suplementario del paper, que no es público: se reescriben. La muestra de 300
@@ -252,6 +293,17 @@ proyectos de trabajo desde una sesión que sí tenga acceso. Qué cambia en ese 
   brazo más.
 - **Publicación.** Las cifras se pueden contar; el corpus y los nombres, no.
 
+(enm. 7-dic) Hay candidatos de trabajo identificados, y la lista está fuera de
+este repo porque el repo es público. Son de tres tipos: una base documental
+interna con historial de git y decisiones que retiran o sustituyen a otras (v1 y
+v2 salen del historial, sin construir ediciones), memorias de agente con
+promoción y caducidad, y tickets resueltos con su resolución humana. Todavía no
+se ha elegido ninguno. La decisión llega después del experimento 1 y no lo
+bloquea. Si se elige uno, el blog sigue siendo el corpus público del artículo y
+el de trabajo se añade como réplica, de la que solo se publican cifras. Antes de
+generar datos con un corpus de trabajo hay que decidir qué generador y qué
+cómputo pueden verlo.
+
 ## Orden y puertas
 
 1. Experimento 1, piloto de 30 preguntas y puerta de calibración.
@@ -289,6 +341,9 @@ agente necesitan.
 - Todas las llamadas por OpenRouter, con el transporte `openai` de
   `experiments/subagent-trust/transport.py`. Se anota el proveedor que sirve
   cada modelo, porque OpenRouter puede enrutar el mismo nombre a varios.
+  (enm. 7-dic) El `models.json` de `subagent-trust` solo tiene un endpoint de
+  ejemplo. Aquí va uno propio con `https://openrouter.ai/api/v1/chat/completions`
+  y una clave fuera del repo (`key_file`), con tope de gasto.
 - BM25 con `rank_bm25`; el recuperador denso es opcional.
 - Protocolo: un `protocol.py` con la interfaz `answer(subquery) -> str`, de modo
   que cada brazo es una implementación distinta de la memoria.
