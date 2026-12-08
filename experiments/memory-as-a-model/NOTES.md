@@ -223,3 +223,22 @@ before and after).
 - Cost: G reads the whole corpus every time (518k prompt tokens a question; the prefix is the
   same, so a provider cache would cut its cost; the harness does not record cached tokens,
   so whether Google cached it is not measured). H reads 20 times less than G and I 11 times less.
+
+## Experiment 2, generation over the whole corpus (8 Dec 2026)
+
+102 articles, 26 groups (`data/exp2_groups.json`, 18 articles ungrouped). Same pipeline as
+the pilot (pairwise step 5), 1–2 calls at a time; the runs were cut by the machine's memory
+reaper and resumed from the per-step cache, the last ones in foreground slices with
+`--deadline`. 707 calls in all (pilot included), none failed; 2.04M output and 12.2M input
+tokens (mostly prompt cache).
+
+| step | pairs |
+|---|---|
+| 1 direct / indirect | 6,158 / 1,781 |
+| 2 consolidated | 1,748 |
+| 3 verified (of 9,673: 8,053 kept, 1,513 rewritten, 42 discarded, 79 not returned) | 9,498 |
+| 4 entities | 2,424 |
+| 5 cross-document | 3,426 |
+| final, after removing 28 duplicate questions (`data/exp2_pairs.jsonl`) | 15,320 |
+
+Step 5 is 22 % of the final set (the paper's step 5 gives most of its pairs).

@@ -101,10 +101,19 @@ def call(prompt, schema, tag, retries=2):
     raise RuntimeError(f"{tag}: {rec.get('error')}")
 
 
+class OutOfTime(Exception):
+    pass
+
+
+DEADLINE = {"t": None}  # --deadline: no new call starts after this time; done steps are kept
+
+
 def cached(slug, step, fn):
     path = OUT / slug / f"{step}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
+    if DEADLINE["t"] is not None and time.time() > DEADLINE["t"]:
+        raise OutOfTime(f"{slug}/{step}")
     res = fn()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -188,7 +197,11 @@ def main(argv=None):
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--groups", default=None, help="JSON {group: [slugs]}")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--deadline", type=float, default=None,
+                    help="seconds; start no new call after that (run in foreground slices)")
     args = ap.parse_args(argv)
+    if args.deadline:
+        DEADLINE["t"] = time.time() + args.deadline
     ungrouped = []
     if args.pilot or not args.groups:
         groups = PILOT_GROUPS
@@ -197,9 +210,15 @@ def main(argv=None):
         groups, ungrouped = spec["groups"], spec.get("ungrouped", [])
     slugs = [s for g in groups.values() for s in g] + ungrouped
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        rows = list(pool.map(per_article, slugs))
-        sizes = list(pool.map(lambda kv: len(per_group(*kv)), groups.items()))
+    try:
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            rows = list(pool.map(per_article, slugs))
+            sizes = list(pool.map(lambda kv: len(per_group(*kv)), groups.items()))
+    except OutOfTime as exc:
+        done = sum((OUT / s / "step4_entities.json").exists() for s in slugs)
+        print(json.dumps({"stopped_at_deadline": str(exc), "articles_done": done,
+                          "articles": len(slugs)}))
+        raise SystemExit(3)
     cross = dict(zip(groups, sizes))
     summary = {"articles": rows, "cross_by_group": cross, "wall_s": round(time.time() - t0, 1)}
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
