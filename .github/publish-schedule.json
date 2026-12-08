@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "the-task-not-the-model",
-      "branch": "blog/the-task-not-the-model",
-      "article": "src/content/blog/en/the-task-not-the-model.md",
-      "date": "2026-12-08"
-    },
-    {
       "slug": "compact-or-look-it-up",
       "branch": "blog/compact-or-look-it-up",
       "article": "src/content/blog/en/compact-or-look-it-up.md",
