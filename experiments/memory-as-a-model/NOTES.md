@@ -167,5 +167,7 @@ two failed cells were transient OpenRouter errors, retried. Result file: `runs/e
   format (not measured further).
 - Truncation of the memory's answers at 128 tokens is not recorded: the local transport
   reports no `finish_reason`.
-- OpenRouter spend of the D/F runs: not read here. They used a separate key, kept as a Kaggle
-  secret; v5 made 14,129 calls.
+- OpenRouter spend of the D/F runs: $112.8 in all on their own key (read from `/api/v1/key`
+  inside a Kaggle session on 8 Dec), smoke test and v4 included; $87.7 of it on 8 Dec, which
+  is mostly v5 (14,129 calls). With the $178.7 of the first key (pilot, reasoning diagnostic
+  and the A/B/B500/C/E run), experiment 1 cost $291.5.
