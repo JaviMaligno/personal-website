@@ -171,3 +171,33 @@ two failed cells were transient OpenRouter errors, retried. Result file: `runs/e
   inside a Kaggle session on 8 Dec), smoke test and v4 included; $87.7 of it on 8 Dec, which
   is mostly v5 (14,129 calls). With the $178.7 of the first key (pilot, reasoning diagnostic
   and the A/B/B500/C/E run), experiment 1 cost $291.5.
+
+## Experiment 2, generation pilot (8 Dec 2026)
+
+Ten articles in three groups (`PILOT_GROUPS` in `exp2_generate.py`), 25,832 words; generator
+`claude -p --model sonnet` (Sonnet 5.5) with no tools, no settings and a JSON schema per step;
+2 calls at a time. All 72 calls succeeded on the first attempt.
+
+| step | pairs | per article |
+|---|---|---|
+| 1 direct | 650 | 65 |
+| 1 indirect | 167 | 17 |
+| 2 consolidated | 162 | 16 |
+| 3 verified (of 979: 819 kept, 140 rewritten, 20 discarded) | 959 | 96 |
+| 4 entities | 248 | 25 |
+| 5 cross-document, one call per group | 52 | – |
+| 5 cross-document, one call per pair of articles plus one per group | 435 | – |
+| final (3 + 4 + 5 pairwise) | 1,642 | 164 |
+
+- Step 5 as first written (one call over the whole group) gave 52 pairs, 3 % of the set,
+  where the paper's step 5 gives most of its pairs and its ablation without it collapses
+  NarrativeQA. One call per pair of articles, with an instruction to be exhaustive, gives
+  435 (26 %). The whole-group outputs of the first version are kept in `runs/exp2_gen_v1/`.
+- Volume: about 64 pairs per 1,000 words. The paper's NarrativeQA set is about 1.28 million
+  pairs from 10 books; per word that is roughly 30 times denser than this. No step here
+  samples several times or paraphrases (the paper also excludes both, appendix E.2).
+- Usage: steps 1–4, 153k output and 0.85M input tokens (mostly prompt cache) in 1,015 s of
+  call time; pairwise step 5, 74k output and 0.43M input in 523 s. Subscription, so no
+  money figure.
+- Full corpus projection at the pilot's rates: 102 articles and 26 groups (124 step-5
+  calls), about 16,000 pairs, 2.2M output tokens, about two hours with 2 calls at a time.

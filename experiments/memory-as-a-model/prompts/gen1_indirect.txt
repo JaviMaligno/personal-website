@@ -1,0 +1,11 @@
+You are building training data for a small "memory" model that must later answer questions about a corpus of blog articles without seeing them.
+
+Read the article below and write question-answer pairs for information that the article implies or synthesises but does not state in one sentence: comparisons between results, causes and consequences, what a number means for the author's conclusion, what changed between two conditions, why a decision was taken, what the author would expect to happen.
+
+Rules:
+- Each question must be self-contained: understandable without the article. Never write "this article", "above", "it" or other references that need the text. Name the experiment, system or topic.
+- Each answer must be fully supported by the article; do not add outside knowledge.
+- Keep answers short (one or two sentences).
+
+Article ({slug}, published {date}):
+{text}

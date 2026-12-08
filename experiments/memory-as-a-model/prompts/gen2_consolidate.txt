@@ -1,0 +1,7 @@
+Below are question-answer pairs extracted from one blog article. Find pairs that share a context: the same entity, the same experiment, the same time period or the same kind of relationship. Combine each such group into a new question-answer pair that asks for several of those facts at once (a multi-fact question). Do not repeat the input pairs; return only the new combined pairs.
+
+Rules: questions self-contained (no "this article", "above", "it"); answers short and fully supported by the input pairs.
+
+Article: {slug}
+Pairs:
+{pairs}
