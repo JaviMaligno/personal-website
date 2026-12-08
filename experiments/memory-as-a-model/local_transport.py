@@ -25,6 +25,21 @@ class BatchingTransport:
         done.wait()
         return box["res"]
 
+    def _generate(self, batch, temperature, max_tokens):
+        """A batch that runs out of GPU memory is split in halves until it fits (exp. 1 v4:
+        32 NarrativeQA prompts of ~2,000 tokens did not fit a T4)."""
+        try:
+            return self.generate_fn(batch, temperature, max_tokens)
+        except Exception as exc:
+            if len(batch) == 1 or "out of memory" not in str(exc).lower():
+                raise
+            empty_cache = getattr(self.generate_fn, "empty_cache", None)
+            if empty_cache:
+                empty_cache()
+            half = len(batch) // 2
+            return (self._generate(batch[:half], temperature, max_tokens)
+                    + self._generate(batch[half:], temperature, max_tokens))
+
     def _loop(self):
         while True:
             items = [self.q.get()]
@@ -43,7 +58,7 @@ class BatchingTransport:
             for (temperature, max_tokens), group in groups.items():
                 start = time.monotonic()
                 try:
-                    outs = self.generate_fn([g[0] for g in group], temperature, max_tokens)
+                    outs = self._generate([g[0] for g in group], temperature, max_tokens)
                     for g, (text, usage) in zip(group, outs):
                         g[4]["res"] = {"status": "ok", "text": text, "usage": usage,
                                        "provider": "local", "finish_reason": None,
@@ -67,6 +82,9 @@ class HFGenerator:
         self.model = AutoModelForCausalLM.from_pretrained(
             model_id, torch_dtype=torch.float16).to(device).eval()
         self.device = device
+
+    def empty_cache(self):
+        self.torch.cuda.empty_cache()
 
     def __call__(self, batch_messages, temperature, max_tokens):
         texts = [self.tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True)

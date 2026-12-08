@@ -220,3 +220,30 @@ def test_batching_transport_groups_by_temperature():
     [x.join() for x in th]
     assert all(out[i]["text"] == f"t{0.1 if i % 2 else 0.3}:{i}" for i in range(8))
     assert all(temp in (0.1, 0.3) for _, temp in seen) and sum(n for n, _ in seen) == 8
+
+
+def test_batching_transport_splits_batch_on_out_of_memory():
+    import threading
+    from local_transport import BatchingTransport
+    sizes = []
+
+    class OutOfMemoryError(RuntimeError):
+        pass
+
+    def gen(batch, temperature, max_tokens):
+        sizes.append(len(batch))
+        if len(batch) > 2:
+            raise OutOfMemoryError("CUDA out of memory. Tried to allocate 1.86 GiB")
+        return [(m[0]["content"], {"prompt_tokens": 1}) for m in batch]
+
+    t = BatchingTransport(gen, max_batch=8, wait_s=0.2)
+    out = {}
+
+    def call(i):
+        out[i] = t.chat({}, [{"role": "user", "content": str(i)}], 0.1)
+
+    th = [threading.Thread(target=call, args=(i,)) for i in range(8)]
+    [x.start() for x in th]
+    [x.join() for x in th]
+    assert all(out[i]["status"] == "ok" and out[i]["text"] == str(i) for i in range(8))
+    assert max(sizes) > 2 and sum(n for n in sizes if n <= 2) == 8

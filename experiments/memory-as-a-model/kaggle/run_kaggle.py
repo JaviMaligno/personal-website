@@ -6,7 +6,9 @@ with Qwen2.5-1.5B-Instruct in-process on the GPU (local_transport.py) and the ex
 and judge on OpenRouter. The OpenRouter key comes from the notebook secret
 OPENROUTER_API_KEY. Output: /kaggle/working/exp1_df.jsonl and run.log.
 """
+import glob
 import os
+import shutil
 import subprocess
 import sys
 
@@ -32,6 +34,13 @@ sh(f"{sys.executable} prepare_data.py > {WORK}/prepare.log", cwd=EXP)
 # prepare_data.py rewrites the manifests: they must come out identical to the committed ones
 sh("git diff --exit-code -- data/sample.json data/musique_docs.json data/narrativeqa_chunks.json",
    cwd=EXP)
+
+# Resume: a previous run's JSONL attached as a dataset is copied in, and run.py skips the
+# cells it already holds with status ok (v4 ran out of GPU memory midway through NarrativeQA).
+prev = glob.glob("/kaggle/input/*/exp1_df.jsonl") + glob.glob("/kaggle/input/*/*/exp1_df.jsonl")
+if prev:
+    shutil.copy(prev[0], f"{WORK}/exp1_df.jsonl")
+    print("resuming from", prev[0], flush=True)
 
 args = ["--arms", "D,F", "--bench", "musique,narrativeqa", "--workers", "32",
         "--max-calls", "60000", "--models", "models_kaggle.json",
