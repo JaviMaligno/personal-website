@@ -257,6 +257,23 @@ y a H.
 **Predicción.** P4. A este tamaño G gana en acierto y H en coste;
 ninguna memoria entrenada supera a las dos a la vez.
 
+(enm. 8-dic) Decidido tras el experimento 1:
+- **Corpus.** El blog, congelado en los 102 artículos en inglés del commit `d87e1080`
+  (264.924 palabras). Un corpus de trabajo queda para una réplica posterior.
+- **Preguntas.** Las redacta Claude antes de generar ningún par, cada una con la cita
+  literal del artículo o los artículos que la responden; el autor revisa una muestra de
+  20 y, si encuentra errores, se revisan todas. En las de «sin respuesta», la ausencia se
+  comprueba con búsqueda en el corpus.
+- **Generador.** `claude -p` con la suscripción, no un generador de pago por API: es el
+  modelo que produce los datos, no el que se evalúa. Se declara como desviación del paper,
+  que usa Qwen2.5-32B.
+- **Grupos del paso 5.** El paper agrupa por documento troceado o por etiquetas humanas.
+  Aquí los artículos son cortos (un artículo = un trozo) y los grupos son las series que
+  se citan entre sí, fijadas a mano antes del piloto.
+- **Lo que el paper no da.** Sus prompts de generación y la plantilla de entrenamiento de
+  la memoria están en material suplementario no público: se reescriben a partir de la
+  sección 4.1. El paper entrena memorias de 14B; las de 1,5B son una ablación suya.
+
 ## Experimento 3 — El hecho que deja de ser verdad
 
 Responde a la pregunta 4. Es el que enlaza con la serie de memoria.
