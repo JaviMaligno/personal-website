@@ -87,8 +87,9 @@ def train(arm, pairs_path, out_dir, seed=0):
             dest = out / f"epoch{ep}"
             if cfg["method"] == "lora":
                 m.save_pretrained(dest / "adapter")  # merged later, at load time
-            else:
-                m.save_pretrained(dest, safe_serialization=True)
+            else:  # fp16 copy: fp32 checkpoints of three epochs would not fit Kaggle's 20 GB
+                m.save_pretrained(dest, safe_serialization=True,
+                                  state_dict={k: v.half() for k, v in m.state_dict().items()})
             tok.save_pretrained(dest)
 
     args = TrainingArguments(

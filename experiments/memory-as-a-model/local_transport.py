@@ -74,13 +74,16 @@ class BatchingTransport:
 class HFGenerator:
     """Qwen2.5-1.5B-Instruct with transformers, fp16, left padding, one GPU."""
 
-    def __init__(self, model_id, device="cuda"):
+    def __init__(self, model_id, device="cuda", adapter=None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(model_id, padding_side="left")
-        self.model = AutoModelForCausalLM.from_pretrained(
-            model_id, torch_dtype=torch.float16).to(device).eval()
+        model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float16)
+        if adapter:  # experiment 2, arm K: LoRA adapter merged into the base at load time
+            from peft import PeftModel
+            model = PeftModel.from_pretrained(model, adapter).merge_and_unload()
+        self.model = model.to(device).eval()
         self.device = device
 
     def empty_cache(self):
@@ -114,9 +117,10 @@ _lock = threading.Lock()
 
 
 def shared_local_transport(cfg):
-    """One model per process, built on first use."""
+    """One transport per model (and adapter) per process, built on first use."""
+    key = (cfg["model"], cfg.get("adapter"))
     with _lock:
-        if "t" not in _shared:
-            _shared["t"] = BatchingTransport(HFGenerator(cfg["model"]),
+        if key not in _shared:
+            _shared[key] = BatchingTransport(HFGenerator(cfg["model"], adapter=cfg.get("adapter")),
                                              max_batch=cfg.get("max_batch", 32))
-        return _shared["t"]
+        return _shared[key]
