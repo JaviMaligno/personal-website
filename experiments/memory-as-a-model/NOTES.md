@@ -128,3 +128,44 @@ B500 6.6k; C about 20k.
   decided by this run. E's 69.4 on MuSiQue is above MeMo 1.5B's 59.70 in absolute terms only.
 - Executive JSON parse errors (fallback: the question is used as subquery): at least one in
   6–9 % of C cells and 1–3 % of E cells.
+
+## Experiment 1, arms D and F on Kaggle (8 Dec 2026)
+
+Same sample, reps, executive and judge as the full run above; memory model
+Qwen2.5-1.5B-Instruct, untrained, in-process on a Kaggle T4 (transformers fp16, batches of
+up to 32, `max_tokens` 128). D asks Qwen from its weights; F gives Qwen the BM25 top-3
+passages and asks it to answer from them (`prompts/memory_read.txt`). 3,558 cells ok. Run
+v4 stopped midway through NarrativeQA rep 1 when a batch of 32 long prompts ran out of GPU
+memory (17 cells); v5 splits such batches in halves and resumed from v4's JSONL. The other
+two failed cells were transient OpenRouter errors, retried. Result file: `runs/exp1_df.jsonl`.
+
+| bench | A | B | B500 | C | D | E | F |
+|---|---|---|---|---|---|---|---|
+| MuSiQue | 50.9 ± 2.8 | 62.2 ± 1.3 | – | 48.6 ± 0.2 | 47.4 ± 0.8 | 69.4 ± 1.0 | 63.9 ± 1.6 |
+| NarrativeQA | 45.2 ± 1.1 | 64.3 ± 0.5 | 49.6 ± 1.1 | 47.9 ± 1.4 | 47.7 ± 0.8 | 69.3 ± 1.8 | 51.5 ± 2.7 |
+
+| bench | arm | exec calls/q | exec tokens/q | memory queries/q | memory "I don't know" |
+|---|---|---|---|---|---|
+| MuSiQue | D | 11.3 | 18.5k | 9.8 | 0.89 |
+| MuSiQue | F | 7.7 | 10.9k | 5.6 | 0.57 |
+| NarrativeQA | D | 11.8 | 20.3k | 10.3 | 0.93 |
+| NarrativeQA | F | 7.3 | 10.3k | 5.0 | 0.32 |
+
+- D scores as C and A do (47.4 and 47.7). An untrained 1.5B model answering from its
+  weights says "I don't know" to about 9 of 10 queries, so the executive falls back on what
+  it knows itself. A memory that has not read the corpus adds nothing over an empty one.
+- F stays below E, which hands the executive the same three passages raw: 5.5 points on
+  MuSiQue and 17.8 on NarrativeQA. Passing the passages through a small reader loses
+  information, most on NarrativeQA, where the answer often has to be assembled from a
+  narrative. F uses about 40 % fewer executive tokens than E on MuSiQue (10.9k vs 18k) and
+  80 % fewer on NarrativeQA (10.3k vs 52k): the summary buys tokens with accuracy.
+- P1 and P2 stay undecided for the reason given above: the calibration gate failed, so arms
+  C–F are not compared with MeMo's published figures. Within this harness, the best
+  memory-free arm is E on both benchmarks, and neither memory-model arm reaches it.
+- Executive JSON parse errors: 36 of 900 D cells on MuSiQue and 67 of 879 on NarrativeQA,
+  against 1–2 for F; the long runs of "I don't know" seem to push the executive off its
+  format (not measured further).
+- Truncation of the memory's answers at 128 tokens is not recorded: the local transport
+  reports no `finish_reason`.
+- OpenRouter spend of the D/F runs: not read here. They used a separate key, kept as a Kaggle
+  secret; v5 made 14,129 calls.
