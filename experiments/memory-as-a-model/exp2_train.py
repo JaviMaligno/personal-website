@@ -69,8 +69,9 @@ def train(arm, pairs_path, out_dir, seed=0):
     if tok.pad_token_id is None:
         tok.pad_token = tok.eos_token
     data = [encode(tok, p["q"], p["a"]) for p in load_pairs(pairs_path)]
-    # fp32 master weights, fp16 autocast (loading in fp16 breaks the GradScaler)
-    model = AutoModelForCausalLM.from_pretrained(cfg["model"])
+    # fp32 master weights, fp16 autocast (fp16 or bf16 weights break the GradScaler);
+    # transformers 5 loads in the checkpoint's dtype (bf16 for Qwen2.5), hence .float()
+    model = AutoModelForCausalLM.from_pretrained(cfg["model"]).float()
     model.gradient_checkpointing_enable()
     model.config.use_cache = False
     model.enable_input_require_grads()
