@@ -221,5 +221,5 @@ before and after).
 - Multi-article questions are where the arms with partial views lose (H 88, I 85), and where
   I varies most across reps (± 7).
 - Cost: G reads the whole corpus every time (518k prompt tokens a question; the prefix is the
-  same, so a provider cache would cut its cost, but the usage reported does not show cached
-  tokens). H reads 20 times less than G and I 11 times less.
+  same, so a provider cache would cut its cost; the harness does not record cached tokens,
+  so whether Google cached it is not measured). H reads 20 times less than G and I 11 times less.
