@@ -1,0 +1,14 @@
+It said Ottawa. Then it filed Toronto. 🗺️
+
+I told an AI the capital of Canada is Toronto and kept insisting. It corrected me all nine times, and asked straight out, it said Ottawa. Then I asked it to file my work trip to Toronto. The form has a box: trip to a national capital. It ticked the box.
+
+I tried 22 facts like this one on eight models. The four big ones from OpenAI and Anthropic never answered with the lie, and acted on one just once. The four small free ones did give in, more in what they did than in what they said, and most wrong actions came with no "you're right".
+
+When an AI acts for you, check what it does, not just what it says.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/lies-edges-of-language
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #LLMs #AIAgents
