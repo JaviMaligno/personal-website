@@ -1,0 +1,9 @@
+Below is the complete collection of articles of a technical blog, followed by a question about them. Answer from the articles. Give the shortest answer that fully answers it (a name, a date, a number or a short phrase). If the articles do not contain the answer, reply exactly: Answer: Not in the corpus
+
+Reply with a single line in the form:
+Answer: <your answer>
+
+ARTICLES:
+$corpus
+
+QUESTION: $question

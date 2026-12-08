@@ -10,7 +10,8 @@ from prepare_data import nqa_qid
 HERE = Path(__file__).parent
 RAW = HERE / "data" / "raw"
 DATA = HERE / "data"
-BENCHES = ("musique", "narrativeqa")
+BENCHES = ("musique", "narrativeqa")  # experiment 1; "blog" is experiment 2
+BLOG = HERE.parent.parent / "src" / "content" / "blog" / "en"
 
 
 @dataclass
@@ -19,6 +20,7 @@ class Question:
     bench: str
     text: str
     gold: list[str]
+    kind: str = ""  # experiment 2 question type: single, multi, corrected, unanswerable
 
 
 @dataclass
@@ -36,7 +38,24 @@ def load_sample():
     return _json(DATA / "sample.json")
 
 
+def blog_articles():
+    """Frozen blog corpus (DESIGN enm. 8-dic): slug -> (title, body without frontmatter)."""
+    import re
+    out = {}
+    for p in sorted(BLOG.glob("*.md")):
+        raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
+        m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
+        front, body = (m.group(1), m.group(2)) if m else ("", raw)
+        t = re.search(r'^title:\s*"?(.*?)"?\s*$', front, re.M)
+        out[p.stem] = (t.group(1) if t else p.stem, body.strip())
+    return out
+
+
 def load_questions(bench):
+    if bench == "blog":
+        data = _json(DATA / "exp2_questions.json")["questions"]
+        return {q["id"]: Question(q["id"], bench, q["question"],
+                                  [q["answer"], *q.get("aliases", [])], q["type"]) for q in data}
     if bench == "musique":
         out = {}
         for q in _json(RAW / "musique.json"):
@@ -60,6 +79,13 @@ E_PASSAGE_WORDS = 500  # DESIGN enm. 7-dic (2): arm E retrieves NarrativeQA in ~
 def load_corpus(bench, passage_words=None):
     """Paper granularity by default (B). With passage_words, NarrativeQA documents are split
     into non-overlapping passages of that many words (arm E); MuSiQue is unchanged."""
+    if bench == "blog":  # arms I and H: articles split into passages (500 words for I)
+        out = []
+        for slug, (title, body) in blog_articles().items():
+            words, n = body.split(), passage_words or 10**9
+            for i in range(0, len(words), n):
+                out.append(Passage(f"{slug}#p{i // n:02d}", title, " ".join(words[i:i + n])))
+        return out
     if bench == "narrativeqa" and passage_words:
         docs = {e["document"]["id"]: e["document"] for e in _json(RAW / "narrativeqa_dev_10_doc.json")}
         out = []

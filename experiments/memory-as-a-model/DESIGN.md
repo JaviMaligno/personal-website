@@ -278,6 +278,17 @@ ninguna memoria entrenada supera a las dos a la vez.
 - **Lo que el paper no da.** Sus prompts de generación y la plantilla de entrenamiento de
   la memoria están en material suplementario no público: se reescriben a partir de la
   sección 4.1. El paper entrena memorias de 14B; las de 1,5B son una ablación suya.
+- **Abstención.** Los prompts del experimento 1 piden adivinar si no se sabe. En el blog,
+  todos los brazos (G, H y la síntesis final de I–L) dicen lo mismo: si los documentos no
+  tienen la respuesta, contestar «Not in the corpus». Las preguntas sin respuesta tienen
+  su propio juez, que da por correcta la abstención y por incorrecta cualquier respuesta
+  concreta.
+- **Brazo H.** El agente busca con expresiones regulares y lee rangos de líneas, una
+  acción por paso, con 16 pasos como máximo (las mismas interacciones que el protocolo) y
+  una respuesta forzada al agotarlos.
+- **Lote de entrenamiento.** 32 en vez de 256–512: con unos 16.000 pares, el del paper
+  daría unos 30 pasos por época. Se guarda una copia por época; la cifra principal es la
+  de la tercera, fijada antes de evaluar.
 
 ## Experimento 3 — El hecho que deja de ser verdad
 

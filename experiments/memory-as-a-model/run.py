@@ -44,6 +44,12 @@ def done_cells(path):
     return done
 
 
+def memory_cfg(models, arm):
+    """Experiment 2's trained memories have one entry each (memory_J, memory_K, memory_L);
+    experiment 1's D and F share "memory"."""
+    return models.get(f"memory_{arm}") or models["memory"]
+
+
 def run_cell(base, q, index, models, fake, counter):
     """One question-arm-rep. Each cell gets its own transport and agents, so per-question
     accounting is never shared between threads; only the call counter is."""
@@ -53,7 +59,7 @@ def run_cell(base, q, index, models, fake, counter):
     # The memory model is not an API call against the spending cap: its own counter.
     memory_agent = None
     if base["arm"] in MEMORY_MODEL_ARMS:
-        mcfg = models["memory"]
+        mcfg = memory_cfg(models, base["arm"])
         mtransport = transport
         if mcfg.get("transport") == "local_hf" and not fake:
             from local_transport import shared_local_transport
@@ -62,12 +68,13 @@ def run_cell(base, q, index, models, fake, counter):
     t0 = time.time()
     try:
         res = run_arm(base["arm"], q.text, executive, index, memory_agent)
-        verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"])
-        rec = {**base, "status": "ok", "question": q.text, "gold": q.gold, **res,
+        verdict, judge_raw = judge(judge_agent, q.text, q.gold, res["answer"],
+                                   unanswerable=q.kind == "unanswerable")
+        rec = {**base, "status": "ok", "question": q.text, "gold": q.gold, "kind": q.kind, **res,
                "verdict": verdict, "judge_raw": judge_raw, "executive": executive.stats,
                "executive_calls_by_stage": executive.by_tag, "judge": judge_agent.stats}
         if memory_agent:
-            rec["memory_model"] = {**memory_agent.stats, "model": models["memory"]["model"]}
+            rec["memory_model"] = {**memory_agent.stats, "model": mcfg["model"]}
     except CallError as exc:
         rec = {**base, "status": "error", "error": str(exc)[:500], "executive": executive.stats}
     rec["wall_s"] = round(time.time() - t0, 2)
@@ -94,7 +101,7 @@ def main(argv=None):
     for a in arms:
         if a not in ARMS:
             ap.error(f"unknown arm {a}")
-        if a in MEMORY_MODEL_ARMS and "memory" not in models:
+        if a in MEMORY_MODEL_ARMS and "memory" not in models and f"memory_{a}" not in models:
             ap.error(f"arm {a} needs a memory model: run it on Kaggle with models_kaggle.json")
     out = Path(args.out) if args.out else HERE / "runs" / ("fake.jsonl" if args.fake else "exp1.jsonl")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -106,8 +113,9 @@ def main(argv=None):
 
     tasks = []  # (base, question, index) in bench, rep, question, arm order
     for bench in benches:
-        qids = sample[bench][: args.pilot] if args.pilot else sample[bench]
         questions = load_questions(bench)
+        order = sample.get(bench) or list(questions)  # the blog runs all 80 questions
+        qids = order[: args.pilot] if args.pilot else order
         index = BM25Index(load_corpus(bench)) if "B" in arms else None
         index_p = (BM25Index(load_corpus(bench, passage_words=E_PASSAGE_WORDS))
                    if any(a in arms for a in PASSAGE_ARMS) else None)

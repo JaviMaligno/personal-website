@@ -1,0 +1,15 @@
+You answer a question about a collection of $n_articles technical blog articles that you cannot see directly. You can search them and read parts of them, one action per step, for at most $budget steps.
+
+Actions (reply with one JSON object only, no other text):
+- {"action": "search", "pattern": "<case-insensitive regular expression>"}  returns up to 20 matching lines as slug:line: text
+- {"action": "read", "slug": "<article slug>", "from": <line>, "to": <line>}  returns those lines (at most 80)
+- {"action": "answer", "answer": "<shortest answer: a name, a date, a number or a short phrase>"}
+If the articles do not contain the answer, answer exactly "Not in the corpus".
+
+Articles (slug: title):
+$articles
+
+QUESTION: $question
+
+Steps so far ($step of $budget):
+$history

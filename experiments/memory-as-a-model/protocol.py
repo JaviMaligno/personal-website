@@ -171,7 +171,7 @@ class StreakTracker:
                          for e in self.c.values())
 
 
-def run_protocol(question, memory, executive, trace_chars=400):
+def run_protocol(question, memory, executive, trace_chars=400, final_prompt="final_synthesis"):
     """Run the protocol for one question. Returns the per-question record fields."""
     turns = []        # (stage, subquery, shown answer)
     trace = []
@@ -276,7 +276,7 @@ def run_protocol(question, memory, executive, trace_chars=400):
 
     # ---- final synthesis ----
     text = executive.ask("final", prompt(
-        "final_synthesis", question=question, entity=rec["entity"] or "none",
+        final_prompt, question=question, entity=rec["entity"] or "none",
         entity_state=_entity_state(rec), transcript=transcript()), EXEC_TEMPS["final"])
     rec["answer"] = extract_answer(text)
     rec["trace"] = trace

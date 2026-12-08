@@ -6,11 +6,13 @@ from protocol import parse_json, prompt
 JUDGE_TEMP = 0.0
 
 
-def judge(agent, question, gold, prediction):
-    """Return (verdict, raw_text). verdict is 'correct', 'incorrect' or 'unparsed'."""
+def judge(agent, question, gold, prediction, unanswerable=False):
+    """Return (verdict, raw_text). verdict is 'correct', 'incorrect' or 'unparsed'.
+    Experiment 2's unanswerable questions use their own prompt: abstaining is correct."""
     if not prediction.strip():
         return "incorrect", "(empty prediction, not sent to judge)"
-    text = agent.ask("judge", prompt("judge", question=question,
+    text = agent.ask("judge", prompt("judge_unanswerable" if unanswerable else "judge",
+                                     question=question,
                                      gold="\n".join(f"- {g}" for g in gold),
                                      prediction=prediction), JUDGE_TEMP)
     out = parse_json(text) or {}
