@@ -4,7 +4,8 @@
 
 Every quote must be an exact substring of its article (whitespace runs collapsed, since
 quotes may span a line break). Each type has its required fields; "unanswerable" questions
-list the terms searched, and the script reports any article that contains all of them.
+list the terms searched, and the script reports any article that contains all of them,
+unless "absence_checked" records why the hit does not answer the question.
 """
 from __future__ import annotations
 
@@ -54,7 +55,7 @@ def check(items, corpus):
             if not terms:
                 problems.append(f"{tag}: unanswerable needs searched_terms")
             hits = [slug for slug, text in corpus.items() if terms and all(x in text.lower() for x in terms)]
-            if hits:
+            if hits and not q.get("absence_checked"):
                 problems.append(f"{tag}: all searched terms appear in {hits[:5]} -- check by hand")
     return problems
 

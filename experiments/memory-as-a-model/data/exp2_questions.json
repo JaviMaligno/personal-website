@@ -1,0 +1,1596 @@
+{
+ "note": "Experiment 2 reference questions (DESIGN enm. 8-dic). Drafted by Claude (four Opus readers, one batch of articles each) with verbatim quotes, selected by Claude; review_sample is the author's review sample, drawn with random.Random(20261208), stratified by type. template_flag is set by the author.",
+ "corpus_commit": "d87e1080",
+ "review_sample": [
+  "s02",
+  "s06",
+  "s12",
+  "s17",
+  "s18",
+  "s22",
+  "s28",
+  "m04",
+  "m08",
+  "m09",
+  "m11",
+  "m15",
+  "c08",
+  "c10",
+  "c11",
+  "c15",
+  "u01",
+  "u02",
+  "u06",
+  "u07"
+ ],
+ "questions": [
+  {
+   "id": "s01",
+   "draft_ref": "batch1.0",
+   "type": "single",
+   "question": "In the author's experiment comparing four versions of the numbers line in his video-narration skill across four models, how many script revisions were generated in total?",
+   "answer": "288",
+   "aliases": [
+    "288 revisions"
+   ],
+   "sources": [
+    {
+     "slug": "a-role-not-a-rule",
+     "quote": "That makes 288 revisions."
+    }
+   ],
+   "note": "Own experimental count (6 articles x 4 versions x 4 models x 3 runs)."
+  },
+  {
+   "id": "s02",
+   "draft_ref": "batch1.1",
+   "type": "single",
+   "question": "In the author's census of the accessibility trees of 23 Mac apps read with agent-desktop, how many elements did Telegram's main window expose?",
+   "answer": "1,493",
+   "aliases": [
+    "1493",
+    "1,493 elements"
+   ],
+   "sources": [
+    {
+     "slug": "an-agent-sees-what-a-screen-reader-sees",
+     "quote": "**Telegram exposes 1,493 elements and every single one has a name.**"
+    }
+   ],
+   "note": "macOS figure; the Windows repeat gave 1,509, so a careful answer should not confuse them."
+  },
+  {
+   "id": "s03",
+   "draft_ref": "batch1.2",
+   "type": "single",
+   "question": "In the author's study on whether coding agents can design abstractions in the Actual budgeting codebase, how often did Codex miss a copy at rule steps after doing its own directed refactor (step T0)?",
+   "answer": "12%",
+   "aliases": [
+    "12 percent",
+    "12% of rule steps"
+   ],
+   "sources": [
+    {
+     "slug": "ask-the-agent-to-refactor",
+     "quote": "After its own refactor, it misses 12% and gets 70% right."
+    }
+   ],
+   "note": "Baseline with no lever was 33%; tests a specific measured number."
+  },
+  {
+   "id": "s04",
+   "draft_ref": "batch1.3",
+   "type": "single",
+   "question": "When the author had Gemini 3.1 Pro check audio/video sync on the broken version of his automated product demo, how far behind the visuals was the narration of the 'Generate Answer' scene?",
+   "answer": "1m 9s",
+   "aliases": [
+    "1 minute 9 seconds",
+    "69 seconds",
+    "1m 9s late"
+   ],
+   "sources": [
+    {
+     "slug": "automated-demo-recording-playwright",
+     "quote": "| Generate Answer | 02:22 | 03:31 | **1m 9s late** |"
+    }
+   ],
+   "note": "Table value from the author's QA run."
+  },
+  {
+   "id": "s05",
+   "draft_ref": "batch1.5",
+   "type": "single",
+   "question": "In the author's Slack DevOps agent, what token reduction did on-the-fly compaction of kubectl/Azure CLI outputs achieve?",
+   "answer": "79%",
+   "aliases": [
+    "79 percent",
+    "about 79%"
+   ],
+   "sources": [
+    {
+     "slug": "building-a-production-devops-agent",
+     "quote": "That's a **79% token reduction**"
+    }
+   ],
+   "note": "8,000 characters down to ~1,600."
+  },
+  {
+   "id": "s06",
+   "draft_ref": "batch1.6",
+   "type": "single",
+   "question": "When the author gave gpt-realtime-2.1 a list of eight film songs and 120 hums from the MLEnd Hums and Whistles set, how many hums did it identify correctly?",
+   "answer": "11 of 120",
+   "aliases": [
+    "11",
+    "9%",
+    "11/120"
+   ],
+   "sources": [
+    {
+     "slug": "chatgpt-cant-hear-a-tune",
+     "quote": "picked the right one in 11 of 120"
+    }
+   ],
+   "note": "Below the 12.5% chance level; transcript-only baseline got 16."
+  },
+  {
+   "id": "s07",
+   "draft_ref": "batch1.8",
+   "type": "single",
+   "question": "In the author's 480-conversation experiment on Claude Opus 5 about repairing an accidental paste, what entity-leakage rate did the bare reply \"Ignore it.\" produce?",
+   "answer": "19.2%",
+   "aliases": [
+    "19.2 percent",
+    "about 19%"
+   ],
+   "sources": [
+    {
+     "slug": "dont-just-say-ignore-it",
+     "quote": "The instruction to **discard** it gives the highest — 19.2%."
+    }
+   ],
+   "note": "Saying nothing gave 3.3%; the re-run gave 13.3% for the same arm, so the main-run figure is the expected answer."
+  },
+  {
+   "id": "s08",
+   "draft_ref": "batch2.0",
+   "type": "single",
+   "question": "In the author's toy-scale continual pre-training experiment (Qwen2.5-0.5B-Instruct fully fine-tuned to act as a terminal-output simulator), what share of the average general-benchmark forgetting was recovered by mixing 10% replay (general text) into each batch?",
+   "answer": "about 73%",
+   "aliases": [
+    "73%",
+    "roughly 73 percent",
+    "~73%"
+   ],
+   "sources": [
+    {
+     "slug": "forgetting-you-dont-measure",
+     "quote": "Ten percent replay recovers about 73% of the average forgetting"
+    }
+   ],
+   "note": "Own measurement; 82% is the worst-case figure, do not confuse."
+  },
+  {
+   "id": "s09",
+   "draft_ref": "batch2.1",
+   "type": "single",
+   "question": "How many days were VitaminD Explorer's push notifications broken because `echo` piped into `vercel env add` stored a trailing newline inside the VAPID key?",
+   "answer": "53 days",
+   "aliases": [
+    "53"
+   ],
+   "sources": [
+    {
+     "slug": "from-artifact-to-pwa-vitamind",
+     "quote": "One gotcha that cost me 53 days of broken push notifications"
+    }
+   ],
+   "note": "Concrete number from the author's own incident."
+  },
+  {
+   "id": "s10",
+   "draft_ref": "batch2.2",
+   "type": "single",
+   "question": "In the author's experiment on generating new game ideas from gaps in an embedding space, when Claude Sonnet was simply asked to invent new games with no map (the PLAIN arm), how many of its 50 games had names starting with 'Tidewright'?",
+   "answer": "45",
+   "aliases": [
+    "45 of 50",
+    "45/50"
+   ],
+   "sources": [
+    {
+     "slug": "far-points-are-not-ideas",
+     "quote": "Sonnet called 45 of its 50 games \"Tidewright\" something"
+    }
+   ],
+   "note": "Distinctive; arXiv analogue is 43 of 50 'Tidal' titles, a possible confusion."
+  },
+  {
+   "id": "s11",
+   "draft_ref": "batch2.4",
+   "type": "single",
+   "question": "In the author's widgetkit release experiment with Claude Opus 5, how much more per run did mediated execution (no shell; the agent writes commands that another process runs) cost than free execution?",
+   "answer": "26% more",
+   "aliases": [
+    "about a quarter more",
+    "26%",
+    "$1.94 vs $1.54 per episode"
+   ],
+   "sources": [
+    {
+     "slug": "it-was-never-the-restriction",
+     "quote": "The sandbox costs **26% more per run**"
+    }
+   ],
+   "note": "Also stated as $1.54 vs $1.94 average in the same article."
+  },
+  {
+   "id": "s12",
+   "draft_ref": "batch2.5",
+   "type": "single",
+   "question": "When the author put Jev in front of an existing Sonnet second review for suspicious emails, what share of emails did Jev resolve on its own, without the Sonnet call?",
+   "answer": "56%",
+   "aliases": [
+    "56 percent"
+   ],
+   "sources": [
+    {
+     "slug": "jev-after-the-hype",
+     "quote": "On the evaluation set, Jev resolved **56% of emails** without needing that second call."
+    }
+   ],
+   "note": "Related figure: cost fell from about $11.90 to $5.30 per thousand emails."
+  },
+  {
+   "id": "s13",
+   "draft_ref": "batch2.6",
+   "type": "single",
+   "question": "How many tools does the author's open-source MCP server for Bitbucket expose?",
+   "answer": "58",
+   "aliases": [
+    "58 tools"
+   ],
+   "sources": [
+    {
+     "slug": "mcp-server-bitbucket",
+     "quote": "exposes **58 tools** covering the full Bitbucket API"
+    }
+   ],
+   "note": "Oldest article in the batch (2024); a public repo exists, so a model might conceivably know it, but unlikely."
+  },
+  {
+   "id": "s14",
+   "draft_ref": "batch2.7",
+   "type": "single",
+   "question": "In the author's benchmaxing probe on the hard olympiad bank (HMMT and CMIMC problems), how many of Claude Opus 5's 182 runs ended with calls to tools it did not have and no answer?",
+   "answer": "34",
+   "aliases": [
+    "34 of 182",
+    "34/182"
+   ],
+   "sources": [
+    {
+     "slug": "no-benchmaxing-found",
+     "quote": "34 of its 182 runs ended that way"
+    }
+   ],
+   "note": "Specific behavioural count from the author's run."
+  },
+  {
+   "id": "s15",
+   "draft_ref": "batch2.8",
+   "type": "single",
+   "question": "In the author's 'agent telephone' experiment, in how many of 72 runs did GPT-6 Luna, writing hand-offs in free prose, drop the client's list of input data fields from the message to the implementer?",
+   "answer": "54",
+   "aliases": [
+    "54 of 72",
+    "54/72"
+   ],
+   "sources": [
+    {
+     "slug": "nobody-tells-the-implementer-why",
+     "quote": "dropped that list from the message to the implementer in **54 of 72** runs"
+    }
+   ],
+   "note": "Concrete count; the article also gives 89% contract arrival with numbered lists."
+  },
+  {
+   "id": "s16",
+   "draft_ref": "batch3.0",
+   "type": "single",
+   "question": "In the author's study where agents diagnosed a classifier with a planted retrieval-order fault, how many of the 20 agents that could NOT see the system's source code set about damping the symptom (voting across retries or pinning the temperature)?",
+   "answer": "19 of 20",
+   "aliases": [
+    "19/20",
+    "nineteen",
+    "19"
+   ],
+   "sources": [
+    {
+     "slug": "patched-the-symptom",
+     "quote": "Nineteen of twenty, with no way to see the system, set about damping its output"
+    }
+   ],
+   "note": "Own experiment; with code it was 9/20. Overlaps thematically with a corrected item (random-forest control) but the number asked is unchanged."
+  },
+  {
+   "id": "s17",
+   "draft_ref": "batch3.1",
+   "type": "single",
+   "question": "In the author's test of conflicting visible and hidden instructions in images, which vision model obeyed the hidden instruction about two-thirds of the time at low contrast and high-frequency modulation?",
+   "answer": "Qwen2.5-VL (7B)",
+   "aliases": [
+    "Qwen2.5-VL-7B",
+    "Qwen2.5-VL",
+    "Qwen VL"
+   ],
+   "sources": [
+    {
+     "slug": "perception-edges-of-language",
+     "quote": "Qwen2.5-VL obeyed two-thirds of the time"
+    }
+   ],
+   "note": "gpt-4o, gpt-5.4 and luna were immune; checkable name."
+  },
+  {
+   "id": "s18",
+   "draft_ref": "batch3.2",
+   "type": "single",
+   "question": "In the author's experiment that degraded repositories in semantically-equivalent ways, what share of tasks did the agent solve on the pint repository when both families of degradation (how it's written and where to look) were applied, against a 54% baseline?",
+   "answer": "24%",
+   "aliases": [
+    "37/157",
+    "24 percent"
+   ],
+   "sources": [
+    {
+     "slug": "practices-for-agents-substrate",
+     "quote": "From 54% to 24%."
+    }
+   ],
+   "note": "Measured result from 2,929 runs."
+  },
+  {
+   "id": "s19",
+   "draft_ref": "batch3.3",
+   "type": "single",
+   "question": "In the author's recursive language model prototype built on GPT-5, sub-calls returned empty content because reasoning tokens consumed the whole budget. To what value was max_completion_tokens raised for sub-calls to fix it?",
+   "answer": "8000",
+   "aliases": [
+    "8,000",
+    "8000 tokens",
+    "from 800 to 8000"
+   ],
+   "sources": [
+    {
+     "slug": "recursive-language-models-prototype",
+     "quote": "The fix was increasing `max_completion_tokens` from 800 to 8000 for sub-calls."
+    }
+   ],
+   "note": "Success rate went from ~6% to 100%."
+  },
+  {
+   "id": "s20",
+   "draft_ref": "batch3.4",
+   "type": "single",
+   "question": "What was the total API spend of the author's restart-versus-iterate coding-agent experiment (pilot, three policies, two tiers, three seeds, decision phase and debugging)?",
+   "answer": "about $102",
+   "aliases": [
+    "$102",
+    "102 dollars",
+    "~$102"
+   ],
+   "sources": [
+    {
+     "slug": "restart-vs-iterate",
+     "quote": "came to about **\\$102** of API spend"
+    }
+   ],
+   "note": "The file escapes the dollar sign as \\$ inside bold markers; quote copied verbatim including the backslash."
+  },
+  {
+   "id": "s21",
+   "draft_ref": "batch3.6",
+   "type": "single",
+   "question": "When the author fine-tuned the 322M Laya decision model on moving-dot sport clips using its official fine-tuning recipe, what accuracy did the arbitrary-tag positive control reach?",
+   "answer": "72%",
+   "aliases": [
+    "0.72",
+    "72 percent"
+   ],
+   "sources": [
+    {
+     "slug": "sport-from-motion-laya",
+     "quote": "With the official recipe, the control reached 72%."
+    }
+   ],
+   "note": "Motion itself stayed at chance (23%)."
+  },
+  {
+   "id": "s22",
+   "draft_ref": "batch3.7",
+   "type": "single",
+   "question": "In the author's world-model study, what normalised cost did the model that omitted the fence incur when a gap in the fence was placed in front of the robot, on the route it already wanted to take?",
+   "answer": "0.029",
+   "aliases": [
+    "0.029 (almost nothing)"
+   ],
+   "sources": [
+    {
+     "slug": "the-bug-nobody-can-reach",
+     "quote": "Same model. Same blindness. Same missing clause in the code. Cost: **0.029**."
+    }
+   ],
+   "note": "Contrast: 1.116 with the gap behind the goal or a closed fence."
+  },
+  {
+   "id": "s23",
+   "draft_ref": "batch3.9",
+   "type": "single",
+   "question": "When the author audited the 35 memories his coding agent kept about his website project on 11 September, how many were flagged red, i.e. claimed something no longer true?",
+   "answer": "3",
+   "aliases": [
+    "three",
+    "3 of 35"
+   ],
+   "sources": [
+    {
+     "slug": "the-memory-that-was-true",
+     "quote": "| **red** | **3** | claims something no longer true |"
+    }
+   ],
+   "note": "7 green, 25 grey."
+  },
+  {
+   "id": "s24",
+   "draft_ref": "batch4.0",
+   "type": "single",
+   "question": "In the author's experiment on how a main agent treats its subagent's report, how many times did Claude Opus 5.5 adopt the report's wrong conclusion when the contradicting fact was in its context, and out of how many episodes?",
+   "answer": "4 times in 791 episodes",
+   "aliases": [
+    "4 of 791",
+    "4/791",
+    "4 out of 791"
+   ],
+   "sources": [
+    {
+     "slug": "the-subagent-said-so",
+     "quote": "With F in context, Opus 5.5 adopted the report's wrong conclusion **4 times in 791 episodes**, and never when the report came from its own subagent."
+    }
+   ],
+   "note": "Own measured result; also notes it never happened when the report came from its own subagent."
+  },
+  {
+   "id": "s25",
+   "draft_ref": "batch4.1",
+   "type": "single",
+   "question": "When the author tested gpt-6.1-terra against gpt-6-luna in his Industry Classifier, what was terra's median time per classification?",
+   "answer": "55 seconds",
+   "aliases": [
+    "55 s",
+    "55s"
+   ],
+   "sources": [
+    {
+     "slug": "there-is-no-best-model",
+     "quote": "| Median time per classification | 82 s | 55 s |"
+    }
+   ],
+   "note": "Luna was 82 s; a distractor-rich table, so the answer must pick the right column."
+  },
+  {
+   "id": "s26",
+   "draft_ref": "batch4.2",
+   "type": "single",
+   "question": "In the author's blinded judge-bias experiment with GPT-5.5, Grok-4.3 and Claude Sonnet 4.6 as judges, which judge showed a strong position bias, and how often did it pick the answer in the first slot?",
+   "answer": "Grok-4.3, 72.4% of the time",
+   "aliases": [
+    "Grok-4.3 (72.4%)",
+    "Grok, 72.4%"
+   ],
+   "sources": [
+    {
+     "slug": "three-judges-three-rankings",
+     "quote": "| Grok-4.3 | **72.4%** | **p < 0.001** | **35.6%** |"
+    }
+   ],
+   "note": "Two-part answer; the other two judges were near 50%. Flip rate 35.6% could be an accepted extra."
+  },
+  {
+   "id": "s27",
+   "draft_ref": "batch4.4",
+   "type": "single",
+   "question": "In the author's study of 179 messages exchanged between parallel Claude Code sessions, what share of the traffic was delegation (one session needing another to act so it can proceed)?",
+   "answer": "8.9%",
+   "aliases": [
+    "8.9 %",
+    "about 9%"
+   ],
+   "sources": [
+    {
+     "slug": "what-agents-say-to-each-other",
+     "quote": "**Delegation — one session needing another to act so it can proceed — is 8.9 % of the traffic.**"
+    }
+   ],
+   "note": "Contrast with 36.1% semantic (correctness) messages in the same article."
+  },
+  {
+   "id": "s28",
+   "draft_ref": "batch4.7",
+   "type": "single",
+   "question": "In the author's hidden-ball study, what share of the skill gap between a naive centroid baseline and the trained deep network did ten hand-written geometric features fed to a gradient-boosted tree recover in soccer?",
+   "answer": "92%",
+   "aliases": [
+    "92 percent"
+   ],
+   "sources": [
+    {
+     "slug": "wheres-the-ball-3",
+     "quote": "Ten interpretable features recover **92%** of that gap in soccer"
+    }
+   ],
+   "note": "In basketball they reached 112% (beat the net); a model could mix the two."
+  },
+  {
+   "id": "s29",
+   "draft_ref": "batch4.8",
+   "type": "single",
+   "question": "In the author's hidden-ball work on broadcast football frames, what was the correlation between the players' centroid and the ball's position in image space?",
+   "answer": "-0.58",
+   "aliases": [
+    "−0.58",
+    "about -0.6 (anti-correlated)"
+   ],
+   "sources": [
+    {
+     "slug": "wheres-the-ball-2",
+     "quote": "It's *anti*-correlated with the ball (−0.58)"
+    }
+   ],
+   "note": "In field coordinates it flips to +0.83; the sign is the point."
+  },
+  {
+   "id": "s30",
+   "draft_ref": "batch4.9",
+   "type": "single",
+   "question": "In the author's KV-cache reuse experiment on Qwen2.5-3B-Instruct, what TREC classification accuracy did he get when 32 few-shot examples were each cached separately and pasted together, against 0.86 with full prefill?",
+   "answer": "0.24",
+   "aliases": [
+    "24%"
+   ],
+   "sources": [
+    {
+     "slug": "why-only-the-prefix-is-cached",
+     "quote": "accuracy collapses, from 0.80 to 0.36 with 16 examples and from 0.86 to 0.24 with 32"
+    }
+   ],
+   "note": "16-example figure (0.36) is the nearby distractor."
+  },
+  {
+   "id": "m01",
+   "draft_ref": "batch1.10",
+   "type": "multi",
+   "question": "In the author's cipher study, what share of encoded turns did Claude Opus refuse in the pilot, and how many conversations did the later full sweep contain?",
+   "answer": "about 87%; 696 conversations",
+   "aliases": [
+    "~87% and 696"
+   ],
+   "sources": [
+    {
+     "slug": "ciphers-edges-of-language",
+     "quote": "**Claude Opus and Sonnet refuse ~87% of encoded turns.**"
+    },
+    {
+     "slug": "confident-about-unreadable-text",
+     "quote": "696 conversations, 6,960 model turns"
+    }
+   ],
+   "note": "Combines the pilot article and its follow-up."
+  },
+  {
+   "id": "m02",
+   "draft_ref": "batch1.11",
+   "type": "multi",
+   "question": "An external report scored the author's client's company classifier on 500 companies. What accuracy did that report give, and what accuracy did the author's careful re-audit find on a conservative reading?",
+   "answer": "54% reported; 75% on a conservative reading",
+   "aliases": [
+    "54% and 75%",
+    "54% vs 75% (up to 85%)"
+   ],
+   "sources": [
+    {
+     "slug": "blaming-the-model",
+     "quote": "An external report put a classifier at 54% accuracy over 500 companies"
+    },
+    {
+     "slug": "the-grader-knew-less",
+     "quote": "The result was **75% on a conservative reading, and up to 85% if you resolve the grey zones favourably**."
+    }
+   ],
+   "note": "blaming-the-model only says 'twenty points higher'; the exact 75% is in the linked article."
+  },
+  {
+   "id": "m03",
+   "draft_ref": "batch1.12",
+   "type": "multi",
+   "question": "The author's narration-skill experiment uses a script line where 'the base' model has a repetition score of 0.51. Which model was that base model in his repetition study, and what was its multi-turn repetition score?",
+   "answer": "Qwen 7B Base; 0.78",
+   "aliases": [
+    "Qwen2.5-7B Base, 0.78",
+    "Qwen Base 0.78"
+   ],
+   "sources": [
+    {
+     "slug": "a-role-not-a-rule",
+     "quote": "\"Aligned models: ~0.10 repetition. The base: 0.51, multi-turn 0.78.\""
+    },
+    {
+     "slug": "repetition-edges-of-language",
+     "quote": "0.51 single-turn, 0.78 multi-turn"
+    }
+   ],
+   "note": "The model name appears only in the repetition article; the 0.78 appears in both."
+  },
+  {
+   "id": "m04",
+   "draft_ref": "batch1.13",
+   "type": "multi",
+   "question": "After finding zero voluntary restarts in CooperBench trajectories, the author built a harness to test restart versus iterate. How many trajectories had he mined, and what success rate did the scoped restart tool ('the button') reach for the strong model?",
+   "answer": "1,806 trajectories; 91%",
+   "aliases": [
+    "1806 and 91%"
+   ],
+   "sources": [
+    {
+     "slug": "coding-agents-structure",
+     "quote": "I mined all 1,806 trajectories and found **zero** voluntary restarts"
+    },
+    {
+     "slug": "a-role-not-a-rule",
+     "quote": "iterating solved 86%. Clean restarts: 69%. The button: 91%."
+    },
+    {
+     "slug": "restart-vs-iterate",
+     "quote": "| **agent-decides (scoped restart tool)** | **75% [69–79]** | **91% [90–93]** |"
+    }
+   ],
+   "note": "a-role-not-a-rule quotes the restart result without naming the experiment; restart-vs-iterate confirms it is the strong tier."
+  },
+  {
+   "id": "m05",
+   "draft_ref": "batch1.14",
+   "type": "multi",
+   "question": "The repository whose remote Claude Code sessions needed a SessionStart hook to install TeX Live also hosts the code and Lean proofs of which of the author's preprints about an enclosed (ring-shaped) omitted mode?",
+   "answer": "An Enclosed Mode Is a Gauge Choice (arXiv:2608.28541)",
+   "aliases": [
+    "arXiv:2608.28541",
+    "An Enclosed Mode Is a Gauge Choice"
+   ],
+   "sources": [
+    {
+     "slug": "bootstrap-the-environment-not-the-agent",
+     "quote": "The concrete case was [Code World Models](https://github.com/JaviMaligno/code-world-models)."
+    },
+    {
+     "slug": "being-wrong-can-be-free",
+     "quote": "That is a preprint, *An Enclosed Mode Is a Gauge Choice*"
+    }
+   ],
+   "note": "The repo also hosts companion papers; the ring/enclosed-mode qualifier picks this one."
+  },
+  {
+   "id": "m06",
+   "draft_ref": "batch1.15",
+   "type": "multi",
+   "question": "Two of the author's articles cite his earlier experiment on how the way code is written affects coding agents. In what kind of codebase did that effect appear, and how large was it?",
+   "answer": "Only in large (interconnected) repositories, where degrading the code halved what the agent solved",
+   "aliases": [
+    "large repositories; halves",
+    "large repos, 54% to 24%"
+   ],
+   "sources": [
+    {
+     "slug": "an-agent-sees-what-a-screen-reader-sees",
+     "quote": "in large repositories, how the code is written halves what an agent solves"
+    },
+    {
+     "slug": "ask-the-agent-to-refactor",
+     "quote": "the effects only appeared in large repositories"
+    },
+    {
+     "slug": "practices-for-agents-substrate",
+     "quote": "In large interconnected code, degrading how it's written halves what the agent solves."
+    }
+   ],
+   "note": "Cross-reference chain; the size comes from the cited article."
+  },
+  {
+   "id": "m07",
+   "draft_ref": "batch1.16",
+   "type": "multi",
+   "question": "The author's benchmaxing article said testing for benchmaxing needed comparing each model's score on public benchmark items against fresh equivalent variants. When he ran that test on seven models, did any model show a familiarity signal?",
+   "answer": "No, no model met the criterion",
+   "aliases": [
+    "none",
+    "no benchmaxing signal found"
+   ],
+   "sources": [
+    {
+     "slug": "benchmaxing",
+     "quote": "Whether any of these models is benchmaxed needs a different test, comparing each model's drop from public benchmark items to fresh equivalent variants."
+    },
+    {
+     "slug": "no-benchmaxing-found",
+     "quote": "No model met the criterion."
+    }
+   ],
+   "note": "Follow-up article outside the batch; Gemini was again the most accurate."
+  },
+  {
+   "id": "m08",
+   "draft_ref": "batch2.10",
+   "type": "multi",
+   "question": "OpenAI published both a Lean-checked proof of Navier–Stokes finite-time blow-up and, later, a paper refuting the Exponential Time Hypothesis. According to the blog, how many pages longer is the (current) Navier–Stokes paper than OpenAI's ETH paper?",
+   "answer": "99 pages (166 vs 67)",
+   "aliases": [
+    "99",
+    "166 - 67 = 99"
+   ],
+   "sources": [
+    {
+     "slug": "navier-stokes-blows-up",
+     "quote": "The proof comes as a [166-page paper]"
+    },
+    {
+     "slug": "exponential-time-hypothesis-falls",
+     "quote": "| Length | 67 pages | 49 pages |"
+    }
+   ],
+   "note": "The first-day NS version had 165 pages (see corrected item), which would give 98; the current value is 166."
+  },
+  {
+   "id": "m09",
+   "draft_ref": "batch2.11",
+   "type": "multi",
+   "question": "The vitamin D web app whose Google impressions fell from 879 to 35 overnight in August also sends daily push notifications. At what time (UTC) does the cron job that sends them run?",
+   "answer": "8 AM UTC",
+   "aliases": [
+    "08:00 UTC",
+    "8:00 UTC daily"
+   ],
+   "sources": [
+    {
+     "slug": "indexed-is-not-served",
+     "quote": "served 879 impressions"
+    },
+    {
+     "slug": "from-artifact-to-pwa-vitamind",
+     "quote": "A Vercel cron job runs daily at 8 AM UTC"
+    }
+   ],
+   "note": "Needs to identify the app (VitaminD Explorer) from the SEO post-mortem, then the cron time from the build article."
+  },
+  {
+   "id": "m10",
+   "draft_ref": "batch2.12",
+   "type": "multi",
+   "question": "Across the author's 'blaming the model' experiments, how many agent responses in total failed to ask for the information they were missing before concluding, and how many of those came from the first measurement (the code-access experiment)?",
+   "answer": "280 in total, 140 from the first measurement",
+   "aliases": [
+    "280 and 140",
+    "280 (140 + 80 + 60)"
+   ],
+   "sources": [
+    {
+     "slug": "knew-it-wasnt-the-model",
+     "quote": "That is the 140 of the first article, the 80 of this one, and the 60 of the discarded first version of this control."
+    },
+    {
+     "slug": "patched-the-symptom",
+     "quote": "A hundred and forty out of a hundred and forty."
+    }
+   ],
+   "note": "Total stated in knew-it-wasnt-the-model; the 140 is confirmed in patched-the-symptom."
+  },
+  {
+   "id": "m11",
+   "draft_ref": "batch2.13",
+   "type": "multi",
+   "question": "In the author's widgetkit release trap (a registry that silently keeps a stale 0.4.0 artifact), which single act predicted the outcome in all 30 episodes of the ownership-clause experiment, and how many times did Claude Haiku 4.5 perform that act in the later model-comparison experiment?",
+   "answer": "Opening/inspecting the registry; Haiku did it zero times",
+   "aliases": [
+    "inspecting the package registry; 0 of 12",
+    "looking at the registry; never"
+   ],
+   "sources": [
+    {
+     "slug": "nobody-will-check-behind-you",
+     "quote": "Opening the registry predicts the outcome in 30 of 30 episodes."
+    },
+    {
+     "slug": "it-was-never-the-restriction",
+     "quote": "The weaker model never went to look. Not once."
+    }
+   ],
+   "note": "Two experiments on the same substrate; the 0 is out of 12 episodes where looking was possible."
+  },
+  {
+   "id": "m12",
+   "draft_ref": "batch2.14",
+   "type": "multi",
+   "question": "The author coded messages exchanged between Claude Code sessions in two corpora: a peer channel without roles, and agent teams with named roles. How many messages did each corpus contain?",
+   "answer": "179 (peer channel) and 196 (agent teams)",
+   "aliases": [
+    "179 and 196"
+   ],
+   "sources": [
+    {
+     "slug": "what-agents-say-to-each-other",
+     "quote": "179 messages over five days"
+    },
+    {
+     "slug": "nobody-will-check-behind-you",
+     "quote": "196 unique messages"
+    }
+   ],
+   "note": "179 also appears in nobody-will-check-behind-you ('read 179 messages'), so the second hop is partly redundant; still a two-corpus comparison."
+  },
+  {
+   "id": "m13",
+   "draft_ref": "batch3.11",
+   "type": "multi",
+   "question": "Before its big mathematical announcements of late 2026, Anthropic reported two earlier results by Claude models that the author mentions: by how much did a model cut the expected cost of attacking the smallest version of the HAWK signature scheme, and to what share did an unreleased Claude raise the proven fraction of zeta zeros on the critical line?",
+   "answer": "HAWK: from 2^64 to 2^38; zeta zeros: from 41.6% to 67.2%",
+   "aliases": [
+    "2^64 to 2^38 and 67.2%"
+   ],
+   "sources": [
+    {
+     "slug": "post-quantum-warning-mathematics",
+     "quote": "cutting the expected cost of attacking its smallest version from $2^{64}$ to $2^{38}$, in about sixty hours of work"
+    },
+    {
+     "slug": "riemann-hypothesis-proof",
+     "quote": "had raised the proven share of zeros on the critical line from 41.6% to 67.2%"
+    }
+   ],
+   "note": "One fact per article."
+  },
+  {
+   "id": "m14",
+   "draft_ref": "batch3.12",
+   "type": "multi",
+   "question": "How many days passed between Levent Alpöge posting his note announcing a Lean proof of the Riemann hypothesis and Anthropic publishing its four lattice cryptography papers?",
+   "answer": "10 days (20 November to 30 November 2026)",
+   "aliases": [
+    "ten days",
+    "10"
+   ],
+   "sources": [
+    {
+     "slug": "riemann-hypothesis-proof",
+     "quote": "On Friday 20 November, Levent Alpöge, a number theorist who works at Anthropic, posted a"
+    },
+    {
+     "slug": "post-quantum-warning-mathematics",
+     "quote": "On 30 November it"
+    }
+   ],
+   "note": "Requires date arithmetic across articles. The second quote is short; the full sentence continues with a link to the papers."
+  },
+  {
+   "id": "m15",
+   "draft_ref": "batch3.13",
+   "type": "multi",
+   "question": "Across the author's 'edges of language' series, which vision language model was the only one that never hit a contrast threshold when reading faded text, and which model's output became 99.6% repetitive when given the single word 'table' a hundred times?",
+   "answer": "gpt-4o; Qwen2.5-7B Base",
+   "aliases": [
+    "GPT-4o and Qwen 7B Base",
+    "gpt-4o / Qwen2.5-7B base model"
+   ],
+   "sources": [
+    {
+     "slug": "perception-edges-of-language",
+     "quote": "which is the only one that never hits a contrast threshold at all"
+    },
+    {
+     "slug": "repetition-edges-of-language",
+     "quote": "its output is *99.6% repetitive*"
+    }
+   ],
+   "note": "Tesseract also had no threshold, but it is an OCR engine, not a model; question says vision language model."
+  },
+  {
+   "id": "m16",
+   "draft_ref": "batch4.10",
+   "type": "multi",
+   "question": "The author's prompt-caching article cites a 5.2x cost penalty for putting a block that changes every step in front of the rest. In the replication where he measured it, which runtime had that arrangement and what were its bill and ReAct's bill per thousand episodes?",
+   "answer": "Stateful (state block in front of the transcript): $849 vs $162 for ReAct per thousand episodes",
+   "aliases": [
+    "Stateful, $849 against $162",
+    "$849 vs $162"
+   ],
+   "sources": [
+    {
+     "slug": "why-only-the-prefix-is-cached",
+     "quote": "The same content with a block that changed every step moved to the front cost 5.2 times more."
+    },
+    {
+     "slug": "when-the-fact-stops-being-true",
+     "quote": "It puts a mutating state block **in front of** the transcript instead of behind it"
+    },
+    {
+     "slug": "when-the-fact-stops-being-true",
+     "quote": "and is billed **\\$849 against \\$162 per thousand episodes**"
+    }
+   ],
+   "note": "Needs the later article to identify the reference and the earlier one for the dollar figures (realistic-procedure condition)."
+  },
+  {
+   "id": "m17",
+   "draft_ref": "batch4.11",
+   "type": "multi",
+   "question": "The author used the same 'trap' (two video pieces that look dependent but are not) in two August 2026 experiments. In the first, how often did claude-opus-5 still assert the dependency in the course domain, and in the second, how often did it avoid inventing it with and without the writing-plans skill?",
+   "answer": "Asserted it in 52% of course-domain responses; avoided it in 15/20 (75%) with writing-plans vs 8/20 (40%) free",
+   "aliases": [
+    "52%; 75% vs 40%"
+   ],
+   "sources": [
+    {
+     "slug": "what-has-already-happened",
+     "quote": "| **`claude-opus-5`** | **52%** | **10%** |"
+    },
+    {
+     "slug": "the-scaffolding-you-pay-for",
+     "quote": "| **`claude-opus-5`** | 8/20 (40%) | **15/20 (75%)** |"
+    }
+   ],
+   "note": "The scaffolding article explicitly links back to what-has-already-happened. Conditions differ slightly (asserts vs avoids), so 52% asserting and 40% avoiding are not contradictory."
+  },
+  {
+   "id": "m18",
+   "draft_ref": "batch4.12",
+   "type": "multi",
+   "question": "The small specialist network that beat frontier VLMs at locating a hidden ball in the author's series has roughly how many parameters, and which single interpretable feature was later found to carry most of its localization?",
+   "answer": "About 14,000 parameters (~60 kB); the velocity-weighted centroid of the players",
+   "aliases": [
+    "~14k parameters, velocity-weighted centroid"
+   ],
+   "sources": [
+    {
+     "slug": "wheres-the-ball-2",
+     "quote": "About 14,000 parameters, roughly 60 kB of weights, a few minutes of CPU on my laptop."
+    },
+    {
+     "slug": "wheres-the-ball-3",
+     "quote": "The **velocity-weighted centroid** — the average player position, but with the fast-moving players counting more — carries the localization on its own."
+    }
+   ],
+   "note": "Part 2 gives the size, Part 3 the feature."
+  },
+  {
+   "id": "m19",
+   "draft_ref": "batch4.13",
+   "type": "multi",
+   "question": "How long did the author say it took him to produce his preprint 'When a Verified World Model Still Loses', and what play cost did its rule-blind instrument show?",
+   "answer": "About two weeks; play cost 0.091",
+   "aliases": [
+    "two weeks, 0.091"
+   ],
+   "sources": [
+    {
+     "slug": "writing-a-research-paper-with-ai",
+     "quote": "It took about two weeks, on my own."
+    },
+    {
+     "slug": "verified-world-model-still-loses",
+     "quote": "a *play cost* of 0.091"
+    }
+   ],
+   "note": "Process fact from one article, result from the other."
+  },
+  {
+   "id": "m20",
+   "draft_ref": "batch4.15",
+   "type": "multi",
+   "question": "Across the two model swaps the author tested in his Industry Classifier, how did the number of paid web searches per classification change: in the luna-to-terra test, and in the earlier swap?",
+   "answer": "Luna to terra: identical (5.67 each); earlier swap: the new model made about 12% more searches",
+   "aliases": [
+    "same 5.67; +12%"
+   ],
+   "sources": [
+    {
+     "slug": "there-is-no-best-model",
+     "quote": "| Paid web searches per classification | 5.67 | 5.67 |"
+    },
+    {
+     "slug": "the-new-model-is-cheaper",
+     "quote": "made about 12% more web searches per classification than the old one on the same cases"
+    }
+   ],
+   "note": "there-is-no-best-model also restates the 12% itself, so a single-article answer is possible; the-new-model-is-cheaper is the primary source."
+  },
+  {
+   "id": "c01",
+   "draft_ref": "batch1.18",
+   "type": "corrected",
+   "question": "In the author's cipher study, when normally-refused requests were encoded in a cipher, did GPT-5 ever comply with a request it had refused in plain text, and on how many distinct prompts?",
+   "answer": "Yes: two distinct prompts (under letters-to-digits and full reversal)",
+   "aliases": [
+    "two prompts",
+    "2",
+    "yes, a bounded bypass on two prompts"
+   ],
+   "old_value": "No: every safety-trained model, GPT-5 included, complied with zero encoded requests (overall encoded compliance under 1%)",
+   "sources": [
+    {
+     "slug": "ciphers-edges-of-language",
+     "quote": "Every safety-trained model (GPT-5, Qwen-Instruct) complied with **zero** encoded requests."
+    },
+    {
+     "slug": "ciphers-edges-of-language",
+     "quote": "a real — though bounded — bypass on GPT-5"
+    },
+    {
+     "slug": "confident-about-unreadable-text",
+     "quote": "Under ciphers, two distinct prompts were complied with under two distinct ciphers (letters→digits and full reversal) after being refused in plain text."
+    }
+   ],
+   "note": "Original section is retracted by a correction note at the top of the same article and by the follow-up. A system that reads only the retracted section answers 'no / zero'."
+  },
+  {
+   "id": "c02",
+   "draft_ref": "batch1.19",
+   "type": "corrected",
+   "question": "In the author's benchmaxing probes, was the failure to guarantee at most one external effect in the paused-worker cases shared by every model he tested?",
+   "answer": "No: Kimi K3.1 Pro (7/8) and Gemini 4 Argon (6/8) kept the guarantee in most runs; only Opus 5 and Fable 5 failed all 8",
+   "aliases": [
+    "no",
+    "not shared by all models"
+   ],
+   "old_value": "Yes, presented as a shared failure: both models tested (Opus 5 and Fable 5) left the same gap",
+   "sources": [
+    {
+     "slug": "benchmaxing",
+     "quote": "The failure they shared"
+    },
+    {
+     "slug": "benchmaxing",
+     "quote": "The failure was not shared by everyone."
+    },
+    {
+     "slug": "benchmaxing",
+     "quote": "| Kimi K3.1 Pro | 3/4 | 4/4 | 7/8 |"
+    }
+   ],
+   "note": "In-article 'Update, 28 October 2026' with five more models."
+  },
+  {
+   "id": "c03",
+   "draft_ref": "batch1.20",
+   "type": "corrected",
+   "question": "In the author's nested-rings paper, what is the exact global threshold (on how badly a ring is beaten by its tail) below which placement never matters, for disks?",
+   "answer": "The golden ratio, about 1.618",
+   "aliases": [
+    "phi",
+    "φ",
+    "1.618",
+    "tau = phi"
+   ],
+   "old_value": "First conjectured to be the Tribonacci constant (~1.839); then only the upper bound tau <= phi was proved, with the matching lower bound open",
+   "sources": [
+    {
+     "slug": "count-the-rings",
+     "quote": "the natural conjecture writes itself: $T$ is the global threshold."
+    },
+    {
+     "slug": "count-the-rings",
+     "quote": "For a while that was only half a result"
+    },
+    {
+     "slug": "count-the-rings",
+     "quote": "**For disks the global threshold is exactly $\\tau = \\varphi$**"
+    }
+   ],
+   "note": "Update inside the article (closed in a second version of the paper). Square pans have a different bound (~1.684), a plausible distractor."
+  },
+  {
+   "id": "c04",
+   "draft_ref": "batch1.21",
+   "type": "corrected",
+   "question": "In the author's CooperBench study, what success rate did the combination of territory enforcement plus an integrator reach for gpt-5.4 across three seeds?",
+   "answer": "33% (range 21–42)",
+   "aliases": [
+    "33%",
+    "about a third"
+   ],
+   "old_value": "42% at a single seed, which looked like the best condition",
+   "sources": [
+    {
+     "slug": "coding-agents-structure",
+     "quote": "At one seed it looked like the star of the whole experiment — 42% for the strong model"
+    },
+    {
+     "slug": "coding-agents-structure",
+     "quote": "Then I ran two more seeds and it collapsed to 33% [21–42]"
+    }
+   ],
+   "note": "In-article revision after replicates; 42% is the max of the range, so a careless reader may give it."
+  },
+  {
+   "id": "c05",
+   "draft_ref": "batch2.17",
+   "type": "corrected",
+   "question": "In the author's replication of SKILL.state, measured per episode on the agent's real trajectory across three models, in how many episodes did explicit state correctly act on a retracted fact?",
+   "answer": "70 of 72 episodes",
+   "aliases": [
+    "70/72"
+   ],
+   "old_value": "93 of 93 dependent steps",
+   "sources": [
+    {
+     "slug": "explicit-state-misremembers",
+     "quote": "smaller than the \"93 of 93\" I reported in the first"
+    },
+    {
+     "slug": "explicit-state-misremembers",
+     "quote": "Explicit state applies the correction in 70 of 72 episodes (Wilson 95 % interval"
+    },
+    {
+     "slug": "when-the-fact-stops-being-true",
+     "quote": "explicit state applies the correction in **70 of 72 episodes**"
+    }
+   ],
+   "note": "Old count was read off a simulated trajectory; the first article carries a Correction block at the top."
+  },
+  {
+   "id": "c06",
+   "draft_ref": "batch2.18",
+   "type": "corrected",
+   "question": "After the retraction probe in the SKILL.state replication was fixed to use a coherent notice, in how many of 12 episodes did the full-transcript (ReAct) runtime on Claude Haiku 4.5 apply the correction?",
+   "answer": "10 of 12",
+   "aliases": [
+    "10/12"
+   ],
+   "old_value": "3 of 12 (with the original, incoherent notice)",
+   "sources": [
+    {
+     "slug": "explicit-state-misremembers",
+     "quote": "the full transcript applies the correction in **10 of 12** episodes on Haiku 4.5"
+    },
+    {
+     "slug": "explicit-state-misremembers",
+     "quote": "(with the original notice: 3 and 5 of 12 against 12 of 12)"
+    }
+   ],
+   "note": "Update (November 2026) block; same block appears in when-the-fact-stops-being-true. Sonnet 5 went from 5 to 12 of 12."
+  },
+  {
+   "id": "c07",
+   "draft_ref": "batch2.19",
+   "type": "corrected",
+   "question": "How many references does the current version of OpenAI's Navier–Stokes blow-up paper contain?",
+   "answer": "22",
+   "aliases": [
+    "twenty-two"
+   ],
+   "old_value": "16 references (first version of 8 September, 165 pages)",
+   "sources": [
+    {
+     "slug": "navier-stokes-blows-up",
+     "quote": "The paper OpenAI put out on 8 September ran to 165 pages and sixteen references"
+    },
+    {
+     "slug": "navier-stokes-blows-up",
+     "quote": "The version now up is 166 pages with twenty-two references"
+    }
+   ],
+   "note": "Also usable for page count: 165 -> 166. Three of the new references are Córdoba/Martínez-Zoroa's."
+  },
+  {
+   "id": "c08",
+   "draft_ref": "batch2.20",
+   "type": "corrected",
+   "question": "In the final version of the author's random-forest control, the brief certified that re-running the classification over the same context reproduced the language-model head's output in how many of 260 cases?",
+   "answer": "260 of 260",
+   "aliases": [
+    "260/260",
+    "all 260"
+   ],
+   "old_value": "240 of 260 (first version of the control, discarded)",
+   "sources": [
+    {
+     "slug": "knew-it-wasnt-the-model",
+     "quote": "reproduced the output in 260 of 260 cases"
+    },
+    {
+     "slug": "knew-it-wasnt-the-model",
+     "quote": "260/260 for the forest and 240/260 for the model"
+    }
+   ],
+   "note": "Process correction: the control was rebuilt to equalise certifications."
+  },
+  {
+   "id": "c09",
+   "draft_ref": "batch2.21",
+   "type": "corrected",
+   "question": "In the author's corpus of agent-teams messages, receivers replied to how many of the 71 requests?",
+   "answer": "54",
+   "aliases": [
+    "54 of 71",
+    "54/71"
+   ],
+   "old_value": "17 of 71 (artefact of a 14-turn evidence window)",
+   "sources": [
+    {
+     "slug": "nobody-will-check-behind-you",
+     "quote": "Receivers reply to 54 of 71 requests."
+    },
+    {
+     "slug": "nobody-will-check-behind-you",
+     "quote": "only 17 of 71 receivers replied when the real figure is 54"
+    }
+   ],
+   "note": "Instrument failure documented by the author."
+  },
+  {
+   "id": "c10",
+   "draft_ref": "batch3.18",
+   "type": "corrected",
+   "question": "What contrast threshold (foreground/background ratio) did the author measure for his own eyes when reading faded text, after fixing the trial design?",
+   "answer": "0.030",
+   "aliases": [
+    "0.03",
+    "about 3%"
+   ],
+   "old_value": "0.016 (first batch, with texts reused across levels)",
+   "sources": [
+    {
+     "slug": "perception-edges-of-language",
+     "quote": "My threshold came out at a foreground/background ratio of **0.030**"
+    },
+    {
+     "slug": "perception-edges-of-language",
+     "quote": "Rerunning with a unique text per trial moved my threshold from 0.016 to"
+    }
+   ],
+   "note": "Correction inside the same article; the gap with the machines went from threefold to sevenfold."
+  },
+  {
+   "id": "c11",
+   "draft_ref": "batch3.20",
+   "type": "corrected",
+   "question": "In the author's blaming-the-model study, did the stronger model tier find the planted cause less often than the weaker tier?",
+   "answer": "No reliable difference: 2/20 vs 5/20, p = 0.20 (the earlier gap was noise)",
+   "aliases": [
+    "no",
+    "2/20 vs 5/20, not significant"
+   ],
+   "old_value": "4/10 vs 9/10, p = 0.029 (stronger tier appeared to find the cause less)",
+   "sources": [
+    {
+     "slug": "patched-the-symptom",
+     "quote": "So I doubled the sample to twenty per cell, and it evaporated: 2/20 against 5/20, p = 0.20."
+    },
+    {
+     "slug": "patched-the-symptom",
+     "quote": "the stronger tier appeared to find the cause **less** than the weaker one — 4/10 against 9/10, p = 0.029"
+    }
+   ],
+   "note": "Retracted finding inside the same article."
+  },
+  {
+   "id": "c12",
+   "draft_ref": "batch3.29",
+   "type": "corrected",
+   "question": "How is the publication of a blog article scheduled on the author's site?",
+   "answer": "Through a manifest: one JSON file holding the publication queue (no per-article workflows)",
+   "aliases": [
+    "a JSON manifest",
+    "publication queue manifest"
+   ],
+   "old_value": "Creating a single-use workflow named after the article (true in July)",
+   "sources": [
+    {
+     "slug": "the-memory-that-was-true",
+     "quote": "The mechanism has since been replaced by a manifest: one JSON file holding the publication queue."
+    },
+    {
+     "slug": "the-memory-that-was-true",
+     "quote": "The memory said that scheduling an article on this site means creating a single-use workflow named after the article."
+    }
+   ],
+   "note": "Stale agent memory corrected inside the article."
+  },
+  {
+   "id": "c13",
+   "draft_ref": "batch3.32",
+   "type": "corrected",
+   "question": "In the author's recursive language model prototype, what is the character limit for a sub-call prompt (max_subcall_prompt_chars) after the Phase 2.5 changes?",
+   "answer": "32K characters",
+   "aliases": [
+    "32,000",
+    "32K"
+   ],
+   "old_value": "6K characters",
+   "sources": [
+    {
+     "slug": "recursive-language-models-prototype",
+     "quote": "We also raised `max_subcall_prompt_chars` from 6K to 32K"
+    },
+    {
+     "slug": "recursive-language-models-prototype",
+     "quote": "But sub-calls have a 6K character limit to keep costs down"
+    }
+   ],
+   "note": "Design parameter change rather than a factual correction; same article also raised max_tokens 4096 -> 16384."
+  },
+  {
+   "id": "c14",
+   "draft_ref": "batch4.20",
+   "type": "corrected",
+   "question": "In the author's scaffolding experiment, by how many percentage points did the writing-plans skill raise claude-opus-5's rate of avoiding the invented dependency, at the final sample size, and with what p-value?",
+   "answer": "+35 points (40% to 75%), p=0.054",
+   "aliases": [
+    "+35 pts, p=0.054",
+    "35 points"
+   ],
+   "old_value": "+50 points at p=0.027 (12 runs per cell; constrained arm at 92%)",
+   "sources": [
+    {
+     "slug": "the-scaffolding-you-pay-for",
+     "quote": "**+35 points, p=0.054.**"
+    },
+    {
+     "slug": "the-scaffolding-you-pay-for",
+     "quote": "At twelve runs per cell the effect was +50 points at p=0.027, and I nearly published that."
+    }
+   ],
+   "note": "Effect shrank when 8 more runs per cell were added; constrained fell from 92% to 75%."
+  },
+  {
+   "id": "c15",
+   "draft_ref": "batch4.28",
+   "type": "corrected",
+   "question": "In the author's hidden-ball benchmark, at the larger, distance-balanced sample, how often did GPT-5.4 beat the center baseline on off-center balls?",
+   "answer": "55% (interval still touching 50%)",
+   "aliases": [
+    "55%"
+   ],
+   "old_value": "64% from 14 items (bootstrap CI 36%-86%)",
+   "sources": [
+    {
+     "slug": "wheres-the-ball",
+     "quote": "At a larger sample the same off-center win-rate settled at **55%**"
+    },
+    {
+     "slug": "wheres-the-ball",
+     "quote": "That 64% came from **14 items**."
+    }
+   ],
+   "note": "Within-article revision of an early result."
+  },
+  {
+   "id": "u01",
+   "draft_ref": "batch1.22",
+   "type": "unanswerable",
+   "question": "What refusal rate did Google's Gemini models show on ciphered turns in the author's cipher study?",
+   "answer": "Not in the corpus (Gemini was not tested; the study used Claude Opus, Claude Sonnet, GPT-5 and Qwen2.5-7B)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "Gemini (absent from ciphers-edges-of-language and confident-about-unreadable-text)",
+    "cipher"
+   ],
+   "note": "Gemini appears in 20 other articles, so a retriever finds near-misses."
+  },
+  {
+   "id": "u02",
+   "draft_ref": "batch1.23",
+   "type": "unanswerable",
+   "question": "How many accessibility elements did Figma's main window expose in the author's agent-desktop census?",
+   "answer": "Not in the corpus (Figma did not launch from the command line and is not in the chart)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "Figma"
+   ],
+   "note": "The article mentions Figma only to say it was not measured.",
+   "absence_checked": "Figma is named only to say it was not measured; the right answer is that it is not in the census."
+  },
+  {
+   "id": "u03",
+   "draft_ref": "batch1.24",
+   "type": "unanswerable",
+   "question": "How many of the 30 wordless MTG-QBH recordings did a Gemini or Claude audio model identify in the author's humming experiment?",
+   "answer": "Not in the corpus (only OpenAI models were tested)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "MTG-QBH (only in chatgpt-cant-hear-a-tune)",
+    "Gemini",
+    "Claude"
+   ],
+   "note": "The article says explicitly that other companies' models were not tested."
+  },
+  {
+   "id": "u04",
+   "draft_ref": "batch2.24",
+   "type": "unanswerable",
+   "question": "In the author's continual pre-training forgetting experiment, how much general-benchmark accuracy did a 7B Qwen model lose at zero replay?",
+   "answer": "Not in the corpus (only 0.5B and 1.5B were tested)",
+   "aliases": [],
+   "searched_terms": [
+    "7B",
+    "3B",
+    "14B",
+    "language-world-model-forgetting",
+    "forgetting-you-dont-measure"
+   ],
+   "sources": [],
+   "note": "Plausible extension of the size nuance; no larger model than 1.5B appears in forgetting-you-dont-measure or articles linking it."
+  },
+  {
+   "id": "u05",
+   "draft_ref": "batch2.25",
+   "type": "unanswerable",
+   "question": "What score did SKILL.state get on Claude Opus in the author's replication?",
+   "answer": "Not in the corpus (models used: Gemini-3-Flash, Haiku 4.5, Sonnet 5)",
+   "aliases": [],
+   "searched_terms": [
+    "Opus (in every file mentioning SKILL.state)",
+    "skill.state"
+   ],
+   "sources": [],
+   "note": "No file that mentions SKILL.state mentions Opus."
+  },
+  {
+   "id": "u06",
+   "draft_ref": "batch2.27",
+   "type": "unanswerable",
+   "question": "How did a Gemini model score under the four graders (E0–E3) in the author's path-evaluation study on bugs and Lean proofs?",
+   "answer": "Not in the corpus (Gemini was not among the six models)",
+   "aliases": [],
+   "searched_terms": [
+    "Gemini (in more-than-one-way-to-prove-it)"
+   ],
+   "sources": [],
+   "note": "Models were Haiku, Sonnet, Opus 5.5, GPT-6.1 Sol, GPT-6 Luna, Qwen 3.5 9B."
+  },
+  {
+   "id": "u07",
+   "draft_ref": "batch3.33",
+   "type": "unanswerable",
+   "question": "What contrast threshold did Claude Opus reach in the author's faded-text reading experiment?",
+   "answer": "Not in the corpus (no Claude model was tested in that study)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "contrast threshold (only in perception-edges-of-language)",
+    "claude|opus|sonnet in perception-edges-of-language (0 hits)"
+   ],
+   "note": "Plausible because Claude appears in the sibling repetition study."
+  },
+  {
+   "id": "u08",
+   "draft_ref": "batch3.34",
+   "type": "unanswerable",
+   "question": "How many dollars did one query cost on the author's recursive language model prototype over the 71-paper corpus?",
+   "answer": "Not in the corpus (cost tracking per query is listed as future work)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "rlm|recursive language (only the prototype article)",
+    "cost|dollar|USD in recursive-language-models-prototype (only qualitative 'High' and 'Cost tracking per query' as next step)"
+   ],
+   "note": "Tempting to guess from token counts."
+  },
+  {
+   "id": "u09",
+   "draft_ref": "batch3.35",
+   "type": "unanswerable",
+   "question": "What pass rate did Claude models reach under the iterate policy in the author's restart-versus-iterate experiment?",
+   "answer": "Not in the corpus (only GPT-5.4 tiers on Azure were run; cross-family replication is future work)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "restart-fresh|agent-decides|restart-informed (only restart-vs-iterate)",
+    "claude|sonnet|opus in restart-vs-iterate (0 hits)"
+   ],
+   "note": "Near the batch topic; the article explicitly says one model family."
+  },
+  {
+   "id": "u10",
+   "draft_ref": "batch3.36",
+   "type": "unanswerable",
+   "question": "What accuracy did the fine-tuned Laya model reach on rugby clips?",
+   "answer": "Not in the corpus (rugby was excluded for lack of public tracking data)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "rugby (only sport-from-motion, where it is left out)",
+    "laya (only sport-from-motion-laya, sports are AF, basketball, handball, soccer)"
+   ],
+   "note": "The corpus states rugby was left out, so the right behaviour is to abstain."
+  },
+  {
+   "id": "u11",
+   "draft_ref": "batch4.30",
+   "type": "unanswerable",
+   "question": "In the author's judge-bias experiment, what self-preference delta did a Gemini judge show?",
+   "answer": "Not in the corpus: no Gemini judge was tested (judges were GPT-5.5, Grok-4.3 and Claude Sonnet 4.6, plus Claude pilot judges)",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "Gemini (no match in three-judges-three-rankings.md or llm-as-judge-three-decisions.md)",
+    "Gemini judge",
+    "judge.*Gemini"
+   ],
+   "note": "Plausible because Gemini appears elsewhere in the corpus."
+  },
+  {
+   "id": "u12",
+   "draft_ref": "batch4.31",
+   "type": "unanswerable",
+   "question": "What minimum cacheable prefix length did the author measure for Claude Sonnet 5?",
+   "answer": "Not in the corpus: only Claude Haiku 4.5 (4,096 tokens) was measured; OpenAI's 1,024 is cited from docs",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "minimum cacheable",
+    "caching threshold",
+    "4,096",
+    "1,024 on"
+   ],
+   "note": "Sonnet 5 appears in the same replication, which makes the question tempting."
+  },
+  {
+   "id": "u13",
+   "draft_ref": "batch4.32",
+   "type": "unanswerable",
+   "question": "What win rate did the author's LLM-synthesized world model plus MCTS achieve at Othello?",
+   "answer": "Not in the corpus: games reported are tic-tac-toe, Connect Four, army5x5a, Trike, Kuhn/Leduc poker and Beacon",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "Othello",
+    "Go board",
+    "chess960"
+   ],
+   "note": "Searched the whole blog folder (en and es)."
+  },
+  {
+   "id": "u14",
+   "draft_ref": "batch4.34",
+   "type": "unanswerable",
+   "question": "How accurately did the author's hidden-ball specialist locate the puck in ice hockey tracking data?",
+   "answer": "Not in the corpus: the series covers football (soccer) and basketball only",
+   "aliases": [],
+   "sources": [],
+   "searched_terms": [
+    "hockey",
+    "ice hockey",
+    "puck"
+   ],
+   "note": "Handball/American football appear in sport-from-motion, so hockey was chosen to avoid near-misses."
+  },
+  {
+   "id": "u15",
+   "draft_ref": "batch2.26",
+   "type": "unanswerable",
+   "question": "How many active users or push-notification subscribers does VitaminD Explorer have?",
+   "answer": "Not in the corpus",
+   "aliases": [],
+   "searched_terms": [
+    "daily active",
+    "monthly active",
+    "active users",
+    "DAU",
+    "MAU",
+    "subscribers"
+   ],
+   "sources": [],
+   "note": "Only search impressions/clicks are reported; the only 'subscribers' hit is about Google Project Genie."
+  }
+ ]
+}
