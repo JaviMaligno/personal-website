@@ -42,7 +42,8 @@ for arm in ARMS:
     out = f"{WORK}/mem_{arm}"
     if os.path.exists(f"{out}/train_meta.json"):
         continue
-    sh(f"{sys.executable} exp2_train.py --arm {arm} --pairs {pairs} --out {out} "
+    # one GPU: on "T4 x2" the Trainer would split each batch over both and double the batch
+    sh(f"CUDA_VISIBLE_DEVICES=0 {sys.executable} exp2_train.py --arm {arm} --pairs {pairs} --out {out} "
        f"2>&1 | tee {WORK}/train_{arm}.log", cwd=EXP)
 
 base = json.load(open(f"{EXP}/models_kaggle.json"))

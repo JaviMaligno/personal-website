@@ -14,7 +14,9 @@ about 30 steps per epoch, so this uses 32 (declared deviation). One checkpoint p
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
+import math
 from pathlib import Path
 
 ARMS = {
@@ -92,15 +94,24 @@ def train(arm, pairs_path, out_dir, seed=0):
                                   state_dict={k: v.half() for k, v in m.state_dict().items()})
             tok.save_pretrained(dest)
 
-    args = TrainingArguments(
+    # warmup as steps: transformers 5 dropped warmup_ratio (Kaggle, 8 Dec 2026)
+    steps = math.ceil(len(data) / EFFECTIVE_BATCH) * EPOCHS
+    kwargs = dict(
         output_dir=str(out / "trainer"), num_train_epochs=EPOCHS,
         per_device_train_batch_size=cfg["batch"],
         gradient_accumulation_steps=EFFECTIVE_BATCH // cfg["batch"],
-        learning_rate=cfg["lr"], lr_scheduler_type="constant_with_warmup", warmup_ratio=0.05,
+        learning_rate=cfg["lr"], lr_scheduler_type="constant_with_warmup",
+        warmup_steps=max(1, round(0.05 * steps)),
         weight_decay=0.01, max_grad_norm=1.0, fp16=True,
         optim="paged_adamw_8bit" if arm == "L" else "adamw_torch",
         logging_steps=25, save_strategy="no", report_to=[], seed=seed,
         group_by_length=True, dataloader_drop_last=False)
+    accepted = inspect.signature(TrainingArguments.__init__).parameters
+    dropped = sorted(k for k in kwargs if k not in accepted)
+    if dropped:  # only efficiency options may go; anything else would change the recipe
+        assert set(dropped) <= {"group_by_length"}, dropped
+        print("TrainingArguments: dropped unsupported", dropped, flush=True)
+    args = TrainingArguments(**{k: v for k, v in kwargs.items() if k in accepted})
     trainer = Trainer(model=model, args=args, train_dataset=data,
                       data_collator=lambda b: collate(b, tok.pad_token_id),
                       callbacks=[SaveEpoch()])
