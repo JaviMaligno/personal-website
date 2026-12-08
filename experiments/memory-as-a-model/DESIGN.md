@@ -264,6 +264,11 @@ ninguna memoria entrenada supera a las dos a la vez.
   literal del artículo o los artículos que la responden; el autor revisa una muestra de
   20 y, si encuentra errores, se revisan todas. En las de «sin respuesta», la ausencia se
   comprueba con búsqueda en el corpus.
+  Riesgo: el mismo modelo escribe el examen y los pares de entrenamiento, y la memoria
+  podría haber visto preguntas casi iguales a las de evaluación, ventaja que grep y BM25
+  no tienen. Control: en su revisión, el autor marca las preguntas que suenan «a
+  plantilla», y el acierto se da por separado en las marcadas y en las demás. Además se
+  mide el solapamiento de cada pregunta con el par de entrenamiento más parecido.
 - **Generador.** `claude -p` con la suscripción, no un generador de pago por API: es el
   modelo que produce los datos, no el que se evalúa. Se declara como desviación del paper,
   que usa Qwen2.5-32B.
