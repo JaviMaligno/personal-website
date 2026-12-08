@@ -201,3 +201,25 @@ Ten articles in three groups (`PILOT_GROUPS` in `exp2_generate.py`), 25,832 word
   money figure.
 - Full corpus projection at the pilot's rates: 102 articles and 26 groups (124 step-5
   calls), about 16,000 pairs, 2.2M output tokens, about two hours with 2 calls at a time.
+
+## Experiment 2, arms G, H and I (8 Dec 2026)
+
+80 questions, 3 reps, executive Gemini-3-Flash (`reasoning.effort = low`), judge
+Gemini-3.1-Flash-Lite; abstention-judge for the 15 unanswerable questions. 720 cells ok
+(4 transient network errors retried). OpenRouter spend $18.9, pilot included (key usage read
+before and after).
+
+| arm | all | single (30) | multi (20) | corrected (15) | unanswerable (15) | exec calls/q | exec prompt tokens/q |
+|---|---|---|---|---|---|---|---|
+| G full context | 98.8 ± 0.0 | 100.0 | 98.3 | 97.8 | 97.8 | 1 | 518k |
+| H grep agent | 91.7 ± 0.6 | 95.6 | 88.3 | 93.3 | 86.7 | 6.3 | 26k |
+| I protocol + BM25 | 94.2 ± 0.6 | 97.8 | 85.0 | 95.6 | 97.8 | 6.1 | 47k |
+
+- The question set is near the ceiling for every arm with access to the text: G misses
+  about one question in a hundred. With so little room, the trained memories (J–L) can at
+  most tie G, and P4's "no memory beats both" is close to settled before they run.
+- Multi-article questions are where the arms with partial views lose (H 88, I 85), and where
+  I varies most across reps (± 7).
+- Cost: G reads the whole corpus every time (518k prompt tokens a question; the prefix is the
+  same, so a provider cache would cut its cost, but the usage reported does not show cached
+  tokens). H reads 20 times less than G and I 11 times less.
