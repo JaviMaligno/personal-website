@@ -247,3 +247,27 @@ def test_batching_transport_splits_batch_on_out_of_memory():
     [x.join() for x in th]
     assert all(out[i]["status"] == "ok" and out[i]["text"] == str(i) for i in range(8))
     assert max(sizes) > 2 and sum(n for n in sizes if n <= 2) == 8
+
+
+def test_exp2_train_masks_the_prompt_and_pads():
+    from exp2_train import collate, encode
+
+    class Tok:
+        eos_token = "<e>"
+
+        def apply_chat_template(self, msgs, tokenize, add_generation_prompt):
+            return "U:" + msgs[0]["content"] + "|A:"
+
+        def __call__(self, text, add_special_tokens):
+            return {"input_ids": [ord(c) for c in text]}
+
+    ex = encode(Tok(), "q?", "ab")
+    n_prompt = len("U:q?|A:")
+    assert ex["labels"][:n_prompt] == [-100] * n_prompt
+    assert ex["labels"][n_prompt:] == [ord(c) for c in "ab<e>"]
+    import pytest
+    pytest.importorskip("torch")  # collate runs on Kaggle; torch is not a local dependency
+    batch = collate([ex, encode(Tok(), "q?", "a")], pad_id=0)
+    assert batch["input_ids"].shape == batch["labels"].shape
+    assert int(batch["attention_mask"][1].sum()) == len(encode(Tok(), "q?", "a")["input_ids"])
+    assert (batch["labels"][1][batch["attention_mask"][1] == 0] == -100).all()

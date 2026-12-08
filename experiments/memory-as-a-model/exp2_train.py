@@ -1,0 +1,125 @@
+"""Experiment 2: train the memories J, K and L on the generated pairs (Kaggle T4).
+
+  python exp2_train.py --arm J --pairs data/exp2_pairs.jsonl --out /kaggle/working/mem_J
+
+Supervised fine-tuning question -> answer with the loss on the answer tokens only, no
+source document (MeMo sec. 4.2). Hyperparameters from the paper (sec. 5(b), appendices F
+and O) except the batch: its effective batch of 256-512 over ~16,000 pairs would give
+about 30 steps per epoch, so this uses 32 (declared deviation). One checkpoint per epoch.
+
+  J  Qwen2.5-0.5B-Instruct  full fine-tuning  lr 2e-5
+  K  Qwen2.5-1.5B-Instruct  LoRA r 8, alpha 16, dropout 0.05, attention + MLP  lr 2e-4
+  L  Qwen2.5-1.5B-Instruct  full fine-tuning, paged 8-bit AdamW, batch 1  lr 2e-5
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+ARMS = {
+    "J": {"model": "Qwen/Qwen2.5-0.5B-Instruct", "method": "full", "lr": 2e-5, "batch": 8},
+    "K": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "method": "lora", "lr": 2e-4, "batch": 8},
+    "L": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "method": "full", "lr": 2e-5, "batch": 1},
+}
+EFFECTIVE_BATCH = 32
+EPOCHS = 3
+MAX_LEN = 512
+
+
+def load_pairs(path):
+    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+
+
+def encode(tok, q, a, max_len=MAX_LEN):
+    """Chat-template prompt for the question; labels only on the answer and the end token."""
+    prompt = tok.apply_chat_template([{"role": "user", "content": q}], tokenize=False,
+                                     add_generation_prompt=True)
+    p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
+    a_ids = tok(a + tok.eos_token, add_special_tokens=False)["input_ids"]
+    ids = (p_ids + a_ids)[:max_len]
+    labels = ([-100] * len(p_ids) + a_ids)[:max_len]
+    return {"input_ids": ids, "labels": labels}
+
+
+def collate(batch, pad_id):
+    n = max(len(b["input_ids"]) for b in batch)
+    import torch
+    ids = torch.full((len(batch), n), pad_id, dtype=torch.long)
+    labels = torch.full((len(batch), n), -100, dtype=torch.long)
+    mask = torch.zeros((len(batch), n), dtype=torch.long)
+    for i, b in enumerate(batch):
+        k = len(b["input_ids"])
+        ids[i, :k] = torch.tensor(b["input_ids"])
+        labels[i, :k] = torch.tensor(b["labels"])
+        mask[i, :k] = 1
+    return {"input_ids": ids, "labels": labels, "attention_mask": mask}
+
+
+def train(arm, pairs_path, out_dir, seed=0):
+    import torch
+    from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback,
+                              TrainingArguments, set_seed)
+    cfg = ARMS[arm]
+    set_seed(seed)
+    tok = AutoTokenizer.from_pretrained(cfg["model"])
+    if tok.pad_token_id is None:
+        tok.pad_token = tok.eos_token
+    data = [encode(tok, p["q"], p["a"]) for p in load_pairs(pairs_path)]
+    # fp32 master weights, fp16 autocast (loading in fp16 breaks the GradScaler)
+    model = AutoModelForCausalLM.from_pretrained(cfg["model"])
+    model.gradient_checkpointing_enable()
+    model.config.use_cache = False
+    model.enable_input_require_grads()
+    if cfg["method"] == "lora":
+        from peft import LoraConfig, get_peft_model
+        model = get_peft_model(model, LoraConfig(
+            r=8, lora_alpha=16, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
+            target_modules=["q_proj", "k_proj", "v_proj", "o_proj",
+                            "gate_proj", "up_proj", "down_proj"]))
+    out = Path(out_dir)
+
+    class SaveEpoch(TrainerCallback):
+        def on_epoch_end(self, args, state, control, **kw):
+            ep = round(state.epoch)
+            m = kw["model"]
+            dest = out / f"epoch{ep}"
+            if cfg["method"] == "lora":
+                m.save_pretrained(dest / "adapter")  # merged later, at load time
+            else:
+                m.save_pretrained(dest, safe_serialization=True)
+            tok.save_pretrained(dest)
+
+    args = TrainingArguments(
+        output_dir=str(out / "trainer"), num_train_epochs=EPOCHS,
+        per_device_train_batch_size=cfg["batch"],
+        gradient_accumulation_steps=EFFECTIVE_BATCH // cfg["batch"],
+        learning_rate=cfg["lr"], lr_scheduler_type="constant_with_warmup", warmup_ratio=0.05,
+        weight_decay=0.01, max_grad_norm=1.0, fp16=True,
+        optim="paged_adamw_8bit" if arm == "L" else "adamw_torch",
+        logging_steps=25, save_strategy="no", report_to=[], seed=seed,
+        group_by_length=True, dataloader_drop_last=False)
+    trainer = Trainer(model=model, args=args, train_dataset=data,
+                      data_collator=lambda b: collate(b, tok.pad_token_id),
+                      callbacks=[SaveEpoch()])
+    result = trainer.train()
+    meta = {"arm": arm, **cfg, "pairs": len(data), "epochs": EPOCHS,
+            "effective_batch": EFFECTIVE_BATCH, "train_loss": result.training_loss,
+            "runtime_s": result.metrics.get("train_runtime"), "log": trainer.state.log_history}
+    (out / "train_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
+    return meta
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arm", required=True, choices=sorted(ARMS))
+    ap.add_argument("--pairs", default="data/exp2_pairs.jsonl")
+    ap.add_argument("--out", required=True)
+    args = ap.parse_args(argv)
+    meta = train(args.arm, args.pairs, args.out)
+    print(json.dumps({k: v for k, v in meta.items() if k != "log"}))
+
+
+if __name__ == "__main__":
+    main()
