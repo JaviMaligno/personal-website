@@ -269,6 +269,15 @@ ninguna memoria entrenada supera a las dos a la vez.
   no tienen. Control: en su revisión, el autor marca las preguntas que suenan «a
   plantilla», y el acierto se da por separado en las marcadas y en las demás. Además se
   mide el solapamiento de cada pregunta con el par de entrenamiento más parecido.
+  (enm. 8-dic, 2) La revisión del autor no se hizo como estaba prevista. Comprobar las
+  respuestas pide consultar los artículos, que es lo que ya hacen las citas literales; en
+  su lugar se revisaron a mano las preguntas que falló el brazo G (corpus entero): en
+  ninguna estaba mal la respuesta de referencia. Sobre la plantilla, el autor observó que
+  todas tienen la misma forma (un dato concreto dentro de un experimento que la pregunta
+  identifica), así que no hay grupo de control: el acierto por marca se sustituye por el
+  solapamiento con el par de entrenamiento más parecido, y la forma única se declara como
+  limitación. Esa forma explica también el techo de G, H e I: la pregunta trae las palabras
+  con que buscar el pasaje.
 - **Generador.** `claude -p` con la suscripción, no un generador de pago por API: es el
   modelo que produce los datos, no el que se evalúa. Se declara como desviación del paper,
   que usa Qwen2.5-32B.
