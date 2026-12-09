@@ -6,6 +6,7 @@ the 80 blog questions with the executive and judge on OpenRouter (key from the n
 secret OPENROUTER_API_KEY). Output in /kaggle/working: mem_<arm>/ (checkpoints per epoch,
 train_meta.json), exp2_jkl.jsonl, analysis.md and the logs.
 """
+import atexit
 import json
 import os
 import subprocess
@@ -30,6 +31,10 @@ os.environ["OPENROUTER_API_KEY"] = UserSecretsClient().get_secret("OPENROUTER_AP
 
 sh(f"git clone --depth 1 --branch {BRANCH} {REPO} {WORK}/repo")
 sh(f"{sys.executable} -m pip install -q rank_bm25 peft bitsandbytes")
+# the image ships torchao 0.10; current peft refuses any torchao below 0.16 and LoRA does not use it
+sh(f"{sys.executable} -m pip uninstall -y -q torchao")
+# a failed run would otherwise leave the 2 GB clone in the output
+atexit.register(lambda: subprocess.run(["rm", "-rf", f"{WORK}/repo"]))
 
 pairs = f"{EXP}/data/exp2_pairs.jsonl"
 if MODE == "smoke":
@@ -60,4 +65,3 @@ args = ["--bench", "blog", "--arms", ",".join(ARMS), "--workers", "32", "--max-c
 args += ["--pilot", "5", "--reps", "1"] if MODE == "smoke" else ["--reps", "3"]
 sh(f"{sys.executable} run.py {' '.join(args)} 2>&1 | tee {WORK}/run.log", cwd=EXP)
 sh(f"{sys.executable} analyze.py {WORK}/exp2_jkl.jsonl 2>&1 | tee {WORK}/analysis.md", cwd=EXP)
-sh(f"rm -rf {WORK}/repo")
