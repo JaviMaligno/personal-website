@@ -347,3 +347,26 @@ reply) or other answer.
   of 45 cells; the protocol's doubt filter has nothing to filter.
 - P8 (the trained memory invents more than the untrained base model) needs J0 and L0: the
   base models of J and L as the memory, run on Kaggle (`kaggle/run_kaggle_exp4.py`).
+
+## Experiment 3, step 0: what the v1 memory recalls (10 Dec 2026)
+
+`exp3_probe.py` on Kaggle (`kaggle/run_kaggle_exp3_probe.py`, about 15 min of one T4): L
+(epoch 3) asked, greedy and through the protocol's `memory_answer` prompt, the training
+question of each of the 4,620 pairs whose answer has at most 8 words. Rows in
+`runs/exp3_probe_L.jsonl` (untracked).
+
+| step of generation | recalled (every number of the answer, or the whole answer) |
+|---|---|
+| 3 verified single-article | 1,624 / 2,360 (69 %) |
+| 4 entities | 1,840 / 2,203 (84 %) |
+| 5 cross-document | 42 / 57 (74 %) |
+| all | 3,506 / 4,620 (76 %) |
+
+- Stricter, the whole answer inside the reply: 3,406 (74 %). The loose rule lets through
+  answers whose number matches and words do not ("Type 1: confidential leak" against "Type 1:
+  names the client"), so the edits are picked with the strict one. Every article has
+  recalled facts (median 33 per article).
+- Asked its own training question, L gives back three facts in four; asked the eval
+  question about the same fact in other words, about one in three (overlap section of
+  experiment 2). The memory stores the question-answer strings, and the wording of the
+  question is the key that retrieves them.
