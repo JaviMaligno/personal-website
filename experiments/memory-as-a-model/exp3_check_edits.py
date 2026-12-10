@@ -1,15 +1,16 @@
 """Check data/exp3_edits.json, the controlled edits of experiment 3.
 
-Usage: uv run --offline python exp3_check_edits.py [--target 60]
+Usage: uv run --offline python exp3_check_edits.py [--target 50]
 
 Hard checks (exit 1 on failure):
-  - ids unique, at most 2 edits per source article, required fields present;
+  - ids unique, at most 2 edits per source article, group is two_article or one_article;
   - every `old` occurs exactly once in its (original) article, and no two windows
     of any edits overlap in the same article, so all edits apply together;
   - after applying every replacement, no sentence touched by an edit still states
     old_value, and new_value is present in every article the edit touches;
   - new_value is not stated in the original text of the articles the edit touches;
-  - the derived question goes through another article that the edit also changes;
+  - two_article edits have a derived question that goes through another article the
+    edit also changes; one_article edits have derived null and touch one article only;
   - no answer_old equals the answer of one of the 80 eval questions;
   - if runs/exp3_probe_L.jsonl exists, each probe_i is a strictly recalled pair.
 The number of edits against --target is reported, not enforced.
@@ -38,7 +39,7 @@ def sentences_touching(text, a, b):
 
 
 def main():
-    target = 60
+    target = 50
     if "--target" in sys.argv:
         target = int(sys.argv[sys.argv.index("--target") + 1])
     data = json.loads((HERE / "data/exp3_edits.json").read_text(encoding="utf-8"))
@@ -109,10 +110,20 @@ def main():
                                       f"{text[l:r][:100]!r}")
         if e["direct"]["source_slug"] not in slugs:
             errors.append(f"{eid}: source article not among the replacements")
-        via = e["derived"]["via_slug"]
-        if via == e["direct"]["source_slug"] or via not in slugs:
-            errors.append(f"{eid}: via_slug {via!r} must be another article the edit changes")
+        group = e.get("group")
+        if group not in ("two_article", "one_article"):
+            errors.append(f"{eid}: bad group {group!r}")
+        if group == "one_article" and (e["derived"] is not None or len(slugs) != 1):
+            errors.append(f"{eid}: one_article edit must have derived null and one article")
+        if group == "two_article" and e["derived"] is None:
+            errors.append(f"{eid}: two_article edit without a derived question")
+        if e["derived"] is not None:
+            via = e["derived"]["via_slug"]
+            if via == e["direct"]["source_slug"] or via not in slugs:
+                errors.append(f"{eid}: via_slug {via!r} must be another article the edit changes")
         for part in ("direct", "derived"):
+            if e[part] is None:
+                continue
             if norm(e[part]["answer_old"]) in eval_answers:
                 errors.append(f"{eid}: {part} answer_old is an eval answer")
             if not e[part]["question"].endswith("?"):
@@ -132,6 +143,10 @@ def main():
     kinds = Counter(e["kind"] for e in edits)
     sources = {e["direct"]["source_slug"] for e in edits}
     print(f"{len(edits)} edits (target {target}), kinds {dict(kinds)}, {len(sources)} source articles")
+    for g in ("two_article", "one_article"):
+        sub = [e for e in edits if e.get("group") == g]
+        print(f"  {g}: {len(sub)} edits, kinds {dict(Counter(e['kind'] for e in sub))}, "
+              f"{len({e['direct']['source_slug'] for e in sub})} source articles")
     if len(edits) < target:
         print(f"SHORTFALL: {target - len(edits)} edits below target")
     for err in errors:
