@@ -1,0 +1,10 @@
+You told your AI the plan changed. It said "got it", and an hour later it booked the old plan.
+
+I made a video on the kinds of memory an AI agent has: the chat it can see, a summary, a searchable notebook, and a form with fixed boxes. Each one loses things in its own way. In my tests, the one that sounds safest did the worst: searching the whole conversation by keyword brought the correction back about once in forty.
+
+It's on the AGILabs YouTube channel:
+▶️ https://youtu.be/qP4lIiUpE7s
+
+📖 The experiments, with every number: https://www.javieraguilar.ai/en/blog/compact-or-look-it-up
+
+#AI #LLMs #AIAgents #ContextEngineering #ChatGPT
