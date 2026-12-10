@@ -345,8 +345,26 @@ reply) or other answer.
   "Gemini 24 of 30; Claude 17 of 30"); one (L u15, "0") has no visible source. So the
   executive builds its final answer from what the memory invents in 41 (J), 42 (K) and 43 (L)
   of 45 cells; the protocol's doubt filter has nothing to filter.
-- P8 (the trained memory invents more than the untrained base model) needs J0 and L0: the
-  base models of J and L as the memory, run on Kaggle (`kaggle/run_kaggle_exp4.py`).
+- P8 (the trained memory invents more than the untrained base model) is tested with J0 and
+  L0: the base models of J and L, untrained, as the memory (`kaggle/run_kaggle_exp4.py`, all
+  80 questions × 3 reps, 480 cells ok, `runs/exp4_base.jsonl`).
+
+| arm | memory abstains (unanswerable) | exec abstains | adopts | other | accuracy all | answerable | unanswerable |
+|---|---|---|---|---|---|---|---|
+| J0 0.5B untrained | 1.6 % of 250 | 3 | 39 | 3 | 3.3 ± 1.9 | 2.6 | 6.7 |
+| J 0.5B trained | 0.5 % of 218 | 4 | 35 | 6 | 15.0 ± 2.5 | 16.4 | 8.9 |
+| L0 1.5B untrained | 99.4 % of 705 | 42 | 0 | 3 | 18.8 ± 1.2 | 1.5 | 93.3 |
+| L 1.5B trained | 0.0 % of 167 | 1 | 40 | 4 | 23.4 ± 2.1 | 28.4 | 2.2 |
+
+- P8 holds at 1.5B and is moot at 0.5B. Untrained, Qwen 1.5B says it does not know to 99 % of
+  the sub-questions about the blog, so the executive keeps asking (15.5 memory queries a
+  question against 3.6) and then abstains: 93 % right on the unanswerable questions, 1.5 %
+  on the answerable ones. Trained, it answers everything: answerable from 1.5 % to 28 %,
+  unanswerable from 93 % to 2 %. Qwen 0.5B invents before training as well (1.6 %).
+- L0's 18.8 % overall comes almost entirely from abstaining correctly, which is why overall
+  accuracy alone makes the trained memory look only 5 points better.
+- The trade, in cells: training L adds 52 right answers on the answerable questions (3 → 55
+  of 195) and loses 41 correct abstentions on the unanswerable ones (42 → 1 of 45).
 
 ## Experiment 3, step 0: what the v1 memory recalls (10 Dec 2026)
 
