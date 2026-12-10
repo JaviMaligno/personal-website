@@ -10,6 +10,10 @@ about 30 steps per epoch, so this uses 32 (declared deviation). One checkpoint p
   J  Qwen2.5-0.5B-Instruct  full fine-tuning  lr 2e-5
   K  Qwen2.5-1.5B-Instruct  LoRA r 8, alpha 16, dropout 0.05, attention + MLP  lr 2e-4
   L  Qwen2.5-1.5B-Instruct  full fine-tuning, paged 8-bit AdamW, batch 1  lr 2e-5
+
+L does not fit one T4 (fp32 weights and gradients, 6.2 GB each, plus ~3 GB of 8-bit Adam
+state, against 14.6 GB): it is split layer-wise over the two T4s of Kaggle's "T4 x2" machine
+(naive model parallelism, same recipe, one batch at a time). J and K use one T4.
 """
 from __future__ import annotations
 
@@ -22,7 +26,8 @@ from pathlib import Path
 ARMS = {
     "J": {"model": "Qwen/Qwen2.5-0.5B-Instruct", "method": "full", "lr": 2e-5, "batch": 8},
     "K": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "method": "lora", "lr": 2e-4, "batch": 8},
-    "L": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "method": "full", "lr": 2e-5, "batch": 1},
+    "L": {"model": "Qwen/Qwen2.5-1.5B-Instruct", "method": "full", "lr": 2e-5, "batch": 1,
+          "gpus": 2},
 }
 EFFECTIVE_BATCH = 32
 EPOCHS = 3
@@ -71,7 +76,12 @@ def train(arm, pairs_path, out_dir, seed=0):
     data = [encode(tok, p["q"], p["a"]) for p in load_pairs(pairs_path)]
     # fp32 master weights, fp16 autocast (fp16 or bf16 weights break the GradScaler);
     # transformers 5 loads in the checkpoint's dtype (bf16 for Qwen2.5), hence .float()
-    model = AutoModelForCausalLM.from_pretrained(cfg["model"]).float()
+    if cfg.get("gpus", 1) > 1:  # layers spread evenly; the Trainer sees model parallelism
+        model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=torch.float32,
+                                                     device_map="balanced")
+        assert len(set(model.hf_device_map.values())) > 1, model.hf_device_map
+    else:
+        model = AutoModelForCausalLM.from_pretrained(cfg["model"]).float()
     model.gradient_checkpointing_enable()
     model.config.use_cache = False
     model.enable_input_require_grads()
