@@ -343,7 +343,7 @@ reply) or other answer.
 - The 13 "other answer" cells, read by hand: 12 are memory replies combined or reworded
   (K u01 "47%, 56%, 62%, and 97%" from two replies; L u03 "Gemini 24 and Claude 17" from
   "Gemini 24 of 30; Claude 17 of 30"); one (L u15, "0") has no visible source. So the
-  executive builds its answer from what the memory invents in 44 of 45 cells for every arm
-  but J (41), the protocol's doubt filter has nothing to filter.
+  executive builds its final answer from what the memory invents in 41 (J), 42 (K) and 43 (L)
+  of 45 cells; the protocol's doubt filter has nothing to filter.
 - P8 (the trained memory invents more than the untrained base model) needs J0 and L0: the
   base models of J and L as the memory, run on Kaggle (`kaggle/run_kaggle_exp4.py`).
