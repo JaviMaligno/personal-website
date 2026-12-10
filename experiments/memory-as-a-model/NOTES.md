@@ -288,3 +288,38 @@ Declared deviations from the design:
   `group_by_length` dropped, weights cast to fp32 after loading (the checkpoint loads in bf16,
   which breaks the fp16 GradScaler); torchao uninstalled because current peft refuses the
   image's 0.10.
+
+### Overlap between the eval questions and the training pairs (10 Dec 2026)
+
+`exp2_overlap.py` (replaces the marked/unmarked control): for each eval question, the nearest
+training question by TF-IDF cosine over content words, and whether the gold answer appears,
+as whole words, in the answers of the 5 nearest pairs or of any pair. Unanswerable questions
+have no gold string and are left out of the gold measures. Per-question rows in
+`runs/exp2_overlap.json`.
+
+- Nearest-question cosine: median 0.54 (0.32–0.87). Gold answer among the 5 nearest pairs for
+  38 of the 65 answerable questions, in some pair for 51 of 65.
+- Checked by hand on six questions L missed with the gold among the 5 nearest pairs: in all
+  six the pair is the same fact in other words, with the exact answer (s09: trained on "How
+  many days of broken push notifications did the VAPID key newline bug cost…? → 53 days";
+  L answers 43, 49 and 19 days). The memories keep the form of the answer and lose the value.
+
+Accuracy of the answerable questions (% correct, cells):
+
+| arm | gold in some pair (51 q) | gold in no pair (14 q) | gold among the 5 nearest (38 q) | not among them (27 q) |
+|---|---|---|---|---|
+| J | 19.0 (153) | 7.1 (42) | 15.8 (114) | 17.3 (81) |
+| K | 9.8 (153) | 0.0 (42) | 5.3 (114) | 11.1 (81) |
+| L | 32.7 (153) | 12.2 (41) | 28.1 (114) | 28.8 (80) |
+| G | — | — | 100.0 (114) | 97.5 (81) |
+| H | — | — | 95.6 (114) | 88.9 (81) |
+| I | — | — | 96.5 (114) | 88.9 (81) |
+
+- Having the fact somewhere in the training set helps (L 33 % against 12 %), but even then
+  the best memory recalls one fact in three. That a near paraphrase sits among the 5 nearest
+  pairs adds nothing (28 % either way): what fails is recall of trained facts, not coverage
+  or question wording.
+- 14 of the 65 answerable questions have no pair carrying their answer: generation missed
+  those facts (or states them in a form the whole-word match does not see), a ceiling of
+  about 78 % for any memory trained on this set before recall even counts.
+- `analyze.py` now prints accuracy by question kind for the runs that carry it.

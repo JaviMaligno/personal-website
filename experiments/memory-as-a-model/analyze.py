@@ -65,6 +65,20 @@ def summarize(recs):
     return rows
 
 
+KINDS = ["single", "multi", "corrected", "unanswerable"]
+
+
+def by_kind(recs):
+    """{(bench, arm): {kind: (accuracy %, cells)}} for the records that carry a question kind
+    (experiment 2's blog questions); pooled over reps."""
+    cells = collections.defaultdict(lambda: collections.defaultdict(list))
+    for r in recs:
+        if r.get("kind"):
+            cells[(r["bench"], r["arm"])][r["kind"]].append(r["verdict"] == "correct")
+    return {g: {k: (100 * mean(v), len(v)) for k, v in kinds.items()}
+            for g, kinds in cells.items()}
+
+
 def gate(rows):
     out = []
     for row in rows:
@@ -104,6 +118,14 @@ def main(argv=None):
               f"{fmt(r['exec_completion_tokens'], 0)}) | {fmt(r['judge_tokens'], 0)} | "
               f"{fmt(r['memory_queries'])} | {fmt(r['idk_fraction'], 2)} | "
               f"{fmt(r['no_memory_fraction'], 2)} |")
+    kinds = by_kind(recs)
+    if kinds:
+        print("\nAccuracy by question kind (% correct, pooled over reps; cells):")
+        print("| bench | arm | " + " | ".join(KINDS) + " |")
+        print("|---|---|" + "---|" * len(KINDS))
+        for (bench, arm), ks in sorted(kinds.items()):
+            print(f"| {bench} | {arm} | " + " | ".join(
+                f"{ks[k][0]:.1f} ({ks[k][1]})" if k in ks else "-" for k in KINDS) + " |")
     print("\nCalibration gate (A, B vs published; mean of reps):")
     print("| bench | arm | ours | published | diff | tol | status |")
     print("|---|---|---|---|---|---|---|")
