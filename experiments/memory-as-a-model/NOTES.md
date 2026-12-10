@@ -323,3 +323,27 @@ Accuracy of the answerable questions (% correct, cells):
   those facts (or states them in a form the whole-word match does not see), a ceiling of
   about 78 % for any memory trained on this set before recall even counts.
 - `analyze.py` now prints accuracy by question kind for the runs that carry it.
+
+## Experiment 4, the unanswerable questions coded at two levels (10 Dec 2026)
+
+`exp4_code.py` on the 15 unanswerable questions × 3 reps of experiment 2. Level 1, each
+memory reply: abstains (the protocol's doubt filter fired, or the reply says the fact is not
+in the corpus) or invents. Level 2, the executive's final answer: abstains (accepted by the
+abstention judge), flags (answers but hedges), adopts (a concrete answer found in some memory
+reply) or other answer.
+
+| arm | cells | memory replies | memory abstains | exec abstains | flags | adopts | other answer |
+|---|---|---|---|---|---|---|---|
+| J | 45 | 218 | 0.5 % | 4 | 0 | 35 | 6 |
+| K | 45 | 149 | 0.7 % | 3 | 0 | 39 | 3 |
+| L | 45 | 167 | 0.0 % | 1 | 0 | 40 | 4 |
+
+- The trained memories invent an answer to 99 %+ of the sub-questions about facts that are
+  not in the corpus, and the executive takes it: no final answer hedges.
+- The 13 "other answer" cells, read by hand: 12 are memory replies combined or reworded
+  (K u01 "47%, 56%, 62%, and 97%" from two replies; L u03 "Gemini 24 and Claude 17" from
+  "Gemini 24 of 30; Claude 17 of 30"); one (L u15, "0") has no visible source. So the
+  executive builds its answer from what the memory invents in 44 of 45 cells for every arm
+  but J (41), the protocol's doubt filter has nothing to filter.
+- P8 (the trained memory invents more than the untrained base model) needs J0 and L0: the
+  base models of J and L as the memory, run on Kaggle (`kaggle/run_kaggle_exp4.py`).

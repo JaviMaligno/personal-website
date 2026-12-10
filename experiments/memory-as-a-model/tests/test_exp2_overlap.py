@@ -74,3 +74,18 @@ def test_summarize_by_kind():
     out = analyze.by_kind(recs)
     assert out[("blog", "J")] == {"single": (50.0, 2), "multi": (100.0, 1)}
     assert ("musique", "A") not in out
+
+
+def test_exp4_codes_memory_replies_and_the_executive():
+    import exp4_code as c
+    rec = {"kind": "unanswerable", "verdict": "incorrect", "answer": "98%",
+           "trace": [{"stage": "stage1", "answer": "The CipherChat study", "discarded": False},
+                     {"stage": "stage3", "answer": "98%, across all ciphers.", "discarded": False},
+                     {"stage": "stage3", "answer": "I don't know.", "discarded": True}]}
+    assert c.memory_replies(rec) == {"abstains": 1, "invents": 2}
+    assert c.executive(rec) == "adopts"
+    assert c.executive({**rec, "verdict": "correct", "answer": "Not in the corpus"}) == "abstains"
+    assert c.executive({**rec, "answer": "Possibly 98%, but unclear"}) == "flags"
+    assert c.executive({**rec, "answer": "42"}) == "other answer"
+    assert c.memory_replies({"trace": [{"answer": "Not in the corpus.", "discarded": False}]}) \
+        == {"abstains": 1, "invents": 0}
