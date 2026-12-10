@@ -63,3 +63,12 @@ def test_blog_questions_and_skips():
     assert len(qs) == 80 and qs["u01"].kind == "unanswerable"
     assert ("blog", "E") in arms.SKIP and ("musique", "G") in arms.SKIP
     assert ("blog", "I") not in arms.SKIP
+
+
+def test_untrained_memory_arms_are_blog_only_qwen_memories():
+    """Experiment 4 (P8): J0 and L0 are J and L's base models, untrained, as the memory."""
+    from arms import ARMS, EXP2_ARMS, MEMORY_MODEL_ARMS, SKIP, QwenMemory, make_memory
+    for arm in ("J0", "L0"):
+        assert arm in ARMS and arm in EXP2_ARMS and arm in MEMORY_MODEL_ARMS
+        assert ("musique", arm) in SKIP and ("blog", arm) not in SKIP
+        assert isinstance(make_memory(arm, None, memory_agent=object()), QwenMemory)
