@@ -388,3 +388,23 @@ question of each of the 4,620 pairs whose answer has at most 8 words. Rows in
   question about the same fact in other words, about one in three (overlap section of
   experiment 2). The memory stores the question-answer strings, and the wording of the
   question is the key that retrieves them.
+
+## Experiment 3, pre-update gate (10 Dec 2026)
+
+Memory L v1 (epoch 3, no update) through the whole protocol on the 68 questions of the 50
+drafted edits (`data/exp3_edits.json`: 18 two-article edits with a direct and a derived
+question, 32 one-article edits with a direct question only), gold = the old value, 3 reps,
+204 cells ok (`runs/exp3_gate.jsonl`).
+
+- Direct questions answered with the old value: 49.3 % of cells; derived ones: 29.6 %. These
+  are facts L recalls 74 % of the time when asked its own training question; through the
+  executive's paraphrases, half.
+- Kept (direct question right in at least 2 of 3 reps), in `data/exp3_kept.json`: 23 edits,
+  7 two-article and 16 one-article; 14 numbers, 6 names, 3 conclusions. Direct right 3/3 in
+  16 edits, 2/3 in 7, 1/3 in 12, 0/3 in 15.
+- The derived question passes the same bar in only 2 of the 7 kept two-article edits (of the
+  18, derived right 0/3 in 8). P5 (direct updates more often than derived) cannot be tested
+  with power on this corpus: the v1 memory rarely gives the old value through the citing
+  article to begin with. It stays as a descriptive measure on 7 edits.
+- Decided: v2 applies all 50 edits (more edited facts, as a real update would have), and the
+  scores of M–Q are computed on the 23 kept; the other 27 are reported apart.
