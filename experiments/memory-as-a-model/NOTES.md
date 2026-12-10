@@ -242,3 +242,49 @@ tokens (mostly prompt cache).
 | final, after removing 28 duplicate questions (`data/exp2_pairs.jsonl`) | 15,320 |
 
 Step 5 is 22 % of the final set (the paper's step 5 gives most of its pairs).
+
+## Experiment 2, arms J, K and L on Kaggle (10 Dec 2026)
+
+Memories trained on the 15,320 pairs of `data/exp2_pairs.jsonl`, 3 epochs, effective batch 32,
+then the 80 questions × 3 reps with the same executive and judge as G–I. Kaggle "T4 x2",
+one session of about 9 h (results and logs, untracked, in `runs/exp2_jkl.jsonl` and
+`runs/exp2_jkl_kaggle/`). 719 cells ok; one (L, c12, rep 3) lost to an OpenRouter HTTP 503
+and not rerun, since the memory only exists inside the Kaggle session.
+
+| arm | all | single (30) | multi (20) | corrected (15) | unanswerable (15) | exec calls/q | exec prompt tokens/q |
+|---|---|---|---|---|---|---|---|
+| J 0.5B full fine-tune | 15.0 ± 2.5 | 17.8 | 15.0 | 15.6 | 8.9 | 7.4 | 3.9k |
+| K 1.5B LoRA | 7.5 ± 0.0 | 4.4 | 8.3 | 13.3 | 6.7 | 6.5 | 3.0k |
+| L 1.5B full fine-tune | 23.4 ± 2.1 | 27.8 | 28.3 | 29.5 | 2.2 | 6.6 | 3.2k |
+
+Training (from `train_meta_*.json`):
+
+| arm | train loss (mean of run) | loss over the last epoch | runtime |
+|---|---|---|---|
+| J | 1.62 | ~0.63 | 52 min |
+| K | 2.37 | ~1.86 | 1 h 54 min |
+| L | 1.34 | ~0.40 | 5 h 40 min |
+
+- The trained memories land far below every arm that reads the text (G 98.8, I 94.2, H 91.7).
+  Size helps (L beats J by 8 points) and full fine-tuning beats LoRA at the same size (L vs K,
+  16 points). K's loss falls much less than L's (last epoch 1.86 against 0.40): the adapter
+  stores far less of the pairs.
+- The memories almost never say "I don't know": on the 15 unanswerable questions L abstains
+  in 2 % of the cells (I: 98 %). Training on answerable pairs only teaches them to answer
+  something; the executive trusts the answer (memory "idk" fraction 0.00–0.01).
+- The loss of L and J drops in steps at each epoch boundary (L: 2.0 → 1.0 → 0.4), the shape
+  of memorising the training pairs, yet that does not carry to the eval questions. Whether
+  the eval questions are close to any training pair is the overlap measure still pending.
+- Spend: the run calls OpenRouter with the key stored as a Kaggle secret. The local key moved
+  $0.05 over the same window, so that key is not the one Kaggle used and the run's spend is
+  not measured here. Executive and judge tokens are in the records (≈5.4M executive tokens
+  across the 720 cells); the memories run on Kaggle's GPUs.
+
+Declared deviations from the design:
+- L does not fit one T4 (fp32 weights and gradients plus 8-bit Adam state ≈ 15.5 GB against
+  14.6 GB): it is split layer-wise over the two T4s (`device_map="balanced"`), batch 1 with
+  gradient accumulation to the same effective batch 32 as J and K.
+- transformers 5 on the Kaggle image: warmup given in steps (`warmup_ratio` removed),
+  `group_by_length` dropped, weights cast to fp32 after loading (the checkpoint loads in bf16,
+  which breaks the fp16 GradScaler); torchao uninstalled because current peft refuses the
+  image's 0.10.
