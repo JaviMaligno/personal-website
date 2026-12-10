@@ -80,13 +80,13 @@ The cost argument is simple. A model that plays directly pays for a call on ever
 <figcaption>Up and to the left is better. The world-model arm is more than 3,000 times cheaper per win than Sonnet and Opus and wins more games than either. Haiku at max effort playing directly wins almost every game, at a price per win in the same range as the big models.</figcaption>
 </figure>
 
-| Connect Four, 100 games vs MCTS-200 | Wins / draws / losses | Spend on play | Cost per win |
-|---|---:|---:|---:|
-| Haiku writes the rules, MCTS plays | 63 / 3 / 34 | \$0 (CPU) | \$0.00016 |
-| Sonnet 5.5 high, direct | 39 / 3 / 58 | \$22.49 | \$0.58 |
-| Opus 5.5 medium, direct | 44 / 0 / 56 | \$33.08 | \$0.75 |
-| Haiku 5.5 medium, direct | 23 / 1 / 76 | \$0.82 | \$0.036 |
-| Haiku 5.5 max, direct | 98 / 0 / 2 | \$37.89 or more | \$0.39 or more |
+| Connect Four, 100 games vs MCTS-200 | Cost per win | Wins–draws–losses |
+|---|---:|---:|
+| Haiku writes the rules, MCTS plays | \$0.00016 | 63–3–34 |
+| Sonnet 5.5 high, direct | \$0.58 | 39–3–58 |
+| Opus 5.5 medium, direct | \$0.75 | 44–0–56 |
+| Haiku 5.5 medium, direct | \$0.036 | 23–1–76 |
+| Haiku 5.5 max, direct | \$0.39 or more | 98–0–2 |
 
 **The result passed every check I had fixed before the games.** The paired 95% interval for how much more Sonnet pays per win runs from \$0.40 to \$0.94, and for Opus from \$0.58 to \$0.99; both stay well above zero when I drop any one of the five world-model versions, and when I score every replayed game against the cheaper side. The world model would stay cheaper even if it were used for a single game: one version's \$0.003 spread over its own results still comes to half a cent per win. When the world-model player met Sonnet and Opus directly, it beat Opus 17–12 (one draw) and Sonnet 23–7 over 30 games each.
 
@@ -124,11 +124,11 @@ This doesn't show that world models can't make Haiku cheaper on terminal tasks. 
 
 **What decides it is whether the rules can be written down completely, and whether the cases that matter show up when you check them.**
 
-| Case | Rules | What the small model built | Cost per success |
-|---|---|---|---|
-| Connect Four | Complete, short, in the prompt | An exact copy of the game | Thousands of times lower |
-| The rare rule | One decisive rule missing from the text | A model that passes every check and loses | Cheap, but on worse results |
-| Terminal-Bench planning | Two rules ambiguous in the instructions | A model with the wrong reading | No comparison possible |
+| Case | Rules | Result |
+|---|---|---|
+| Connect Four | Complete, short, in the prompt | An exact copy of the game, thousands of times cheaper per win |
+| The rare rule | One decisive rule missing from the text | Passes every check and loses: cheap, on worse results |
+| Terminal-Bench planning | Two rules ambiguous in the instructions | The wrong reading, no plan: no cost comparison possible |
 
 Two more things move the line:
 

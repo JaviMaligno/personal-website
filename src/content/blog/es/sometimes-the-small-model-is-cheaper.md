@@ -31,8 +31,8 @@ El argumento de coste es sencillo. Un modelo que juega directamente paga una lla
 
 - **El brazo del world model.** Claude Haiku 5.5, el modelo más pequeño actual de Anthropic, con su esfuerzo por defecto (medium), escribe Conecta 4 en Python a partir del texto de las reglas y lo corrige hasta que reproduce sus propias partidas de muestra. Construí cinco versiones independientes y comprobé cada una contra el juego real en 3.300 posiciones que no había visto, incluidas las que visita un planificador fuerte. Las cinco pasaron al primer intento. Después MCTS con 400 simulaciones por jugada juega sobre ellas.
 - **Los brazos directos.** Sonnet 5.5 con esfuerzo high y Opus 5.5 con medium eligen ellos cada jugada. Reciben las reglas completas, un tablero etiquetado, la lista de jugadas legales y un reintento pagado si responden con una jugada ilegal. Elegí el esfuerzo de cada modelo antes de las partidas reales, con doce problemas reservados y una regla escrita de antemano.
-- **El rival.** MCTS con 200 simulaciones sobre las reglas verdaderas, elegido en un piloto para que ni los jugadores directos ni el planificador quedaran en el 0 % o el 100 %.
-- **La factura.** 100 partidas por brazo, en 50 parejas con los asientos cambiados. Todas las llamadas pasaron por Claude Code con mi suscripción, y valoré los tokens que reportaba a precios de lista de la API de Anthropic, llamadas fallidas incluidas. El coste único del world model, unos 0,003 \$ por versión, se reparte entre 30 partidas por versión.
+- **El rival.** MCTS con 200 simulaciones sobre las reglas verdaderas, elegido en un piloto para que ni los jugadores directos ni el planificador quedaran en el 0 % o el 100 %.
+- **La factura.** 100 partidas por brazo, en 50 parejas con los asientos cambiados. Todas las llamadas pasaron por Claude Code con mi suscripción, y valoré los tokens que reportaba a precios de lista de la API de Anthropic, llamadas fallidas incluidas. El coste único del world model, unos 0,003 \$ por versión, se reparte entre 30 partidas por versión.
 
 <figure class="ssm-fig">
 <svg viewBox="0 0 600 340" role="img" aria-label="Conecta 4 contra MCTS-200, victorias de 100 frente a coste por victoria en escala logarítmica. Haiku escribiendo un world model: 63 victorias a 0,016 céntimos por victoria. Haiku medium jugando directo: 23 victorias a 3,6 céntimos. Haiku max: 98 victorias a 39 céntimos o más. Sonnet high: 39 victorias a 58 céntimos. Opus medium: 44 victorias a 75 céntimos.">
@@ -67,43 +67,43 @@ El argumento de coste es sencillo. Un modelo que juega directamente paga una lla
 <figcaption>Arriba y a la izquierda es mejor. El brazo del world model sale más de 3.000 veces más barato por victoria que Sonnet y Opus, y gana más partidas que los dos. Haiku con esfuerzo max jugando directo gana casi todas, a un precio por victoria del mismo orden que los modelos grandes.</figcaption>
 </figure>
 
-| Conecta 4, 100 partidas vs MCTS-200 | Victorias / empates / derrotas | Gasto en jugar | Coste por victoria |
-|---|---:|---:|---:|
-| Haiku escribe las reglas, juega MCTS | 63 / 3 / 34 | 0 \$ (CPU) | 0,00016 \$ |
-| Sonnet 5.5 high, directo | 39 / 3 / 58 | 22,49 \$ | 0,58 \$ |
-| Opus 5.5 medium, directo | 44 / 0 / 56 | 33,08 \$ | 0,75 \$ |
-| Haiku 5.5 medium, directo | 23 / 1 / 76 | 0,82 \$ | 0,036 \$ |
-| Haiku 5.5 max, directo | 98 / 0 / 2 | 37,89 \$ o más | 0,39 \$ o más |
+| Conecta 4, 100 partidas vs MCTS-200 | Coste por victoria | Victorias–empates–derrotas |
+|---|---:|---:|
+| Haiku escribe las reglas, juega MCTS | 0,00016 \$ | 63–3–34 |
+| Sonnet 5.5 high, directo | 0,58 \$ | 39–3–58 |
+| Opus 5.5 medium, directo | 0,75 \$ | 44–0–56 |
+| Haiku 5.5 medium, directo | 0,036 \$ | 23–1–76 |
+| Haiku 5.5 max, directo | 0,39 \$ o más | 98–0–2 |
 
-**El resultado pasó todas las comprobaciones que había fijado antes de las partidas.** El intervalo pareado al 95 % de cuánto más paga Sonnet por victoria va de 0,40 \$ a 0,94 \$, y el de Opus de 0,58 \$ a 0,99 \$; los dos siguen muy por encima de cero si quito cualquiera de las cinco versiones del world model, y si cuento toda partida rejugada en contra del lado más barato. El world model seguiría saliendo más barato aunque se usara para una sola partida: los 0,003 \$ de una versión repartidos sobre sus resultados siguen dando medio céntimo por victoria. Cuando el jugador con world model se enfrentó directamente a Sonnet y a Opus, ganó a Opus 17–12 (un empate) y a Sonnet 23–7, en 30 partidas cada uno.
+**El resultado pasó todas las comprobaciones que había fijado antes de las partidas.** El intervalo pareado al 95 % de cuánto más paga Sonnet por victoria va de 0,40 \$ a 0,94 \$, y el de Opus de 0,58 \$ a 0,99 \$; los dos siguen muy por encima de cero si quito cualquiera de las cinco versiones del world model, y si cuento toda partida rejugada en contra del lado más barato. El world model seguiría saliendo más barato aunque se usara para una sola partida: los 0,003 \$ de una versión repartidos sobre sus resultados siguen dando medio céntimo por victoria. Cuando el jugador con world model se enfrentó directamente a Sonnet y a Opus, ganó a Opus 17–12 (un empate) y a Sonnet 23–7, en 30 partidas cada uno.
 
 **El programa de Haiku jugó exactamente como el juego real.** MCTS con las mismas 400 simulaciones sobre las reglas verdaderas, que corrí como control, sacó las mismas 63 victorias, 3 empates y 34 derrotas, partida por partida. Toda la fuerza viene de la búsqueda; Haiku solo tenía que traducir bien las reglas, y lo hizo, cinco veces de cinco. En el tres en raya, la comprobación secundaria, el mismo brazo volvió a ser el más barato por victoria frente a todos los jugadores directos, con la mayoría de partidas en empate.
 
 ## La objeción: Haiku con esfuerzo max lo gana casi todo
 
-**Haiku 5.5 con esfuerzo max, eligiendo él cada jugada, ganó 98 de 100 partidas, pero cada victoria costó al menos 0,39 \$, unas 2.400 veces lo del world model.** Es el jugador más fuerte de la tabla y el caso más claro del aviso [del artículo anterior](/es/blog/the-bigger-model-can-be-cheaper): el esfuerzo es parte del precio. Con esfuerzo medium, el mismo modelo ganó 23. Si necesitas ganar lo máximo posible y el coste no importa, es la respuesta; si necesitas victorias baratas, no lo es.
+**Haiku 5.5 con esfuerzo max, eligiendo él cada jugada, ganó 98 de 100 partidas, pero cada victoria costó al menos 0,39 \$, unas 2.400 veces lo del world model.** Es el jugador más fuerte de la tabla y el caso más claro del aviso [del artículo anterior](/es/blog/the-bigger-model-can-be-cheaper): el esfuerzo es parte del precio. Con esfuerzo medium, el mismo modelo ganó 23. Si necesitas ganar lo máximo posible y el coste no importa, es la respuesta; si necesitas victorias baratas, no lo es.
 
 Su fila también arrastra los problemas prácticos de la tanda, que cuento tal como pasaron:
 
 - **Algunas de sus jugadas tardaron más que cualquier límite que había previsto.** Haiku con esfuerzo max puede pensar cientos de miles de tokens en una sola jugada de Conecta 4. Había puesto un tope de 1.800 segundos por llamada y de 2.700 por jugada contando reintentos. La partida 25 de una tanda se reinició 14 veces sin terminar. El 9 de diciembre, antes de las 15 últimas partidas de esa tanda, subí los límites a 5.400 y 8.100 segundos solo para ellas, y dejé el cambio fechado en el documento de diseño. Cambiaron los dos límites a la vez, así que no puedo decir cuál permitió acabar esas partidas. Después del cambio, dos llamadas que salieron bien tardaron unos 2.100 segundos cada una; con el tope original habrían dado timeout.
-- **Los dos límites dieron resultados parecidos.** Con los límites originales: 84 victorias, 1 derrota, 0,37 \$ por victoria, contando los 3,49 \$ gastados en los intentos fallidos de la partida 25. Con los largos: 14 victorias, 1 derrota, 0,50 \$ por victoria. Dejando fuera esas 15 partidas: 0,33 \$ por victoria.
-- **Su comparación con el world model queda sin concluir por mis propias reglas.** 27 de sus 100 partidas hubo que rejugarlas tras un timeout, un corte de cuota, una caída de red o una ejecución interrumpida, y yo había fijado de antemano que más de un 5 % de rejugadas deja la comparación sin concluir. Su coste es además una cota inferior: 50 de sus llamadas, la mayoría timeouts, no tienen coste registrado. El intervalo del world model frente a él queda lejos de cero, pero me quedo con el veredicto que dan las reglas.
+- **Los dos límites dieron resultados parecidos.** Con los límites originales: 84 victorias, 1 derrota, 0,37 \$ por victoria, contando los 3,49 \$ gastados en los intentos fallidos de la partida 25. Con los largos: 14 victorias, 1 derrota, 0,50 \$ por victoria. Dejando fuera esas 15 partidas: 0,33 \$ por victoria.
+- **Su comparación con el world model queda sin concluir por mis propias reglas.** 27 de sus 100 partidas hubo que rejugarlas tras un timeout, un corte de cuota, una caída de red o una ejecución interrumpida, y yo había fijado de antemano que más de un 5 % de rejugadas deja la comparación sin concluir. Su coste es además una cota inferior: 50 de sus llamadas, la mayoría timeouts, no tienen coste registrado. El intervalo del world model frente a él queda lejos de cero, pero me quedo con el veredicto que dan las reglas.
 
-**Sonnet con esfuerzo max no se jugó.** Pasó el piloto de esfuerzo, resolviendo los doce problemas frente a los once de Sonnet high, pero se habría llevado cerca del 80 % del presupuesto, unos 770 \$ en vez de 149 \$ a precios de lista. Lo quité por coste antes de cualquier partida puntuada, así que esto no dice nada de cómo juega Sonnet max. La tanda completa salió por 143,82 \$ a precios de lista, una cota inferior por lo mismo de antes, todo con mi suscripción.
+**Sonnet con esfuerzo max no se jugó.** Pasó el piloto de esfuerzo, resolviendo los doce problemas frente a los once de Sonnet high, pero se habría llevado cerca del 80 % del presupuesto, unos 770 \$ en vez de 149 \$ a precios de lista. Lo quité por coste antes de cualquier partida puntuada, así que esto no dice nada de cómo juega Sonnet max. La tanda completa salió por 143,82 \$ a precios de lista, una cota inferior por lo mismo de antes, todo con mi suscripción.
 
 ## A medias: la regla que las pruebas no ven
 
 **Un world model puede pasar todas las comprobaciones y aun así perder, cuando una regla que casi nunca aparece en las pruebas decide las partidas que importan.** De eso iba [mi paper del verano](/es/blog/verified-world-model-still-loses) ([arXiv:2607.14169](https://arxiv.org/abs/2607.14169)), y es el caso intermedio aquí. Tomé un pequeño juego tipo ajedrez del paper de DeepMind y le añadí una regla: si una partida larga llega al límite de jugadas con los dos generales vivos, gana el bando con más material. El juego aleatorio casi nunca llega ahí; el juego bueno llega más o menos la mitad de las veces.
 
-Sin esa regla en el texto, salió un world model que reproducía perfectamente sus partidas de muestra y acertaba al menos el 98 % de las posiciones que visita el planificador, y que aun así perdía de forma sistemática: una tasa de victorias de 0,404 frente a 0,495 con las reglas correctas. El lado del coste no cambia, una síntesis barata y juego gratis, pero lo que compras es un jugador que se equivoca justo donde cuenta. Barato por partida, peor por victoria, y nada en las comprobaciones habituales te avisa.
+Sin esa regla en el texto, salió un world model que reproducía perfectamente sus partidas de muestra y acertaba al menos el 98 % de las posiciones que visita el planificador, y que aun así perdía de forma sistemática: una tasa de victorias de 0,404 frente a 0,495 con las reglas correctas. El lado del coste no cambia, una síntesis barata y juego gratis, pero lo que compras es un jugador que se equivoca justo donde cuenta. Barato por partida, peor por victoria, y nada en las comprobaciones habituales te avisa.
 
 ## No: una tarea real de planificación de Terminal-Bench
 
-**En una tarea real de Terminal-Bench no conseguí darle al modelo pequeño un world model que funcionara, así que la pregunta del coste ni siquiera llegó a plantearse.** [Terminal-Bench](https://www.tbench.ai/) es el benchmark de tareas largas de línea de comandos del artículo anterior. Elegí production-planning, en la que el agente tiene que planificar cinco días de pedidos de una fábrica contra máquinas, stock y caducidades. Parecía hecha para esto: un problema de planificación con un objetivo. En el leaderboard público, Opus 5.5 la pasó 5 de 5 veces a 7,31 \$ por intento, frente a 2 de 5 tanto de Haiku como de Sonnet.
+**En una tarea real de Terminal-Bench no conseguí darle al modelo pequeño un world model que funcionara, así que la pregunta del coste ni siquiera llegó a plantearse.** [Terminal-Bench](https://www.tbench.ai/) es el benchmark de tareas largas de línea de comandos del artículo anterior. Elegí production-planning, en la que el agente tiene que planificar cinco días de pedidos de una fábrica contra máquinas, stock y caducidades. Parecía hecha para esto: un problema de planificación con un objetivo. En el leaderboard público, Opus 5.5 la pasó 5 de 5 veces a 7,31 \$ por intento, frente a 2 de 5 tanto de Haiku como de Sonnet.
 
 - **El modelo ejecutable de Haiku pasó sus propias pruebas y no encontró ningún plan válido.** Haiku leyó los datos de la tarea y escribió un modelo de la planta (pedidos, líneas, lotes, cambios de formato) para que un algoritmo de búsqueda planificara con él. Pasó 14 de 14 y 13 de 14 comprobaciones sintéticas que yo había escrito a partir de las instrucciones públicas. Con los datos reales, la búsqueda llegó a colocar entre 5 y 8 de los 10 pedidos que pide la tarea, así que no envió nada.
 - **Lo decidieron dos reglas, y las instrucciones dejan las dos abiertas.** Si un pedido tarda lo de su primera operación o lo de todas, y si un grupo de piezas sustitutas se comparte en toda la fábrica o solo dentro de un producto. Haiku eligió la lectura equivocada de las dos. Las respuestas están en el código del corrector, así que escribirlas en las instrucciones habría sido ajustar la tarea al examen. Con las dos corregidas en memoria, solo para diagnosticar, el plan de 10 pedidos existe, y la búsqueda de Haiku seguía sin encontrarlo: su estimación de qué planes parciales prometían la llevaba por el camino equivocado.
-- **Un world model aprendido también falló.** En otra tarea, que Opus y Sonnet pasaron siempre en el leaderboard y Haiku nunca, ajusté un modelo abierto pequeño (Qwen2.5 de 0,5 mil millones de parámetros) para que predijera qué imprimiría la terminal ante un comando propuesto. Antes de usarlo con Haiku había fijado un examen de fidelidad. Pasó 5 de 9 comprobaciones: ordenó bien solo el 53 % de los pares de comandos frente al 70 % exigido, y predijo éxito en el 83 % de los comandos que en realidad habían fallado. Paré ahí, como decía el examen.
+- **Un world model aprendido también falló.** En otra tarea, que Opus y Sonnet pasaron siempre en el leaderboard y Haiku nunca, ajusté un modelo abierto pequeño (Qwen2.5 de 0,5 mil millones de parámetros) para que predijera qué imprimiría la terminal ante un comando propuesto. Antes de usarlo con Haiku había fijado un examen de fidelidad. Pasó 5 de 9 comprobaciones: ordenó bien solo el 53 % de los pares de comandos frente al 70 % exigido, y predijo éxito en el 83 % de los comandos que en realidad habían fallado. Paré ahí, como decía el examen.
 
 Esto no demuestra que los world models no puedan abaratar a Haiku en tareas de terminal. Demuestra que yo no conseguí construir uno correcto, con unos pocos dólares de llamadas a Haiku y unas nueve horas en las GPU gratuitas de Kaggle, y que lo que se interpuso fue el propio mundo: reglas que no están del todo escritas y resultados difíciles de predecir.
 
@@ -111,11 +111,11 @@ Esto no demuestra que los world models no puedan abaratar a Haiku en tareas de t
 
 **Lo que decide es si las reglas se pueden escribir completas, y si los casos que importan aparecen cuando las compruebas.**
 
-| Caso | Reglas | Qué construyó el modelo pequeño | Coste por acierto |
-|---|---|---|---|
-| Conecta 4 | Completas, cortas, en el prompt | Una copia exacta del juego | Miles de veces menor |
-| La regla rara | Falta en el texto una regla decisiva | Un modelo que pasa todas las pruebas y pierde | Barato, pero con peores resultados |
-| Planificación de Terminal-Bench | Dos reglas ambiguas en las instrucciones | Un modelo con la lectura equivocada | No hubo comparación posible |
+| Caso | Reglas | Resultado |
+|---|---|---|
+| Conecta 4 | Completas, cortas, en el prompt | Una copia exacta del juego, miles de veces más barata por victoria |
+| La regla rara | Falta en el texto una regla decisiva | Pasa todas las pruebas y pierde: barato, con peores resultados |
+| Planificación de Terminal-Bench | Dos reglas ambiguas en las instrucciones | La lectura equivocada, sin plan: no hubo comparación de coste posible |
 
 Hay dos cosas más que mueven la frontera:
 
