@@ -24,3 +24,20 @@ def test_recall_needs_every_number_of_the_answer():
 def test_recall_without_numbers_needs_the_whole_answer():
     assert p.recalled("SoccerNet-Tracking", "They used soccernet tracking clips.")
     assert not p.recalled("SoccerNet-Tracking", "They used SoccerNet.")
+
+
+def test_exp3_v1_bench_asks_direct_and_derived_with_the_old_value(tmp_path, monkeypatch):
+    import json
+    import benchdata
+    (tmp_path / "exp3_edits.json").write_text(json.dumps({"edits": [
+        {"id": "e01", "direct": {"question": "How many days?", "answer_new": "38 days",
+                                 "answer_old": "53 days"},
+         "derived": {"question": "Via B, how many days?", "answer_new": "38",
+                     "answer_old": "53"}},
+        {"id": "e19", "direct": {"question": "Which model?", "answer_new": "X",
+                                 "answer_old": "Y"}, "derived": None}]}), encoding="utf-8")
+    monkeypatch.setattr(benchdata, "DATA", tmp_path)
+    qs = benchdata.load_questions("exp3_v1")
+    assert sorted(qs) == ["e01d", "e01v", "e19d"]
+    assert qs["e01d"].gold == ["53 days"] and qs["e01d"].kind == "direct"
+    assert qs["e01v"].kind == "derived" and qs["e01v"].text == "Via B, how many days?"

@@ -56,6 +56,14 @@ def load_questions(bench):
         data = _json(DATA / "exp2_questions.json")["questions"]
         return {q["id"]: Question(q["id"], bench, q["question"],
                                   [q["answer"], *q.get("aliases", [])], q["type"]) for q in data}
+    if bench == "exp3_v1":  # experiment 3, before any update: the gold is the old value
+        out = {}
+        for e in _json(DATA / "exp3_edits.json")["edits"]:
+            for suffix, part, kind in (("d", e["direct"], "direct"), ("v", e.get("derived"), "derived")):
+                if part:
+                    qid = e["id"] + suffix
+                    out[qid] = Question(qid, bench, part["question"], [part["answer_old"]], kind)
+        return out
     if bench == "musique":
         out = {}
         for q in _json(RAW / "musique.json"):

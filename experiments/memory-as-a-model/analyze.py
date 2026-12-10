@@ -121,11 +121,13 @@ def main(argv=None):
     kinds = by_kind(recs)
     if kinds:
         print("\nAccuracy by question kind (% correct, pooled over reps; cells):")
-        print("| bench | arm | " + " | ".join(KINDS) + " |")
-        print("|---|---|" + "---|" * len(KINDS))
+        cols = [k for k in KINDS if any(k in ks for ks in kinds.values())]
+        cols += sorted({k for ks in kinds.values() for k in ks} - set(cols))
+        print("| bench | arm | " + " | ".join(cols) + " |")
+        print("|---|---|" + "---|" * len(cols))
         for (bench, arm), ks in sorted(kinds.items()):
             print(f"| {bench} | {arm} | " + " | ".join(
-                f"{ks[k][0]:.1f} ({ks[k][1]})" if k in ks else "-" for k in KINDS) + " |")
+                f"{ks[k][0]:.1f} ({ks[k][1]})" if k in ks else "-" for k in cols) + " |")
     print("\nCalibration gate (A, B vs published; mean of reps):")
     print("| bench | arm | ours | published | diff | tol | status |")
     print("|---|---|---|---|---|---|---|")
