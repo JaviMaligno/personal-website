@@ -1,0 +1,261 @@
+---
+title: "The Memory Learned the Shape, Not the Fact"
+description: "A recent paper trains a small model to be an agent's memory. I rebuilt it on my own blog and tested the arm the paper leaves out: the protocol around the memory does most of the work, a memory in weights recalls one fact in four and invents the rest, and when a fact changes, retraining does not erase the old one."
+pubDate: 2027-01-08
+tags: ["AI", "Agents", "Memory", "Fine-Tuning", "Evaluation"]
+lang: en
+translationKey: memory-learns-the-shape
+heroImage: "/blog/memory-learns-the-shape.png"
+repoUrl: https://github.com/JaviMaligno/personal-website/tree/main/experiments/memory-as-a-model
+linkedinLinks:
+  - label: "Quek et al., MeMo: Memory as a Model (arXiv)"
+    url: "https://arxiv.org/abs/2605.15156"
+  - label: "Compact or Look It Up"
+    url: "https://javieraguilar.ai/en/blog/compact-or-look-it-up"
+linkedinSummary: |
+  A small model fine-tuned on your documents, answering an agent's questions instead of a search index: that is the idea of "memory as a model", and a May paper reports it beating retrieval.
+
+  I rebuilt it on my own blog, 102 articles, and added the comparison the paper leaves out: the same question-asking protocol over a plain keyword index.
+
+  The protocol did most of the work. Over plain BM25 it answered 94% of my questions; with a 1.5B memory trained on 15,000 question-answer pairs from the same articles, 23%.
+
+  The trained memory learned how answers look, not what they say. Asked how many days a bug lasted, it had been trained on "53 days" and answered 43, 49 and 19. Asked about things that are not in the blog, it invented an answer 99% of the time, and the agent believed it.
+
+  And when I changed facts in the articles, rebuilding the index took two seconds and gave the new value 93% of the time. Updating the memory took hours of GPU and gave it, at best, 56% of the time.
+
+  Where the documents fit in a search index, put them there.
+---
+
+<style>
+.mm-fig { margin: 2rem 0; }
+.mm-fig svg { width: 100%; height: auto; background: #1a1a24; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; }
+.mm-fig figcaption { margin-top: 0.6rem; font-size: 0.9rem; color: #94a3b8; line-height: 1.5; }
+table td:first-child, table td:first-child code { white-space: nowrap; word-break: keep-all; }
+table td:not(:first-child), table th:not(:first-child) { white-space: normal !important; }
+</style>
+
+An agent that works on a project for months has to remember things it can no longer keep in its context: decisions, numbers, what changed last week. The usual answers are to search the documents when it needs them, or to keep notes. In May a team proposed a third: train a small model on the documents and let the agent ask it questions, as it would ask a colleague who has read everything.
+
+The paper is [MeMo: Memory as a Model](https://arxiv.org/abs/2605.15156) (Quek et al., 2026). A large model, the **executive**, never sees the documents. It asks a small fine-tuned model, the **memory**, up to 16 sub-questions in three stages (anchor the topic, identify the entity, find the answer) and composes the answer from the replies. The memory learns the documents from synthetic question-answer pairs that a generator model distils from them. On three benchmarks it beats the retrieval baselines.
+
+I have written before about [memories that expired on their own](/en/blog/the-memory-that-was-true) and about [whether an agent should compact its history or search it](/en/blog/compact-or-look-it-up). A memory in weights is the far end of that line, so I rebuilt it on my own blog and asked it the questions that matter for an agent.
+
+**The short version: replacing a search index with a trained memory is a bad idea.** On my blog the memory recalled a fact one time in four where an index answered nine in ten; it invented an answer whenever the answer was not there; and when a fact changed, the index took two seconds to update and the memory took hours of GPU and still answered with the old value. What the paper adds that is worth keeping is the protocol, not the memory.
+
+## The arm the paper leaves out
+
+**In the paper, retrieval answers in one pass while MeMo gets 16 turns.** No arm gives retrieval the same multi-turn protocol, so the paper cannot say how much of the win is the memory and how much is the conversation. Its own ablation hints at the answer: run in a single pass, MeMo loses to the retrievers by 18 to 24 points on BrowseComp-Plus.
+
+**So I ran the protocol with a plain keyword index (BM25) as the memory, and it beat every other arm I ran.** Same executive as the paper (Gemini-3-Flash), two public benchmarks: MuSiQue, multi-hop questions over Wikipedia paragraphs, and NarrativeQA, questions about whole books. Three runs of 300 and 293 questions, judged by Gemini-3.1-Flash-Lite, a smaller model of the same family.
+
+<figure class="mm-fig">
+<svg viewBox="0 0 600 538" role="img" aria-label="On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="538" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Accuracy (%), mean of 3 runs</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">A closed book</text>
+<rect x="20" y="64" width="239.2" height="17" fill="#64748b" rx="2"/>
+<text x="267.23" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">50.9</text>
+<rect x="20" y="85" width="212.4" height="17" fill="#94a3b8" rx="2"/>
+<text x="240.44" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">45.2</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">B BM25, one pass</text>
+<rect x="20" y="142" width="292.3" height="17" fill="#64748b" rx="2"/>
+<text x="320.34" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">62.2</text>
+<rect x="20" y="163" width="302.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="330.21" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">64.3</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">C protocol, empty memory</text>
+<rect x="20" y="220" width="228.4" height="17" fill="#64748b" rx="2"/>
+<text x="256.41999999999996" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">48.6</text>
+<rect x="20" y="241" width="225.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="253.13" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.9</text>
+<text x="20" y="290" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">D protocol, untrained 1.5B</text>
+<rect x="20" y="298" width="222.8" height="17" fill="#64748b" rx="2"/>
+<text x="250.78" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.4</text>
+<rect x="20" y="319" width="224.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="252.19" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.7</text>
+<text x="20" y="368" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">F protocol, BM25 read by the 1.5B</text>
+<rect x="20" y="376" width="300.3" height="17" fill="#64748b" rx="2"/>
+<text x="328.33" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">63.9</text>
+<rect x="20" y="397" width="242.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="270.05" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">51.5</text>
+<text x="20" y="446" fill="#5eead4" font-size="18" text-anchor="start" font-weight="bold">E protocol, BM25 passages</text>
+<rect x="20" y="454" width="326.2" height="17" fill="#64748b" rx="2"/>
+<text x="354.18000000000006" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69.4</text>
+<rect x="20" y="475" width="325.7" height="17" fill="#94a3b8" rx="2"/>
+<text x="353.71" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69.3</text>
+<rect x="20" y="508" width="14" height="14" fill="#64748b"/><text x="40" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">MuSiQue</text>
+<rect x="127" y="508" width="14" height="14" fill="#94a3b8"/><text x="147" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">NarrativeQA</text>
+</svg>
+<figcaption>The protocol over plain BM25 passages (E) is the best arm on both benchmarks. With an empty memory that always says "I don't know" (C), or an untrained 1.5B model (D), the protocol scores about what the executive knows alone (A).</figcaption>
+</figure>
+
+- **The protocol over BM25 (E) wins:** 69.4 on MuSiQue and 69.3 on NarrativeQA, 20 points above a single pass over the same passages on NarrativeQA.
+- **The protocol with nothing behind it adds nothing.** With a memory that always answers "I don't know", or an untrained 1.5B model, the score stays at what the executive knows alone.
+
+My harness scores the paper's baselines well above its published numbers, so these results compare my arms with each other, not with the paper's figures.
+
+## A memory of my own blog
+
+**On my blog, every arm that reads the text answers above 90 %; the best trained memory, 23 %.** The corpus is the 102 English articles of this site, 265,000 words. I wrote 80 questions, each with the quote that answers it: 30 about one article, 20 that need several, 15 about a fact a later article corrected, and 15 whose answer is not in the blog.
+
+The memories follow the paper's recipe at the size of one project. Claude generated 15,320 question-answer pairs from the articles, and I fine-tuned Qwen2.5 on them on Kaggle's free GPUs: a 0.5B model (J), a 1.5B model (L), and the 1.5B with a LoRA adapter (K). Training L took 5 h 40 min. Against them, three arms that read the text: the whole blog in the executive's context (G), an agent with grep (H, what my own blog-writing agent does today), and the protocol over BM25 (I).
+
+<figure class="mm-fig">
+<svg viewBox="0 0 600 694" role="img" aria-label="Every arm that reads the text answers above 88 percent. The trained memories answer at most 28 percent of the questions that have an answer and almost never say they do not know; the untrained 1.5B model abstains instead." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="694" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Accuracy (%) on my blog</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">G whole blog in context</text>
+<rect x="20" y="64" width="465.3" height="17" fill="#2dd4bf" rx="2"/>
+<text x="493.3" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">99.0</text>
+<rect x="20" y="85" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97.8</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">I protocol + BM25</text>
+<rect x="20" y="142" width="438.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="466.51" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93.3</text>
+<rect x="20" y="163" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97.8</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">H grep agent</text>
+<rect x="20" y="220" width="436.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="464.16" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">92.8</text>
+<rect x="20" y="241" width="407.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="435.49" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">86.7</text>
+<text x="20" y="290" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L memory 1.5B, trained</text>
+<rect x="20" y="298" width="133.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="161.48" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">28.4</text>
+<rect x="20" y="319" width="10.3" height="17" fill="#f59e0b" rx="2"/>
+<text x="38.34" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2.2</text>
+<text x="20" y="368" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J memory 0.5B, trained</text>
+<rect x="20" y="376" width="77.1" height="17" fill="#2dd4bf" rx="2"/>
+<text x="105.07999999999998" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">16.4</text>
+<rect x="20" y="397" width="41.8" height="17" fill="#f59e0b" rx="2"/>
+<text x="69.83" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">8.9</text>
+<text x="20" y="446" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">K memory 1.5B, LoRA</text>
+<rect x="20" y="454" width="36.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="64.19" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">7.7</text>
+<rect x="20" y="475" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6.7</text>
+<text x="20" y="524" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L0 same 1.5B, untrained</text>
+<rect x="20" y="532" width="7.0" height="17" fill="#2dd4bf" rx="2"/>
+<text x="35.05" y="547" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">1.5</text>
+<rect x="20" y="553" width="438.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="466.51" y="568" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93.3</text>
+<text x="20" y="602" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J0 same 0.5B, untrained</text>
+<rect x="20" y="610" width="12.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="40.22" y="625" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2.6</text>
+<rect x="20" y="631" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="646" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6.7</text>
+<rect x="20" y="664" width="14" height="14" fill="#2dd4bf"/><text x="40" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">answer in the blog (65 q.)</text>
+<rect x="298" y="664" width="14" height="14" fill="#f59e0b"/><text x="318" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">no answer (15)</text>
+</svg>
+<figcaption>The arms that read the text answer almost everything. The trained memories answer at most 28 % of the questions that have an answer, and they almost never say they don't know. Untrained, the same 1.5B model abstains on 93 % of the questions without an answer and gets almost none of the others.</figcaption>
+</figure>
+
+**The memory learns the shape of the answer, not the value.** For 51 of the 65 answerable questions, some training pair carries the exact answer; even on those, L is right one time in three. A typical miss: one article reports that a bug cost 53 days of broken push notifications. L was trained on exactly that pair. Asked three times, it answered 43, 49 and 19 days: it kept that the answer is a number of days and lost the number.
+
+## When the answer is not there
+
+**The trained memories invent an answer to almost every question about something the blog never says, and the executive believes them.** On the 15 questions without an answer, the trained memories said "not in the corpus" to less than 1 % of the sub-questions, and in 41 to 44 of the 45 cells per memory the final answer was built from what they invented.
+
+The untrained model shows where that comes from. Before training, Qwen 1.5B says it does not know almost every time, so the executive ends up abstaining: right on 93 % of the questions without an answer. Training trades that away. It adds 52 right answers on the questions that have one and loses 41 correct abstentions on those that don't. Trained only on questions that have answers, the memory learns that every question has one. This is not a quirk of small models: any model trained to always answer learns to answer anything, and the ways of stopping it (teaching it to abstain, checking its answers against the documents) take at least as much engineering as building the search index in the first place.
+
+## When a fact stops being true
+
+**Rebuilding the index updates the fact; none of the ways of updating the memory does it reliably.** I changed 50 facts in the blog (a number, a model name, a conclusion), which gives a second version of the corpus, and tested five ways of moving to it. The main analysis uses the 23 edits whose old value the memory knew before the update, so that "gives the old value" means the update failed.
+
+| Arm | How it moves to the new version |
+|---|---|
+| M | BM25 index rebuilt on the new text |
+| N | Index that adds the new text and keeps the old (an archive) |
+| O | Memory retrained from scratch on the new text |
+| P | Old memory fine-tuned on the pairs of the edited articles |
+| Q | Old memory merged with a memory of the edited articles (TIES, the paper's method) |
+
+A judge coded each answer as the new value, the old one, both, "I don't know" or another value, seeing the two values as A and B in random order. I checked 24 of its codes by hand; all 24 were right.
+
+<figure class="mm-fig">
+<svg viewBox="0 0 600 376" role="img" aria-label="After the update, the index rebuilt on the new text gives the new value 93 percent of the time and keeps its controls; every memory in weights gives it 19 to 56 percent of the time, keeps the old value in up to 44 percent, and loses accuracy on facts no edit touched." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="376" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Direct question on an edited fact (% of answers)</text>
+<text x="580" y="26" fill="#94a3b8" font-size="15" text-anchor="end" font-weight="normal">controls</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">M index rebuilt on v2</text>
+<rect x="20.0" y="64" width="408.3" height="24" fill="#2dd4bf"/>
+<text x="224.16" y="82" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">93</text>
+<rect x="428.3" y="64" width="18.9" height="24" fill="#f59e0b"/>
+<rect x="447.2" y="64" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="82" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="116" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">N index of v1 + v2</text>
+<rect x="20.0" y="124" width="191.4" height="24" fill="#2dd4bf"/>
+<text x="115.7" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="211.4" y="124" width="76.6" height="24" fill="#f59e0b"/>
+<text x="249.68" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="288.0" y="124" width="108.2" height="24" fill="#e2e8f0"/>
+<text x="342.08" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">25</text>
+<rect x="396.2" y="124" width="51.0" height="24" fill="#94a3b8"/>
+<text x="421.71999999999997" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">12</text>
+<rect x="447.2" y="124" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="142" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="176" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">O memory retrained on v2</text>
+<rect x="20.0" y="184" width="184.8" height="24" fill="#2dd4bf"/>
+<text x="112.4" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">42</text>
+<rect x="204.8" y="184" width="76.6" height="24" fill="#f59e0b"/>
+<text x="243.08" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="281.4" y="184" width="25.5" height="24" fill="#94a3b8"/>
+<rect x="306.9" y="184" width="153.1" height="24" fill="#64748b"/>
+<text x="383.44" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">35</text>
+<text x="580" y="202" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">42%</text>
+<text x="20" y="236" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">P memory + edited pairs</text>
+<rect x="20.0" y="244" width="248.6" height="24" fill="#2dd4bf"/>
+<text x="144.3" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">56</text>
+<rect x="268.6" y="244" width="89.3" height="24" fill="#f59e0b"/>
+<text x="313.26" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">20</text>
+<rect x="357.9" y="244" width="6.2" height="24" fill="#e2e8f0"/>
+<rect x="364.1" y="244" width="95.5" height="24" fill="#64748b"/>
+<text x="411.82000000000005" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">22</text>
+<text x="580" y="262" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<text x="20" y="296" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">Q memory merged (TIES)</text>
+<rect x="20.0" y="304" width="82.7" height="24" fill="#2dd4bf"/>
+<text x="61.36" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">19</text>
+<rect x="102.7" y="304" width="191.4" height="24" fill="#f59e0b"/>
+<text x="198.42000000000002" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="294.1" y="304" width="18.9" height="24" fill="#94a3b8"/>
+<rect x="313.0" y="304" width="146.5" height="24" fill="#64748b"/>
+<text x="386.3" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">33</text>
+<text x="580" y="322" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<rect x="20" y="344" width="14" height="14" fill="#2dd4bf"/><text x="40" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">new value</text>
+<rect x="138.5" y="344" width="14" height="14" fill="#f59e0b"/><text x="158.5" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">old value</text>
+<rect x="257.0" y="344" width="14" height="14" fill="#e2e8f0"/><text x="277.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">both</text>
+<rect x="333.0" y="344" width="14" height="14" fill="#94a3b8"/><text x="353.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">don't know</text>
+<rect x="460.0" y="344" width="14" height="14" fill="#64748b"/><text x="480.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">other value</text>
+</svg>
+<figcaption>Asked for an edited fact, the rebuilt index gives the new value 93 % of the time. The memories give it 19 to 56 % of the time and keep the old one in up to 44 %. On the right, accuracy on facts that no edit touched: the index keeps it; every memory update loses some.</figcaption>
+</figure>
+
+- **The archive (N) mixes:** a quarter of its answers give both values. The executive sees the contradiction and reports it.
+- **Fine-tuning on the edited articles (P) is the best memory update**, and it still gives the new value only 56 % of the time and loses 8 points on the facts nothing touched.
+- **Retraining from scratch (O) does no better:** 42 % new value, and a third of its answers are some other value.
+- **The merge (Q), the paper's method for adding documents, mostly keeps the old value:** 44 % old, 19 % new. The old memory's change from the base model is 1.38 times larger than the new one's, and where the two disagree the merge sides with the old one 83 % of the time. Scaling both to the same size moves the balance (30 % new) and costs the untouched facts more (19 % right).
+
+Over all 50 edits the picture is the same: the rebuilt index gives the new value 93 % of the time, the best memory update 49 %.
+
+## What a new fact costs
+
+**Updating the index takes seconds; updating the memory takes hours, every time.** Rebuilding the BM25 index over the whole blog took 2.3 seconds on my laptop. Updating the memory meant generating new question-answer pairs for the edited articles (367 calls to Claude, about 40 minutes) and then 2 h 15 min of GPU for the cheapest update, or 4 h 25 min to retrain from scratch. And after all that it gave the new value about half the time.
+
+Most of the memory an agent needs is the kind that changes: decisions, statuses, what was true last week. Documentation that changes every day would need a new round of generation and training every day, and the memory would always be behind. That cost, more than any score, is what rules it out where an index works.
+
+## What I take from it
+
+**Where the documents fit in a search index, use the index, not a memory model.** On my blog the trained memory lost on all three things an agent's memory has to do:
+
+- **Recall:** one fact in four, against nine in ten for the arms that read the text.
+- **Saying "I don't know":** it invented an answer to almost every question without one.
+- **Updating:** seconds for the index against hours for the memory, and still the old value or another one half the time.
+
+What does carry over from the paper is the protocol: letting the model ask several targeted questions instead of retrieving once. Over a plain index it was the best arm I ran.
+
+Three limits. My memories are 1.5B, the size anyone can train on a free GPU, not the paper's 14B, and trained on far fewer pairs, so a bigger memory may recall more. But the paper reports 150 to 240 GPU hours to generate the pairs for one corpus and 90 to 180 more on H200s to train the 14B memory, and a change in the documents means training again. My questions all have one shape, a concrete fact the question identifies, which helps any arm that searches for the question's words. And Claude wrote both the questions and the training pairs, so the memory had every chance to have seen something close to the exam, which only makes its 23 % harder to excuse.
+
+[TODO-REPLICA: replica on a work corpus with human-answered questions, pending.]
+
+---
+
+*Code, questions, prompts and per-cell results: [experiments/memory-as-a-model](https://github.com/JaviMaligno/personal-website/tree/main/experiments/memory-as-a-model). The design, with the predictions fixed before the first call, is `DESIGN.md`; everything that was run, including what went wrong, is in `NOTES.md`.*
