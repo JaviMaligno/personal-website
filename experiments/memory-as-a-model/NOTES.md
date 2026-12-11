@@ -443,3 +443,8 @@ about 40 min in foreground slices with 3 workers.
   whose articles no edit touches, and the edits touch 49 of the 102 articles.
 - O trained (11 Dec): 14,781 pairs, 3 epochs, mean train loss 1.34, last epoch about 0.43
   (L on v1: 1.34 and 0.40), 4 h 25 min on the two T4s.
+- P trained (11 Dec): from L v1 on the 7,667 edited-article pairs, mean loss 0.70, last epoch
+  about 0.17 (it starts from a memory that already saw half of those facts in their v1 form),
+  2 h 15 min. The memory of the edits alone (from the base, same pairs): mean 1.41, last epoch
+  about 0.43, 2 h 15 min. Q = TIES merge of L v1 and that memory, rho 0.3: 339 tensors, one
+  (the tied output head) not in the base checkpoint and averaged.
