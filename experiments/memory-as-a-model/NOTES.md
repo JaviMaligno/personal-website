@@ -566,4 +566,12 @@ from it has cosine 0.99999 with the stored Q, so the retrain reproduces it.
 - H2 holds: of the entries both keep after trimming (183M of 1.54B), 21 % have opposite signs,
   and the elected sign follows L v1 in 82.6 % of those.
 - The merged vector has cosine 0.80 with L v1's task vector and 0.63 with the edits' one.
-- H3 (arm R, both vectors equalized in norm): evaluation running (eval kernel version 6).
+- H3 holds, narrowly. Arm R (the same merge with both task vectors equalized in norm, tensor by
+  tensor; eval kernel version 6, 276 cells, 0 errors, no tied-weights warning,
+  `runs/exp3_eval_R.jsonl`) gives the new value on 30.4 % of the direct cells of the kept edits
+  against Q's 18.8 % (+11.6, paired edit-level SE 5.8; R ahead on 6 edits, behind on 1), and the
+  old value on 26.1 % against 43.5 %. Over all 50 edits: new value 43 of 150 against 24. The price
+  is the controls: R 19.4 % (14 of 72) against Q's 29.2 %.
+- Reading: the merge keeps the old value largely because L v1's vector is larger and wins the
+  sign election; equalizing the norms moves R toward the edits and away from everything else,
+  and it still updates less than fine-tuning (P, 56.5 % new).
