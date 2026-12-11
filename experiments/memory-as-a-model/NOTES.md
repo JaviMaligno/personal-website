@@ -558,3 +558,12 @@ points it raised, recorded here:
 - H's parser logged 284 parse or unknown-action errors over 174 of 240 cells.
 - The E vs B500 gap (19.7 points on NarrativeQA) changes several things at once: adaptive
   queries, passage selection, number of calls and executive budget.
+
+Weight-space measures (Kaggle PART "R", 11 Dec; `runs/exp3_train/ties_diag.json`). The memory of
+the edits retrained with the same recipe (mean loss 1.405, 2 h 15 min); the TIES merge recomputed
+from it has cosine 0.99999 with the stored Q, so the retrain reproduces it.
+- H1 holds: norm of L v1's task vector over the edits' one = 1.38 (over all base tensors).
+- H2 holds: of the entries both keep after trimming (183M of 1.54B), 21 % have opposite signs,
+  and the elected sign follows L v1 in 82.6 % of those.
+- The merged vector has cosine 0.80 with L v1's task vector and 0.63 with the edits' one.
+- H3 (arm R, both vectors equalized in norm): evaluation running (eval kernel version 6).
