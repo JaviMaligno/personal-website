@@ -162,3 +162,21 @@ def test_exp3_analysis_shares_per_arm_and_kind():
     t = a.shares(recs, kept={"e01"})
     assert t[("P", "direct")]["new"] == 50.0 and t[("P", "direct")]["n"] == 2
     assert a.control_accuracy(recs) == {"P": (100.0, 1)}
+
+
+def test_corpus_folder_from_env_and_title_from_first_heading(tmp_path, monkeypatch):
+    import importlib
+    (tmp_path / "doc-a.md").write_text("# Decision log\n\nWe chose X.", encoding="utf-8")
+    (tmp_path / "doc-b.md").write_text("No heading here.", encoding="utf-8")
+    monkeypatch.setenv("MEMO_CORPUS", str(tmp_path))
+    import memo_paths
+    import benchdata
+    importlib.reload(memo_paths)
+    importlib.reload(benchdata)
+    try:
+        arts = benchdata.blog_articles()
+        assert arts["doc-a"][0] == "Decision log" and arts["doc-b"][0] == "doc-b"
+    finally:
+        monkeypatch.delenv("MEMO_CORPUS")
+        importlib.reload(memo_paths)
+        importlib.reload(benchdata)

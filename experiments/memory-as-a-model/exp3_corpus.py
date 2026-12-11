@@ -9,7 +9,9 @@ import json
 from pathlib import Path
 
 HERE = Path(__file__).parent
-EDITS = HERE / "data" / "exp3_edits.json"
+from memo_paths import DATA  # noqa: E402
+
+EDITS = DATA / "exp3_edits.json"
 
 
 def load_edits(path=EDITS):

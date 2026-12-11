@@ -14,6 +14,7 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).parent
+from memo_paths import DATA, RUNS  # noqa: E402
 CODES = ["new", "old", "both", "idk", "other", "unparsed"]
 
 
@@ -42,9 +43,9 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    recs, n_err = analyze.load(argv[0] if argv else HERE / "runs" / "exp3_eval.jsonl")
-    kept = set(json.loads((HERE / "data" / "exp3_kept.json").read_text(encoding="utf-8"))["kept"])
-    edits = {e["id"] for e in json.loads((HERE / "data" / "exp3_edits.json").read_text(
+    recs, n_err = analyze.load(argv[0] if argv else RUNS / "exp3_eval.jsonl")
+    kept = set(json.loads((DATA / "exp3_kept.json").read_text(encoding="utf-8"))["kept"])
+    edits = {e["id"] for e in json.loads((DATA / "exp3_edits.json").read_text(
         encoding="utf-8"))["edits"]}
     print(f"{len(recs)} ok cells, {n_err} non-ok; {len(kept)} kept edits of {len(edits)}\n")
     for title, ids in (("kept edits", kept), ("the other edits", edits - kept)):

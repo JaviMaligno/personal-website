@@ -9,9 +9,8 @@ from prepare_data import nqa_qid
 
 HERE = Path(__file__).parent
 RAW = HERE / "data" / "raw"
-DATA = HERE / "data"
+from memo_paths import CORPUS as BLOG, DATA  # noqa: E402
 BENCHES = ("musique", "narrativeqa")  # experiment 1; "blog" is experiment 2
-BLOG = HERE.parent.parent / "src" / "content" / "blog" / "en"
 
 
 @dataclass
@@ -47,7 +46,8 @@ def blog_articles():
         raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
         front, body = (m.group(1), m.group(2)) if m else ("", raw)
-        t = re.search(r'^title:\s*"?(.*?)"?\s*$', front, re.M)
+        t = (re.search(r'^title:\s*"?(.*?)"?\s*$', front, re.M)
+             or re.search(r"^#\s+(.+?)\s*$", body, re.M))  # a plain document: its first heading
         out[p.stem] = (t.group(1) if t else p.stem, body.strip())
     return out
 

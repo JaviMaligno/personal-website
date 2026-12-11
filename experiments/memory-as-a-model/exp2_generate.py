@@ -24,9 +24,9 @@ import threading
 import time
 
 HERE = Path(__file__).parent
-BLOG = HERE.parent.parent / "src" / "content" / "blog" / "en"
+from memo_paths import CORPUS as BLOG, RUNS  # noqa: E402
 PROMPTS = HERE / "prompts"
-OUT = HERE / "runs" / "exp2_gen"
+OUT = RUNS / "exp2_gen"
 # --version v2 (experiment 3): output in runs/exp3_gen_v2; a step whose inputs no edit touches
 # is read from the v1 cache instead of being generated again
 FALLBACK = None
@@ -229,7 +229,7 @@ def main(argv=None):
         global OUT, FALLBACK, AFFECTED
         from exp3_corpus import edited_slugs, load_edits
         EDITS["e"] = load_edits()
-        FALLBACK, OUT = OUT, HERE / "runs" / "exp3_gen_v2"
+        FALLBACK, OUT = OUT, RUNS / "exp3_gen_v2"
         AFFECTED = edited_slugs(EDITS["e"])
     ungrouped = []
     if args.pilot or not args.groups:

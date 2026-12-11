@@ -15,7 +15,7 @@ import re
 import sys
 
 HERE = Path(__file__).parent
-BLOG = HERE.parent.parent / "src" / "content" / "blog" / "en"
+from memo_paths import CORPUS as BLOG  # noqa: E402
 TYPES = ("single", "multi", "corrected", "unanswerable")
 
 

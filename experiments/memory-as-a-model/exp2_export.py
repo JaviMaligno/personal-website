@@ -15,7 +15,9 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).parent
-GEN = HERE / "runs" / "exp2_gen"
+from memo_paths import DATA, RUNS  # noqa: E402
+
+GEN = RUNS / "exp2_gen"
 
 
 def norm(q):
@@ -48,8 +50,8 @@ def dedup(rows):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--groups", default=str(HERE / "data" / "exp2_groups.json"))
-    ap.add_argument("--out", default=str(HERE / "data" / "exp2_pairs.jsonl"))
+    ap.add_argument("--groups", default=str(DATA / "exp2_groups.json"))
+    ap.add_argument("--out", default=str(DATA / "exp2_pairs.jsonl"))
     ap.add_argument("--gen", default=None,
                     help="generation folder (default runs/exp2_gen; experiment 3: runs/exp3_gen_v2)")
     args = ap.parse_args(argv)

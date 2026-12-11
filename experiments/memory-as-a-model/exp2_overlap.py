@@ -19,6 +19,7 @@ import re
 import sys
 
 HERE = Path(__file__).parent
+from memo_paths import DATA, RUNS  # noqa: E402
 STOPWORDS = set("""
 a an the of in on at to for from by with about into over after before and or but not no
 is are was were be been being has have had do does did done it its this that these those
@@ -103,8 +104,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("run", type=Path)
     ap.add_argument("--k", type=int, default=5)
-    ap.add_argument("--questions", type=Path, default=HERE / "data" / "exp2_questions.json")
-    ap.add_argument("--pairs", type=Path, default=HERE / "data" / "exp2_pairs.jsonl")
+    ap.add_argument("--questions", type=Path, default=DATA / "exp2_questions.json")
+    ap.add_argument("--pairs", type=Path, default=DATA / "exp2_pairs.jsonl")
     ap.add_argument("--out", type=Path, help="write the per-question rows as JSON")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):

@@ -17,6 +17,7 @@ from pathlib import Path
 import re
 
 HERE = Path(__file__).parent
+from memo_paths import DATA, RUNS  # noqa: E402
 MAX_ANSWER_WORDS = 8
 NUM = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -40,7 +41,7 @@ def recalled(answer, reply):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
-    ap.add_argument("--pairs", type=Path, default=HERE / "data" / "exp2_pairs.jsonl")
+    ap.add_argument("--pairs", type=Path, default=DATA / "exp2_pairs.jsonl")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--limit", type=int)
