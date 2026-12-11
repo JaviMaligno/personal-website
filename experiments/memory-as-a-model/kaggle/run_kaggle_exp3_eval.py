@@ -18,6 +18,8 @@ BRANCH = "exp/memo-design-review"
 REPO = "https://github.com/JaviMaligno/personal-website.git"
 WORK = "/kaggle/working"
 EXP = f"{WORK}/repo/experiments/memory-as-a-model"
+ARMS = "M,N,O,P,Q"  # "Q" alone re-ran arm Q after the tied-head fix (exp3_merge.py)
+OUT = "exp3_eval.jsonl" if ARMS == "M,N,O,P,Q" else f"exp3_eval_{ARMS.replace(',', '')}.jsonl"
 
 
 def sh(cmd, **kw):
@@ -37,9 +39,32 @@ os.environ["OPENROUTER_API_KEY"] = UserSecretsClient().get_secret("OPENROUTER_AP
 paths = {"O": find("mem_O/epoch3"), "P": find("mem_P/epoch3"), "Q": find("mem_Q")}
 print("memories:", paths, flush=True)
 
+
+def retie(src, dst):
+    """Version 4's mem_Q stored a separately averaged output head although the config ties it
+    to the input embeddings; drop it so the head follows the TIES-merged embeddings."""
+    import shutil
+    from safetensors.torch import load_file, save_file
+    cfg = json.load(open(f"{src}/config.json"))
+    t = load_file(f"{src}/model.safetensors")
+    if not (cfg.get("tie_word_embeddings") and "lm_head.weight" in t):
+        return src
+    os.makedirs(dst, exist_ok=True)
+    t.pop("lm_head.weight")
+    save_file(t, f"{dst}/model.safetensors", metadata={"format": "pt"})
+    for f in os.listdir(src):
+        if f != "model.safetensors":
+            shutil.copy(f"{src}/{f}", dst)
+    print("re-tied", src, "->", dst, flush=True)
+    return dst
+
+
+paths["Q"] = retie(paths["Q"], f"{WORK}/mem_Q_tied")
+paths = {a: p for a, p in paths.items() if a in ARMS.split(",")}
+
 sh(f"git clone --depth 1 --branch {BRANCH} {REPO} {WORK}/repo")
 sh(f"{sys.executable} -m pip install -q rank_bm25")
-atexit.register(lambda: subprocess.run(["rm", "-rf", f"{WORK}/repo"]))
+atexit.register(lambda: subprocess.run(["rm", "-rf", f"{WORK}/repo", f"{WORK}/mem_Q_tied"]))
 
 base = json.load(open(f"{EXP}/models_kaggle.json"))
 mem = {"transport": "local_hf", "max_batch": 32, "max_tokens": 128, "params": {}}
@@ -48,7 +73,8 @@ models = {"executive": base["executive"], "judge": base["judge"],
           **{f"memory_{a}": {**mem, "model": p, "device": devices[a]} for a, p in paths.items()}}
 json.dump(models, open(f"{EXP}/models_kaggle_exp3_eval.json", "w"), indent=1)
 
-args = ["--bench", "exp3", "--arms", "M,N,O,P,Q", "--workers", "32", "--max-calls", "40000",
-        "--models", "models_kaggle_exp3_eval.json", "--reps", "3", "--out", f"{WORK}/exp3_eval.jsonl"]
+args = ["--bench", "exp3", "--arms", ARMS, "--workers", "32", "--max-calls", "40000",
+        "--models", "models_kaggle_exp3_eval.json", "--reps", "3", "--out", f"{WORK}/{OUT}"]
 sh(f"{sys.executable} run.py {' '.join(args)} 2>&1 | tee {WORK}/run.log", cwd=EXP)
-sh(f"{sys.executable} exp3_analyze.py {WORK}/exp3_eval.jsonl 2>&1 | tee {WORK}/analysis.md", cwd=EXP)
+sh(f"{sys.executable} exp3_analyze.py {WORK}/{OUT} 2>&1 | tee {WORK}/analysis.md", cwd=EXP)
+subprocess.run(["rm", "-rf", f"{WORK}/mem_Q_tied"])

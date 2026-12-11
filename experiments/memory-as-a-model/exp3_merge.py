@@ -53,6 +53,15 @@ def _tensors(path):
     return p, out
 
 
+def _tied(base):
+    """Whether the base model's config ties the output head to the input embeddings."""
+    p = Path(base) / "config.json"
+    if not p.exists():
+        from huggingface_hub import hf_hub_download
+        p = Path(hf_hub_download(base, "config.json"))
+    return bool(json.loads(p.read_text(encoding="utf-8")).get("tie_word_embeddings", False))
+
+
 def _get(index, name):
     from safetensors import safe_open
     with safe_open(str(index[name]), "pt") as h:
@@ -77,7 +86,11 @@ def main(argv=None):
         if name in base:
             b = _get(base, name)
             merged[name] = ties(b, [t.float() - b.float() for t in ts], a.rho).half()
-        else:  # not in the base checkpoint (e.g. a tied head saved separately): plain mean
+        elif name == "lm_head.weight" and _tied(a.base):
+            # the base ties the output head to the input embeddings and does not store it:
+            # leave it out so the merged model ties it to the merged embeddings
+            n_base_missing += 1
+        else:  # not in the base checkpoint for another reason: plain mean
             n_base_missing += 1
             merged[name] = torch.stack([t.float() for t in ts]).mean(0).half()
     save_file(merged, str(out / "model.safetensors"), metadata={"format": "pt"})
