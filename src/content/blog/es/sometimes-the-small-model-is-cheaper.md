@@ -113,9 +113,9 @@ Esto no demuestra que los world models no puedan abaratar a Haiku en tareas de t
 
 | Caso | Reglas | Resultado |
 |---|---|---|
-| Conecta 4 | Completas, cortas, en el prompt | Una copia exacta del juego, miles de veces más barata por victoria |
-| La regla rara | Falta en el texto una regla decisiva | Pasa todas las pruebas y pierde: barato, con peores resultados |
-| Terminal-Bench | Dos reglas ambiguas en las instrucciones | La lectura equivocada, sin plan: no hubo comparación de coste posible |
+| Conecta 4 | Completas y cortas | Una copia exacta del juego, miles de veces más barata por victoria |
+| La regla rara | Falta una regla decisiva | Pasa todas las pruebas y pierde: barato, con peores resultados |
+| Terminal-Bench | Dos reglas ambiguas | La lectura equivocada, sin plan: no hubo comparación de coste posible |
 
 Hay dos cosas más que mueven la frontera:
 
