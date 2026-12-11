@@ -441,3 +441,5 @@ about 40 min in foreground slices with 3 workers.
   the cell, so it cannot tell which is new (`prompts/judge_update.txt`); 3 reps.
 - Deviation: 24 control questions, not 40. The controls are experiment 2's answerable questions
   whose articles no edit touches, and the edits touch 49 of the 102 articles.
+- O trained (11 Dec): 14,781 pairs, 3 epochs, mean train loss 1.34, last epoch about 0.43
+  (L on v1: 1.34 and 0.40), 4 h 25 min on the two T4s.
