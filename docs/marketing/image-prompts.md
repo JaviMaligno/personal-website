@@ -2,6 +2,51 @@
 
 Exact prompts used to generate blog hero images (via Codex `image_gen`), for reproducibility and iteration. Newest first.
 
+## sometimes-the-small-model-is-cheaper
+
+- **Article:** `src/content/blog/en/sometimes-the-small-model-is-cheaper.md`
+- **Image:** `public/blog/sometimes-the-small-model-is-cheaper.png`
+- **Generated:** 2026-12-10, built-in `image_gen`, resized to 1020 × 510.
+- **Style reference:** `public/blog/the-bigger-model-can-be-cheaper.png` from `origin/blog/the-bigger-model-can-be-cheaper`.
+
+### Generation prompt
+
+```text
+Create a 1020 × 510 blog hero image in a wide 2:1 composition. Use the attached previous hero as a visual reference for the graphite workbench, machined robot housings, restrained teal and amber lighting, and the race's short-versus-long receipt motif. Build a new scene around Connect Four.
+
+On the left, a small teal-accented robot sits at a graphite desk, typing the game rules once into a single terminal window. Render these three lines clearly, in off-white monospace:
+def legal_moves(board):
+def play(board, col):
+def winner(board):
+
+In the center, a real upright Connect Four board with seven columns and six rows holds teal and amber discs stacked from the bottom. A visible CPU beside the board drives the game. Above the chip, a clean branching search tree shows successive moves as small board states, with one selected path highlighted in teal and visibly leading to a disc dropping into the physical board. Beside the terminal, place a short, torn off-white receipt with the exact number “0.0002” in clear dark type. It represents the rounded cost per win after reusing the program.
+
+On the right, show exactly two larger robots. Each is visibly feeding a ticket into its own metered slot to buy a single move. Show a few repeated tickets queued at the slots and a long printed receipt curling across the workbench, with rows of tally marks. Make the contrast between one short receipt and the long per-move bill readable at a glance.
+
+Refined technical editorial bitmap illustration with crisp edges, tactile machined graphite, high contrast, and balanced teal, amber, and off-white accents. Use a single continuous workbench and a slightly elevated front view so the robots, board, CPU and receipts read as one working scene. Keep the board and key details within the central horizontal band so a 2:1 crop preserves them. No headline, text-heavy poster layout, logos, brand names, people, purple gradient blobs, or bokeh. Keep visible text to the three code lines and the short receipt number.
+```
+
+### Board retouch prompt
+
+```text
+Retouch only the physical Connect Four grid in the center of the supplied 2:1 illustration. Keep its seven columns, six rows, frame, size, position and falling amber disc with its light trail. Match this exact stationary position, reading each row left to right and the rows from top to bottom. A dot is an empty black hole, A is amber, and T is teal. This is a placement guide only and must not appear as text.
+
+.......
+.......
+...A...
+TATA.T.
+ATAATAT
+TATTATA
+
+The amber disc in motion stays in row 2, column 4, directly over the three stationary amber discs in column 4, completing the four when it lands. In column 2, the lowest hole is amber, the next is teal, the next is amber, and all three upper holes are empty. Preserve the rest of the supplied artwork, especially the three robots, branches, terminal text and receipt reading “0.0002”.
+```
+
+### Disc color correction prompt
+
+```text
+Make a strictly local color swap on the main physical Connect Four board. Find the pair of stationary discs on the third row from the top. They are separated by one empty hole. Recolor the left disc, in column 2, from amber to teal. Recolor the right disc, in column 4, from teal to amber. Keep the centers, sizes, and positions of both discs fixed. The amber disc with a motion trail is in the row above and stays amber. Keep every other part of the illustration as close to the input as possible, including both receipts and all three lines of code.
+```
+
 ## post-quantum-warning-mathematics
 
 - **Article:** `src/content/blog/en/post-quantum-warning-mathematics.md`
