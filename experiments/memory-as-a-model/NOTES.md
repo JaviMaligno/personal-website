@@ -162,7 +162,7 @@ two failed cells were transient OpenRouter errors, retried. Result file: `runs/e
 - P1 and P2 stay undecided for the reason given above: the calibration gate failed, so arms
   C–F are not compared with MeMo's published figures. Within this harness, the best
   memory-free arm is E on both benchmarks, and neither memory-model arm reaches it.
-- Executive JSON parse errors: 36 of 900 D cells on MuSiQue and 67 of 879 on NarrativeQA,
+- Executive JSON parse errors: 36 and 67 error events in 32 of 900 D cells on MuSiQue and 62 of 879 on NarrativeQA,
   against 1–2 for F; the long runs of "I don't know" seem to push the executive off its
   format (not measured further).
 - Truncation of the memory's answers at 128 tokens is not recorded: the local transport
@@ -194,7 +194,7 @@ Ten articles in three groups (`PILOT_GROUPS` in `exp2_generate.py`), 25,832 word
   NarrativeQA. One call per pair of articles, with an instruction to be exhaustive, gives
   435 (26 %). The whole-group outputs of the first version are kept in `runs/exp2_gen_v1/`.
 - Volume: about 64 pairs per 1,000 words. The paper's NarrativeQA set is about 1.28 million
-  pairs from 10 books; per word that is roughly 30 times denser than this. No step here
+  pairs from 10 books; per word that is roughly 48 times denser than this (415,271 words in the ten books). No step here
   samples several times or paraphrases (the paper also excludes both, appendix E.2).
 - Usage: steps 1–4, 153k output and 0.85M input tokens (mostly prompt cache) in 1,015 s of
   call time; pairwise step 5, 74k output and 0.43M input in 523 s. Subscription, so no
@@ -236,7 +236,7 @@ tokens (mostly prompt cache).
 |---|---|
 | 1 direct / indirect | 6,158 / 1,781 |
 | 2 consolidated | 1,748 |
-| 3 verified (of 9,673: 8,053 kept, 1,513 rewritten, 42 discarded, 79 not returned) | 9,498 |
+| 3 verified (of 9,687: 8,053 kept, 1,513 rewritten, 42 discarded, 79 not returned) | 9,498 |
 | 4 entities | 2,424 |
 | 5 cross-document | 3,426 |
 | final, after removing 28 duplicate questions (`data/exp2_pairs.jsonl`) | 15,320 |
@@ -315,13 +315,13 @@ Accuracy of the answerable questions (% correct, cells):
 | H | — | — | 95.6 (114) | 88.9 (81) |
 | I | — | — | 96.5 (114) | 88.9 (81) |
 
-- Having the fact somewhere in the training set helps (L 33 % against 12 %), but even then
-  the best memory recalls one fact in three. That a near paraphrase sits among the 5 nearest
-  pairs adds nothing (28 % either way): what fails is recall of trained facts, not coverage
-  or question wording.
-- 14 of the 65 answerable questions have no pair carrying their answer: generation missed
-  those facts (or states them in a form the whole-word match does not see), a ceiling of
-  about 78 % for any memory trained on this set before recall even counts.
+- With the fact somewhere in the training set, the best memory recalls it one time in three
+  (L 33 %). The comparison with the 14 questions whose answer is in no pair (12 %) is confounded:
+  13 of those 14 are multi-article questions, against 2 of the 38 with the gold among the 5
+  nearest. Top-5 vs not (28.1 vs 28.8 %) has a question-level SE of about 9.5 points for the
+  difference, so it shows no effect of wording, not the absence of one.
+- 14 of the 65 answerable questions have no pair whose answer matches the gold as whole words;
+  L still gets 5 of those 41 cells right, so this is not a hard ceiling.
 - `analyze.py` now prints accuracy by question kind for the runs that carry it.
 
 ## Experiment 4, the unanswerable questions coded at two levels (10 Dec 2026)
@@ -343,8 +343,9 @@ reply) or other answer.
 - The 13 "other answer" cells, read by hand: 12 are memory replies combined or reworded
   (K u01 "47%, 56%, 62%, and 97%" from two replies; L u03 "Gemini 24 and Claude 17" from
   "Gemini 24 of 30; Claude 17 of 30"); one (L u15, "0") has no visible source. So the
-  executive builds its final answer from what the memory invents in 41 (J), 42 (K) and 43 (L)
-  of 45 cells; the protocol's doubt filter has nothing to filter.
+  executive builds its final answer from what the memory invents in 41 (J), 42 (K) and 44 (L)
+  of 45 cells (L u15's "0" traces to a memory reply that the service "has no users or
+  subscribers"); the protocol's doubt filter has nothing to filter.
 - P8 (the trained memory invents more than the untrained base model) is tested with J0 and
   L0: the base models of J and L, untrained, as the memory (`kaggle/run_kaggle_exp4.py`, all
   80 questions × 3 reps, 480 cells ok, `runs/exp4_base.jsonl`).
@@ -363,8 +364,8 @@ reply) or other answer.
   unanswerable from 93 % to 2 %. Qwen 0.5B invents before training as well (1.6 %).
 - L0's 18.8 % overall comes almost entirely from abstaining correctly, which is why overall
   accuracy alone makes the trained memory look only 5 points better.
-- The trade, in cells: training L adds 52 right answers on the answerable questions (3 → 55
-  of 195) and loses 41 correct abstentions on the unanswerable ones (42 → 1 of 45).
+- The trade, in cells: training L adds 52 right answers on the answerable questions (3 of 195
+  → 55 of 194, one L cell lost) and loses 41 correct abstentions on the unanswerable ones (42 → 1 of 45).
 
 ## Experiment 3, step 0: what the v1 memory recalls (10 Dec 2026)
 
@@ -472,12 +473,14 @@ Kept edits (23; direct n = 69 cells, derived n = 21, i.e. only 7 edits), % of ce
 Controls (24 questions x 3 reps = 72 cells, % correct): M 97.2, N 97.2, O 41.7, P 29.2; memory L
 v1 on the same 24 questions in experiment 2: 37.5 (J 31.9, K 15.3).
 
-- O, retrained from scratch on v2, gives the old value in 17 % of the direct cells: the old value
-  survives in v2 (34 pairs mention it, as other facts with the same text) and the memory answers
-  with the form it saw most.
-- P5 for P: not supported. P gives the new value more often on the derived question (66.7) than
-  on the direct one (56.5), and never the old value there; with 7 derived edits the difference is
-  noise, but nothing points the predicted way.
+- O, retrained from scratch on v2, gives the old value in 12 of the 69 direct cells. Not a
+  memory of v1, which it never saw: 8 of the 12 are a bare "No" to a yes/no question whose old
+  answer was no (e47, e48, e50), the other 4 a near form of the old name or count (e45, e24).
+  The 34 v2 pairs that contain an old value string do not explain them: those five edits have
+  no old-string match in their own pairs.
+- P5 for P: compare on the same edits. On the 7 kept edits that have both questions, P gives the
+  new value on 16 of 21 direct cells and 14 of 21 derived (the 56.5 vs 66.7 above mixes 23 edits
+  with 7). Predicted direction, far inside the noise.
 - P6: half holds. N mixes far more than M (24.6 and 19.0 % against 0) and gives the old value
   less than P on the direct question (17.4 against 20.3), not on the derived one (14.3 against 0).
 - P7: waits for Q. P loses 8 points on the controls against L v1 (29.2 against 37.5; 72 cells,
@@ -500,17 +503,20 @@ Controls: Q 29.2 % (P 29.2, O 41.7, L v1 37.5).
   18.8 %. Likely cause, not measured: with rho 0.3 each task vector keeps its top 30 % of
   entries and the sign election goes by summed magnitude, so L v1's vector (14,781 pairs) may
   outweigh the edits' (7,667 pairs on the same articles) and the merge mostly restore L v1.
-- P5: not supported. P goes the other way (direct 56.5 new, derived 66.7); Q goes the predicted
-  way by a hair (18.8 against 14.3) and with 7 derived edits that is noise. What the derived
-  question shows is "other" (71 % for Q, 33 % for P): a wrong value that is neither, not the
-  old reflection.
+- P5: direction as predicted, not decided. On the 7 edits with both questions, new value on the
+  direct vs the derived question: P 16 vs 14 of 21, Q 7 vs 3 of 21 (paired edit-level SE about
+  17 and 10 points). The derived questions of these edits ask for the same value through a
+  second, also edited, article, so they test retrieval through another article more than a
+  conclusion that depended on the fact.
 - P6: half holds (see above): N mixes, M does not; N gives the old value less than P and Q on the
   direct question (17.4 against 20.3 and 43.5), not on the derived one.
-- P7: not supported. Q and P break the controls equally (29.2 both), 8 points under L v1 (37.5),
-  less than the paper's 11-19 and within one standard error of 72 cells (about 6 points).
-- Main result: retrieval updates; weights do not. Rebuilding the index on v2 (M) gives the new
-  value in 93 % of the direct cells and loses nothing on the controls; the best memory update
-  (P) gives it in 57 %, keeps the old one in 20 % and drops 8 points on the controls.
+- P7: not supported. Q and P break the controls equally (21 of 72 each), 8 points under L v1
+  (27 of 72); paired over the 24 control questions P loses 11 cells L had right and gains 5, Q
+  loses 10 and gains 4. The paper's 11-19 points measure a different comparison.
+- Main result: rebuilding the index on v2 (M) gives the new value in 64 of 69 direct cells of the
+  kept edits and keeps its controls (70 of 72); the best memory update (P) gives it in 39 of 69,
+  keeps the old one in 14 and drops 8 points on the controls. Over all 50 edits: M 140 of 150,
+  P 73 of 150. The kept rates condition on L v1 having known the fact.
 
 ### Experiment 3, testing why Q keeps the old value (11 Dec 2026)
 
@@ -535,3 +541,20 @@ norm ratio L/edits above 1.2; (H2) in the entries both keep with opposite signs,
 follows L v1 in more than 60 %; (H3) R gives the new value on the direct questions of the kept
 edits clearly more often than Q (18.8 %), by more than 10 points. Check of the retrain: the merge
 recomputed from it has cosine above 0.9 with the stored Q.
+
+### Independent review of figures and conclusions (11 Dec 2026)
+
+Codex (read-only, raw files only) recomputed every result above. The main accuracy tables
+reproduce. Corrections applied in place: P5 and P7 verdicts, O's old answers, the overlap
+reading, the L denominators, u15, the pair density, the step-3 total, D's parse errors. Other
+points it raised, recorded here:
+- e48 did produce pairs in both versions (v1 training file, probe index 3931; a v2 pair asks
+  about the effect on Opus and Gemini). And the gate admitted e48 on a contestable verdict ("No,
+  only for Opus" judged equal to "still unmeasured on Opus and Gemini"); rejecting it leaves 22
+  kept edits.
+- The binary judge can credit incompatible answers: fixed Q's "95%+" on e36d is graded correct
+  against "90%+" (and coded old); five mixed N answers get binary credit; in experiment 4, K's
+  u12 "no minimum threshold" is credited as an abstention (K 2 of 45, not 3).
+- H's parser logged 284 parse or unknown-action errors over 174 of 240 cells.
+- The E vs B500 gap (19.7 points on NarrativeQA) changes several things at once: adaptive
+  queries, passage selection, number of calls and executive budget.
