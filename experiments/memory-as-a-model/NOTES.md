@@ -497,9 +497,9 @@ Eval kernel version 5: arm Q only, output head dropped so it ties to the TIES-me
 Controls: Q 29.2 % (P 29.2, O 41.7, L v1 37.5).
 
 - Q keeps the old value: 43.5 % of the direct cells, the most of any arm, and the new value in
-  18.8 %. With rho 0.3 each task vector keeps its top 30 % of entries and the sign election
-  goes by summed magnitude; L v1's vector (14,781 pairs) outweighs the edits' (7,667 pairs on
-  the same articles), so the merge mostly restores L v1.
+  18.8 %. Likely cause, not measured: with rho 0.3 each task vector keeps its top 30 % of
+  entries and the sign election goes by summed magnitude, so L v1's vector (14,781 pairs) may
+  outweigh the edits' (7,667 pairs on the same articles) and the merge mostly restore L v1.
 - P5: not supported. P goes the other way (direct 56.5 new, derived 66.7); Q goes the predicted
   way by a hair (18.8 against 14.3) and with 7 derived edits that is noise. What the derived
   question shows is "other" (71 % for Q, 33 % for P): a wrong value that is neither, not the
