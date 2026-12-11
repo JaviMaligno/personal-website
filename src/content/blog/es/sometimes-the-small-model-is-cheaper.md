@@ -97,7 +97,7 @@ Esa fila fue también la más difícil de correr. Haiku con esfuerzo max puede p
 
 **Un world model puede pasar todas las comprobaciones y aun así perder, cuando una regla que casi nunca sale en las pruebas decide las partidas que importan.** De eso iba [mi paper del verano](/es/blog/verified-world-model-still-loses) ([arXiv:2607.14169](https://arxiv.org/abs/2607.14169)). Tomé un pequeño juego tipo ajedrez del paper de DeepMind y le añadí una regla: si una partida larga llega al límite de jugadas con los dos generales vivos, gana el bando con más material. El juego aleatorio casi nunca llega ahí; el juego bueno llega más o menos la mitad de las veces.
 
-Sin esa regla en el texto de las reglas, la síntesis produjo un modelo que reproducía perfectamente sus partidas de muestra y acertaba al menos el 98 % de las posiciones que visita el planificador. Aun así perdía de forma sistemática: una tasa de victorias de 0,404 frente a 0,495 con las reglas correctas. Sigue siendo barato por partida, pero peor por victoria, y ninguna comprobación habitual te avisa.
+Primero construí a mano un modelo sin esa regla: reproducía perfectamente sus partidas de muestra, acertaba al menos el 98 % de las posiciones que visita el planificador y aun así perdía de forma sistemática, con una tasa de victorias de 0,404 frente a 0,495 con las reglas correctas. Un modelo escrito por el propio proceso de síntesis, sin la misma regla, salió peor: 0,345. Sigue siendo barato por partida, pero peor por victoria, y ninguna comprobación habitual te avisa.
 
 ## No: una tarea real de planificación de Terminal-Bench
 

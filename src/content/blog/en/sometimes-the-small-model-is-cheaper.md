@@ -110,7 +110,7 @@ That row was also the hardest to run. Haiku at max effort can think for hundreds
 
 **A world model can pass every check and still lose, when a rule that rarely shows up in testing decides the games that matter.** That was [my paper from last summer](/en/blog/verified-world-model-still-loses) ([arXiv:2607.14169](https://arxiv.org/abs/2607.14169)). I took a small chess-like game from the DeepMind paper and added one rule: if a long game reaches the move limit with both generals alive, the side with more material wins. Random play almost never gets there; good play gets there about half the time.
 
-With that rule left out of the rules text, the synthesis produced a model that reproduced its sample games perfectly and was at least 98% accurate on the positions the planner visits. It still lost systematically: a win rate of 0.404 against 0.495 with the correct rules. Still cheap per game, but worse per win, and no usual check warns you.
+I first built by hand a model missing that rule: it reproduced its sample games perfectly, was at least 98% accurate on the positions the planner visits, and still lost systematically, with a win rate of 0.404 against 0.495 with the correct rules. A model written by the synthesis pipeline itself, missing the same rule, did worse: 0.345. Still cheap per game, but worse per win, and no usual check warns you.
 
 ## No: a real planning task from Terminal-Bench
 
