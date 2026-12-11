@@ -25,7 +25,9 @@ def _replacements(edits):
 
 
 def edited_slugs(edits):
-    return {r["slug"] for r in _replacements(edits)}
+    """Documents an update touches: the slugs of the replacements, plus, for a corpus with real
+    history, the documents new or changed since v1 ("touched_docs")."""
+    return {r["slug"] for r in _replacements(edits)} | set(edits.get("touched_docs", []))
 
 
 def apply_edits(slug, text, edits):

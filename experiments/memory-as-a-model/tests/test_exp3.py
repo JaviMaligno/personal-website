@@ -180,3 +180,30 @@ def test_corpus_folder_from_env_and_title_from_first_heading(tmp_path, monkeypat
         monkeypatch.delenv("MEMO_CORPUS")
         importlib.reload(memo_paths)
         importlib.reload(benchdata)
+
+
+def test_real_history_v1_folder_and_touched_docs(tmp_path, monkeypatch):
+    import json
+    import benchdata
+    import memo_paths
+    v1, v2 = tmp_path / "v1", tmp_path / "v2"
+    v1.mkdir(); v2.mkdir()
+    (v1 / "a.md").write_text("# A\n\nMigrations run at start.", encoding="utf-8")
+    (v1 / "b.md").write_text("# B\n\nUnchanged.", encoding="utf-8")
+    (v2 / "a.md").write_text("# A\n\nMigrations run at start.", encoding="utf-8")  # still there
+    (v2 / "b.md").write_text("# B\n\nUnchanged.", encoding="utf-8")
+    (v2 / "c.md").write_text("# C\n\nMigrations run in a separate job.", encoding="utf-8")
+    (tmp_path / "exp3_edits.json").write_text(json.dumps({"touched_docs": ["c"], "edits": [
+        {"id": "k01", "replacements": [], "direct": {"question": "Where do migrations run?",
+         "answer_new": "a separate job", "answer_old": "at start"}, "derived": None}]}), encoding="utf-8")
+    (tmp_path / "exp2_questions.json").write_text(json.dumps({"questions": [
+        {"id": "s01", "type": "single", "question": "Q?", "answer": "x", "sources": [{"slug": "b"}]},
+        {"id": "s02", "type": "single", "question": "Q2?", "answer": "y", "sources": [{"slug": "c"}]}]}),
+        encoding="utf-8")
+    monkeypatch.setattr(benchdata, "DATA", tmp_path)
+    monkeypatch.setattr(benchdata, "BLOG", v2)
+    monkeypatch.setattr(memo_paths, "CORPUS_V1", v1)
+    qs = benchdata.load_questions("exp3")
+    assert qs["k01d"].gold == ["a separate job"] and set(k for k in qs if k.startswith("c-")) == {"c-s01"}
+    both = [p.pid for p in benchdata.load_corpus("exp3_v1v2", passage_words=500)]
+    assert sorted(both) == ["a@v2#p00", "b@v2#p00", "c@v2#p00"]  # v1 adds nothing that v2 lacks

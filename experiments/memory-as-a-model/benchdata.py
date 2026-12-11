@@ -38,11 +38,11 @@ def load_sample():
     return _json(DATA / "sample.json")
 
 
-def blog_articles():
+def blog_articles(folder=None):
     """Frozen blog corpus (DESIGN enm. 8-dic): slug -> (title, body without frontmatter)."""
     import re
     out = {}
-    for p in sorted(BLOG.glob("*.md")):
+    for p in sorted(Path(folder or BLOG).glob("*.md")):
         raw = p.read_text(encoding="utf-8").replace("\r\n", "\n")
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, re.S)
         front, body = (m.group(1), m.group(2)) if m else ("", raw)
@@ -108,13 +108,16 @@ def load_corpus(bench, passage_words=None):
     into non-overlapping passages of that many words (arm E); MuSiQue is unchanged."""
     if bench in ("exp3", "exp3_v1v2"):  # experiment 3: v2, or v1 and v2 side by side (arm N)
         from exp3_corpus import apply_edits, edited_slugs, load_edits
+        from memo_paths import CORPUS_V1
         edits = load_edits(DATA / "exp3_edits.json")
         touched, n = edited_slugs(edits), passage_words or 10**9
+        old = blog_articles(CORPUS_V1) if CORPUS_V1 else None  # real history: v1 is a folder
         out = []
         for slug, (title, body) in blog_articles().items():
             versions = [("v2", apply_edits(slug, body, edits))]
-            if bench == "exp3_v1v2" and slug in touched:
-                versions.append(("v1", body))  # the archive keeps the old text too
+            v1 = old.get(slug, (None, None))[1] if old is not None else body
+            if bench == "exp3_v1v2" and slug in touched and v1 is not None and v1 != versions[0][1]:
+                versions.append(("v1", v1))  # the archive keeps the old text too
             for tag, text in versions:
                 words = text.split()
                 for i in range(0, len(words), n):
