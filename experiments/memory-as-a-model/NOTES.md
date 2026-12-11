@@ -426,3 +426,18 @@ about 40 min in foreground slices with 3 workers.
 - Six edits have no v2 pair with the new value as a literal string; five are there in other
   words ("six of 3,200", "Two."), and one (e48, a conclusion about a warning note) produced no
   pair at all, in v1 or v2.
+
+## Experiment 3, update arms and evaluation set-up (11 Dec 2026)
+
+- Training on Kaggle, same recipe as L (full fine-tune, 3 epochs, effective batch 32, two T4s),
+  only the third epoch kept (disk): O from the base model on all 14,781 v2 pairs; P from L v1 on
+  the 7,667 pairs of the edited articles; Q = L v1 merged by TIES (rho 0.3, lambda 1, task
+  vectors against the base) with a memory trained from the base on those 7,667 pairs
+  (`kaggle/run_kaggle_exp3_train.py`, `exp3_merge.py`).
+- Evaluation (`kaggle/run_kaggle_exp3_eval.py`): arms M (BM25 over v2 passages of 500 words, as
+  arm I), N (the same over v1 and v2: the old text of the 49 edited articles kept beside the new),
+  O, P, Q; the 68 edit questions with gold = new value, each answer coded new / old / both /
+  abstain / other by a judge that sees the two values as A and B in an order fixed by a hash of
+  the cell, so it cannot tell which is new (`prompts/judge_update.txt`); 3 reps.
+- Deviation: 24 control questions, not 40. The controls are experiment 2's answerable questions
+  whose articles no edit touches, and the edits touch 49 of the 102 articles.
