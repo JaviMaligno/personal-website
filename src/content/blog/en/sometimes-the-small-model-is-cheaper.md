@@ -128,7 +128,7 @@ This doesn't show that world models can't make Haiku cheaper on terminal tasks. 
 |---|---|---|
 | Connect Four | Complete, short, in the prompt | An exact copy of the game, thousands of times cheaper per win |
 | The rare rule | One decisive rule missing from the text | Passes every check and loses: cheap, on worse results |
-| Terminal-Bench planning | Two rules ambiguous in the instructions | The wrong reading, no plan: no cost comparison possible |
+| Terminal-Bench | Two rules ambiguous in the instructions | The wrong reading, no plan: no cost comparison possible |
 
 Two more things move the line:
 
