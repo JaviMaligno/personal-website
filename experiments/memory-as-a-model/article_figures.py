@@ -111,9 +111,9 @@ def fig_exp1(n):
     rows = []
     for code, name in arms:
         e = code == "E"
-        rows.append((name, TEAL_T if e else None,
-                     [(n["exp1"][f"musique/{code}"][0], TEAL if e else SLATE),
-                      (n["exp1"][f"narrativeqa/{code}"][0], TEAL_T if e else MUTED)]))
+        rows.append((name, TEAL_T if e else None,  # bars coloured by benchmark only
+                     [(n["exp1"][f"musique/{code}"][0], SLATE),
+                      (n["exp1"][f"narrativeqa/{code}"][0], MUTED)]))
     label = ("On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores "
              "highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A).")
     return _bars("Accuracy (%), mean of 3 runs", rows, [("MuSiQue", SLATE), ("NarrativeQA", MUTED)], label)
