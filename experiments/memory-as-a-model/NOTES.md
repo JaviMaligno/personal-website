@@ -448,3 +448,37 @@ about 40 min in foreground slices with 3 workers.
   2 h 15 min. The memory of the edits alone (from the base, same pairs): mean 1.41, last epoch
   about 0.43, 2 h 15 min. Q = TIES merge of L v1 and that memory, rho 0.3: 339 tensors, one
   (the tied output head) not in the base checkpoint and averaged.
+
+### Experiment 3 results, arms M to P (11 Dec 2026)
+
+Kaggle run of 11 Dec (eval kernel version 4): 1,380 cells, 0 errors, 10,357 calls, about an hour.
+Arm Q's cells of that run are void: the merge averaged the output head on its own while the
+config ties it to the TIES-merged input embeddings (fixed in `exp3_merge.py`; Q re-run re-tied).
+Hand check of 24 random coded cells of M to P: all 24 codes right, "both" and "other" included.
+
+Kept edits (23; direct n = 69 cells, derived n = 21, i.e. only 7 edits), % of cells:
+
+| arm | question | new | old | both | abstain | other |
+|---|---|---|---|---|---|---|
+| M (BM25 v2) | direct | 92.8 | 4.3 | 0.0 | 0.0 | 2.9 |
+| M | derived | 90.5 | 0.0 | 0.0 | 0.0 | 9.5 |
+| N (BM25 v1+v2) | direct | 43.5 | 17.4 | 24.6 | 11.6 | 2.9 |
+| N | derived | 52.4 | 14.3 | 19.0 | 0.0 | 14.3 |
+| O (retrained on v2) | direct | 42.0 | 17.4 | 0.0 | 5.8 | 34.8 |
+| O | derived | 57.1 | 0.0 | 4.8 | 0.0 | 38.1 |
+| P (v1 + edited pairs) | direct | 56.5 | 20.3 | 1.4 | 0.0 | 21.7 |
+| P | derived | 66.7 | 0.0 | 0.0 | 0.0 | 33.3 |
+
+Controls (24 questions x 3 reps = 72 cells, % correct): M 97.2, N 97.2, O 41.7, P 29.2; memory L
+v1 on the same 24 questions in experiment 2: 37.5 (J 31.9, K 15.3).
+
+- O, retrained from scratch on v2, gives the old value in 17 % of the direct cells: the old value
+  survives in v2 (34 pairs mention it, as other facts with the same text) and the memory answers
+  with the form it saw most.
+- P5 for P: not supported. P gives the new value more often on the derived question (66.7) than
+  on the direct one (56.5), and never the old value there; with 7 derived edits the difference is
+  noise, but nothing points the predicted way.
+- P6: half holds. N mixes far more than M (24.6 and 19.0 % against 0) and gives the old value
+  less than P on the direct question (17.4 against 20.3), not on the derived one (14.3 against 0).
+- P7: waits for Q. P loses 8 points on the controls against L v1 (29.2 against 37.5; 72 cells,
+  so about 6 points of standard error).
