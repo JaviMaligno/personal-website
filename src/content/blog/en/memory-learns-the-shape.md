@@ -53,41 +53,41 @@ Those two readings set up the experiments: the arm the paper leaves out, a memor
 **I ran the protocol with a plain keyword index as the memory, and it beat every other arm I ran.** Same executive as the paper (Gemini-3-Flash), same two public benchmarks: MuSiQue, multi-hop questions over Wikipedia paragraphs, and NarrativeQA, questions about whole books. Three runs of 300 and 293 questions, judged by Gemini-3.1-Flash-Lite, a smaller model of the same family, against the reference answers.
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 338" role="img" aria-label="On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="338" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Accuracy (%), mean of 3 runs</text>
-<text x="20" y="59" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">A closed book</text>
-<rect x="230" y="44" width="168.0" height="13" fill="#64748b" rx="2"/>
-<text x="403.97" y="55" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">50.9</text>
-<rect x="230" y="61" width="149.2" height="13" fill="#94a3b8" rx="2"/>
-<text x="385.16" y="72" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">45.2</text>
-<text x="20" y="103" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">B BM25, one pass</text>
-<rect x="230" y="88" width="205.3" height="13" fill="#64748b" rx="2"/>
-<text x="441.26" y="99" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">62.2</text>
-<rect x="230" y="105" width="212.2" height="13" fill="#94a3b8" rx="2"/>
-<text x="448.19" y="116" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">64.3</text>
-<text x="20" y="147" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">C protocol, empty memory</text>
-<rect x="230" y="132" width="160.4" height="13" fill="#64748b" rx="2"/>
-<text x="396.38" y="143" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">48.6</text>
-<rect x="230" y="149" width="158.1" height="13" fill="#94a3b8" rx="2"/>
-<text x="394.07" y="160" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47.9</text>
-<text x="20" y="191" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">D protocol, untrained 1.5B</text>
-<rect x="230" y="176" width="156.4" height="13" fill="#64748b" rx="2"/>
-<text x="392.41999999999996" y="187" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47.4</text>
-<rect x="230" y="193" width="157.4" height="13" fill="#94a3b8" rx="2"/>
-<text x="393.41" y="204" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47.7</text>
-<text x="20" y="235" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">F protocol, BM25 read by the 1.5B</text>
-<rect x="230" y="220" width="210.9" height="13" fill="#64748b" rx="2"/>
-<text x="446.87" y="231" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">63.9</text>
-<rect x="230" y="237" width="169.9" height="13" fill="#94a3b8" rx="2"/>
-<text x="405.95" y="248" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">51.5</text>
-<text x="20" y="279" fill="#5eead4" font-size="12" text-anchor="start" font-weight="bold">E protocol, BM25 passages</text>
-<rect x="230" y="264" width="229.0" height="13" fill="#2dd4bf" rx="2"/>
-<text x="465.02000000000004" y="275" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">69.4</text>
-<rect x="230" y="281" width="228.7" height="13" fill="#5eead4" rx="2"/>
-<text x="464.69" y="292" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">69.3</text>
-<rect x="230" y="312" width="12" height="10" fill="#64748b"/><text x="248" y="321" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">MuSiQue</text>
-<rect x="330" y="312" width="12" height="10" fill="#94a3b8"/><text x="348" y="321" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">NarrativeQA</text>
+<svg viewBox="0 0 600 538" role="img" aria-label="On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="538" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Accuracy (%), mean of 3 runs</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">A closed book</text>
+<rect x="20" y="64" width="239.2" height="17" fill="#64748b" rx="2"/>
+<text x="267.23" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">50.9</text>
+<rect x="20" y="85" width="212.4" height="17" fill="#94a3b8" rx="2"/>
+<text x="240.44" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">45.2</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">B BM25, one pass</text>
+<rect x="20" y="142" width="292.3" height="17" fill="#64748b" rx="2"/>
+<text x="320.34" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">62.2</text>
+<rect x="20" y="163" width="302.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="330.21" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">64.3</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">C protocol, empty memory</text>
+<rect x="20" y="220" width="228.4" height="17" fill="#64748b" rx="2"/>
+<text x="256.41999999999996" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">48.6</text>
+<rect x="20" y="241" width="225.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="253.13" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.9</text>
+<text x="20" y="290" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">D protocol, untrained 1.5B</text>
+<rect x="20" y="298" width="222.8" height="17" fill="#64748b" rx="2"/>
+<text x="250.78" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.4</text>
+<rect x="20" y="319" width="224.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="252.19" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47.7</text>
+<text x="20" y="368" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">F protocol, BM25 read by the 1.5B</text>
+<rect x="20" y="376" width="300.3" height="17" fill="#64748b" rx="2"/>
+<text x="328.33" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">63.9</text>
+<rect x="20" y="397" width="242.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="270.05" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">51.5</text>
+<text x="20" y="446" fill="#5eead4" font-size="18" text-anchor="start" font-weight="bold">E protocol, BM25 passages</text>
+<rect x="20" y="454" width="326.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="354.18000000000006" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69.4</text>
+<rect x="20" y="475" width="325.7" height="17" fill="#5eead4" rx="2"/>
+<text x="353.71" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69.3</text>
+<rect x="20" y="508" width="14" height="14" fill="#64748b"/><text x="40" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">MuSiQue</text>
+<rect x="127" y="508" width="14" height="14" fill="#94a3b8"/><text x="147" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">NarrativeQA</text>
 </svg>
 <figcaption>The protocol over plain BM25 passages (E) is the best arm on both benchmarks. With an empty memory that always says "I don't know" (C), or an untrained 1.5B model (D), the protocol scores about what the executive knows alone (A).</figcaption>
 </figure>
@@ -109,51 +109,51 @@ The memories follow the paper's recipe at a scale a free GPU can hold. Claude (S
 The arms that read the text: the whole blog in the executive's context (G, which costs 518,000 prompt tokens a question), an agent with grep that reads line ranges (H, what my own blog-writing agent does today), and the protocol over BM25 (I).
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 392" role="img" aria-label="Every arm that reads the text answers above 88 percent. The trained memories answer at most 28 percent of the questions that have an answer and almost never say they do not know; the untrained 1.5B model abstains instead." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="392" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Accuracy (%) on my blog: questions with an answer vs without one</text>
-<text x="20" y="57" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">G whole blog in context</text>
-<rect x="210" y="43" width="336.6" height="12" fill="#2dd4bf" rx="2"/>
-<text x="552.6" y="53" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">99.0</text>
-<rect x="210" y="58" width="332.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="548.52" y="68" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">97.8</text>
-<text x="20" y="97" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">I protocol + BM25</text>
-<rect x="210" y="83" width="317.2" height="12" fill="#2dd4bf" rx="2"/>
-<text x="533.22" y="93" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">93.3</text>
-<rect x="210" y="98" width="332.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="548.52" y="108" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">97.8</text>
-<text x="20" y="137" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">H grep agent</text>
-<rect x="210" y="123" width="315.5" height="12" fill="#2dd4bf" rx="2"/>
-<text x="531.52" y="133" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">92.8</text>
-<rect x="210" y="138" width="294.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="510.78" y="148" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">86.7</text>
-<text x="20" y="177" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">L memory 1.5B, trained</text>
-<rect x="210" y="163" width="96.6" height="12" fill="#2dd4bf" rx="2"/>
-<text x="312.56" y="173" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">28.4</text>
-<rect x="210" y="178" width="7.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="223.48" y="188" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">2.2</text>
-<text x="20" y="217" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">J memory 0.5B, trained</text>
-<rect x="210" y="203" width="55.8" height="12" fill="#2dd4bf" rx="2"/>
-<text x="271.76" y="213" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">16.4</text>
-<rect x="210" y="218" width="30.3" height="12" fill="#f59e0b" rx="2"/>
-<text x="246.26" y="228" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">8.9</text>
-<text x="20" y="257" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">K memory 1.5B, LoRA</text>
-<rect x="210" y="243" width="26.2" height="12" fill="#2dd4bf" rx="2"/>
-<text x="242.18" y="253" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">7.7</text>
-<rect x="210" y="258" width="22.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="238.78" y="268" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">6.7</text>
-<text x="20" y="297" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">L0 same 1.5B, untrained</text>
-<rect x="210" y="283" width="5.1" height="12" fill="#2dd4bf" rx="2"/>
-<text x="221.1" y="293" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">1.5</text>
-<rect x="210" y="298" width="317.2" height="12" fill="#f59e0b" rx="2"/>
-<text x="533.22" y="308" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">93.3</text>
-<text x="20" y="337" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">J0 same 0.5B, untrained</text>
-<rect x="210" y="323" width="8.8" height="12" fill="#2dd4bf" rx="2"/>
-<text x="224.84" y="333" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">2.6</text>
-<rect x="210" y="338" width="22.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="238.78" y="348" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">6.7</text>
-<rect x="210" y="366" width="12" height="10" fill="#2dd4bf"/><text x="228" y="375" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">answer in the blog (65 questions)</text>
-<rect x="440" y="366" width="12" height="10" fill="#f59e0b"/><text x="458" y="375" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">no answer (15)</text>
+<svg viewBox="0 0 600 694" role="img" aria-label="Every arm that reads the text answers above 88 percent. The trained memories answer at most 28 percent of the questions that have an answer and almost never say they do not know; the untrained 1.5B model abstains instead." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="694" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Accuracy (%) on my blog</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">G whole blog in context</text>
+<rect x="20" y="64" width="465.3" height="17" fill="#2dd4bf" rx="2"/>
+<text x="493.3" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">99.0</text>
+<rect x="20" y="85" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97.8</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">I protocol + BM25</text>
+<rect x="20" y="142" width="438.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="466.51" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93.3</text>
+<rect x="20" y="163" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97.8</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">H grep agent</text>
+<rect x="20" y="220" width="436.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="464.16" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">92.8</text>
+<rect x="20" y="241" width="407.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="435.49" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">86.7</text>
+<text x="20" y="290" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L memory 1.5B, trained</text>
+<rect x="20" y="298" width="133.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="161.48" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">28.4</text>
+<rect x="20" y="319" width="10.3" height="17" fill="#f59e0b" rx="2"/>
+<text x="38.34" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2.2</text>
+<text x="20" y="368" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J memory 0.5B, trained</text>
+<rect x="20" y="376" width="77.1" height="17" fill="#2dd4bf" rx="2"/>
+<text x="105.07999999999998" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">16.4</text>
+<rect x="20" y="397" width="41.8" height="17" fill="#f59e0b" rx="2"/>
+<text x="69.83" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">8.9</text>
+<text x="20" y="446" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">K memory 1.5B, LoRA</text>
+<rect x="20" y="454" width="36.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="64.19" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">7.7</text>
+<rect x="20" y="475" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6.7</text>
+<text x="20" y="524" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L0 same 1.5B, untrained</text>
+<rect x="20" y="532" width="7.0" height="17" fill="#2dd4bf" rx="2"/>
+<text x="35.05" y="547" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">1.5</text>
+<rect x="20" y="553" width="438.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="466.51" y="568" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93.3</text>
+<text x="20" y="602" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J0 same 0.5B, untrained</text>
+<rect x="20" y="610" width="12.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="40.22" y="625" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2.6</text>
+<rect x="20" y="631" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="646" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6.7</text>
+<rect x="20" y="664" width="14" height="14" fill="#2dd4bf"/><text x="40" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">answer in the blog (65 q.)</text>
+<rect x="298" y="664" width="14" height="14" fill="#f59e0b"/><text x="318" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">no answer (15)</text>
 </svg>
 <figcaption>The arms that read the text answer almost everything. The trained memories answer at most 28 % of the questions that have an answer, and they almost never say they don't know. Untrained, the same 1.5B model abstains on 93 % of the questions without an answer and gets almost none of the others.</figcaption>
 </figure>
@@ -183,59 +183,59 @@ The untrained models show where that comes from. Qwen 1.5B before training says 
 Each answer was coded as the new value, the old one, both, "I don't know" or another value, by a judge that saw the two values as A and B in a random order and did not know which was new. I checked 24 of its codes by hand; all 24 were right.
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 274" role="img" aria-label="After the update, the index rebuilt on the new text gives the new value 93 percent of the time and keeps its controls; every memory in weights gives it 19 to 56 percent of the time, keeps the old value in up to 44 percent, and loses accuracy on facts no edit touched." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="274" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Direct question on an edited fact (% of answers)</text>
-<text x="560" y="24" fill="#94a3b8" font-size="11" text-anchor="end" font-weight="normal">controls</text>
-<text x="20" y="61" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">M index rebuilt on v2</text>
-<rect x="190.0" y="46" width="278.4" height="20" fill="#2dd4bf"/>
-<text x="329.2" y="60" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">93</text>
-<rect x="468.4" y="46" width="12.9" height="20" fill="#f59e0b"/>
-<rect x="481.3" y="46" width="8.7" height="20" fill="#64748b"/>
-<text x="560" y="61" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">97%</text>
-<text x="20" y="101" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">N index of v1 + v2</text>
-<rect x="190.0" y="86" width="130.5" height="20" fill="#2dd4bf"/>
-<text x="255.25" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">44</text>
-<rect x="320.5" y="86" width="52.2" height="20" fill="#f59e0b"/>
-<text x="346.6" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">17</text>
-<rect x="372.7" y="86" width="73.8" height="20" fill="#e2e8f0"/>
-<text x="409.59999999999997" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">25</text>
-<rect x="446.5" y="86" width="34.8" height="20" fill="#94a3b8"/>
-<text x="463.9" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">12</text>
-<rect x="481.3" y="86" width="8.7" height="20" fill="#64748b"/>
-<text x="560" y="101" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">97%</text>
-<text x="20" y="141" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">O memory retrained on v2</text>
-<rect x="190.0" y="126" width="126.0" height="20" fill="#2dd4bf"/>
-<text x="253.0" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">42</text>
-<rect x="316.0" y="126" width="52.2" height="20" fill="#f59e0b"/>
-<text x="342.1" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">17</text>
-<rect x="368.2" y="126" width="17.4" height="20" fill="#94a3b8"/>
-<rect x="385.6" y="126" width="104.4" height="20" fill="#64748b"/>
-<text x="437.79999999999995" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">35</text>
-<text x="560" y="141" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">42%</text>
-<text x="20" y="181" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">P memory + edited pairs</text>
-<rect x="190.0" y="166" width="169.5" height="20" fill="#2dd4bf"/>
-<text x="274.75" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">56</text>
-<rect x="359.5" y="166" width="60.9" height="20" fill="#f59e0b"/>
-<text x="389.95" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">20</text>
-<rect x="420.4" y="166" width="4.2" height="20" fill="#e2e8f0"/>
-<rect x="424.6" y="166" width="65.1" height="20" fill="#64748b"/>
-<text x="457.15" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">22</text>
-<text x="560" y="181" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">29%</text>
-<text x="20" y="221" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">Q memory merged (TIES)</text>
-<rect x="190.0" y="206" width="56.4" height="20" fill="#2dd4bf"/>
-<text x="218.2" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">19</text>
-<rect x="246.4" y="206" width="130.5" height="20" fill="#f59e0b"/>
-<text x="311.65" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">44</text>
-<rect x="376.9" y="206" width="12.9" height="20" fill="#94a3b8"/>
-<rect x="389.8" y="206" width="99.9" height="20" fill="#64748b"/>
-<text x="439.74999999999994" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">33</text>
-<text x="560" y="221" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">29%</text>
-<rect x="190" y="250" width="11" height="10" fill="#2dd4bf"/><text x="205" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">new value</text>
-<rect x="271" y="250" width="11" height="10" fill="#f59e0b"/><text x="286" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">old value</text>
-<rect x="352" y="250" width="11" height="10" fill="#e2e8f0"/><text x="367" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">both</text>
-<rect x="403" y="250" width="11" height="10" fill="#94a3b8"/><text x="418" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">don't know</text>
-<rect x="490" y="250" width="11" height="10" fill="#64748b"/><text x="505" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">other value</text>
+<svg viewBox="0 0 600 376" role="img" aria-label="After the update, the index rebuilt on the new text gives the new value 93 percent of the time and keeps its controls; every memory in weights gives it 19 to 56 percent of the time, keeps the old value in up to 44 percent, and loses accuracy on facts no edit touched." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="376" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Direct question on an edited fact (% of answers)</text>
+<text x="580" y="26" fill="#94a3b8" font-size="15" text-anchor="end" font-weight="normal">controls</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">M index rebuilt on v2</text>
+<rect x="20.0" y="64" width="408.3" height="24" fill="#2dd4bf"/>
+<text x="224.16" y="82" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">93</text>
+<rect x="428.3" y="64" width="18.9" height="24" fill="#f59e0b"/>
+<rect x="447.2" y="64" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="82" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="116" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">N index of v1 + v2</text>
+<rect x="20.0" y="124" width="191.4" height="24" fill="#2dd4bf"/>
+<text x="115.7" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="211.4" y="124" width="76.6" height="24" fill="#f59e0b"/>
+<text x="249.68" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="288.0" y="124" width="108.2" height="24" fill="#e2e8f0"/>
+<text x="342.08" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">25</text>
+<rect x="396.2" y="124" width="51.0" height="24" fill="#94a3b8"/>
+<text x="421.71999999999997" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">12</text>
+<rect x="447.2" y="124" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="142" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="176" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">O memory retrained on v2</text>
+<rect x="20.0" y="184" width="184.8" height="24" fill="#2dd4bf"/>
+<text x="112.4" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">42</text>
+<rect x="204.8" y="184" width="76.6" height="24" fill="#f59e0b"/>
+<text x="243.08" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="281.4" y="184" width="25.5" height="24" fill="#94a3b8"/>
+<rect x="306.9" y="184" width="153.1" height="24" fill="#64748b"/>
+<text x="383.44" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">35</text>
+<text x="580" y="202" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">42%</text>
+<text x="20" y="236" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">P memory + edited pairs</text>
+<rect x="20.0" y="244" width="248.6" height="24" fill="#2dd4bf"/>
+<text x="144.3" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">56</text>
+<rect x="268.6" y="244" width="89.3" height="24" fill="#f59e0b"/>
+<text x="313.26" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">20</text>
+<rect x="357.9" y="244" width="6.2" height="24" fill="#e2e8f0"/>
+<rect x="364.1" y="244" width="95.5" height="24" fill="#64748b"/>
+<text x="411.82000000000005" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">22</text>
+<text x="580" y="262" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<text x="20" y="296" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">Q memory merged (TIES)</text>
+<rect x="20.0" y="304" width="82.7" height="24" fill="#2dd4bf"/>
+<text x="61.36" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">19</text>
+<rect x="102.7" y="304" width="191.4" height="24" fill="#f59e0b"/>
+<text x="198.42000000000002" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="294.1" y="304" width="18.9" height="24" fill="#94a3b8"/>
+<rect x="313.0" y="304" width="146.5" height="24" fill="#64748b"/>
+<text x="386.3" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">33</text>
+<text x="580" y="322" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<rect x="20" y="344" width="14" height="14" fill="#2dd4bf"/><text x="40" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">new value</text>
+<rect x="138.5" y="344" width="14" height="14" fill="#f59e0b"/><text x="158.5" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">old value</text>
+<rect x="257.0" y="344" width="14" height="14" fill="#e2e8f0"/><text x="277.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">both</text>
+<rect x="333.0" y="344" width="14" height="14" fill="#94a3b8"/><text x="353.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">don't know</text>
+<rect x="460.0" y="344" width="14" height="14" fill="#64748b"/><text x="480.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">other value</text>
 </svg>
 <figcaption>Asked for an edited fact, the rebuilt index gives the new value 93 % of the time. The memories give it 19 to 56 % of the time and keep the old one in up to 44 %. On the right, accuracy on facts that no edit touched: the index keeps it; every memory update loses some.</figcaption>
 </figure>

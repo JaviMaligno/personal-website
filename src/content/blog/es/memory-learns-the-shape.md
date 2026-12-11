@@ -36,41 +36,41 @@ Esas dos lecturas fijan los experimentos: el brazo que el paper deja fuera, una 
 **Ejecuté el protocolo con un índice de palabras clave como memoria, y ganó a todos los demás brazos que ejecuté.** El mismo ejecutivo que el paper (Gemini-3-Flash) y los mismos dos benchmarks públicos: MuSiQue, preguntas de varios saltos sobre párrafos de Wikipedia, y NarrativeQA, preguntas sobre libros enteros. Tres corridas de 300 y 293 preguntas, juzgadas por Gemini-3.1-Flash-Lite, un modelo más pequeño de la misma familia, contra las respuestas de referencia.
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 338" role="img" aria-label="En MuSiQue y NarrativeQA el protocolo de varios turnos sobre pasajes de BM25 (E) es el que más acierta; el protocolo con una memoria vacía o sin entrenar (C, D) saca más o menos lo mismo que el libro cerrado (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="338" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Acierto (%), media de 3 corridas</text>
-<text x="20" y="59" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">A libro cerrado</text>
-<rect x="230" y="44" width="168.0" height="13" fill="#64748b" rx="2"/>
-<text x="403.97" y="55" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">50,9</text>
-<rect x="230" y="61" width="149.2" height="13" fill="#94a3b8" rx="2"/>
-<text x="385.16" y="72" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">45,2</text>
-<text x="20" y="103" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">B BM25, una pasada</text>
-<rect x="230" y="88" width="205.3" height="13" fill="#64748b" rx="2"/>
-<text x="441.26" y="99" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">62,2</text>
-<rect x="230" y="105" width="212.2" height="13" fill="#94a3b8" rx="2"/>
-<text x="448.19" y="116" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">64,3</text>
-<text x="20" y="147" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">C protocolo, memoria vacía</text>
-<rect x="230" y="132" width="160.4" height="13" fill="#64748b" rx="2"/>
-<text x="396.38" y="143" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">48,6</text>
-<rect x="230" y="149" width="158.1" height="13" fill="#94a3b8" rx="2"/>
-<text x="394.07" y="160" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47,9</text>
-<text x="20" y="191" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">D protocolo, 1,5B sin entrenar</text>
-<rect x="230" y="176" width="156.4" height="13" fill="#64748b" rx="2"/>
-<text x="392.41999999999996" y="187" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47,4</text>
-<rect x="230" y="193" width="157.4" height="13" fill="#94a3b8" rx="2"/>
-<text x="393.41" y="204" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">47,7</text>
-<text x="20" y="235" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">F protocolo, BM25 leído por el 1,5B</text>
-<rect x="230" y="220" width="210.9" height="13" fill="#64748b" rx="2"/>
-<text x="446.87" y="231" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">63,9</text>
-<rect x="230" y="237" width="169.9" height="13" fill="#94a3b8" rx="2"/>
-<text x="405.95" y="248" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">51,5</text>
-<text x="20" y="279" fill="#5eead4" font-size="12" text-anchor="start" font-weight="bold">E protocolo, pasajes de BM25</text>
-<rect x="230" y="264" width="229.0" height="13" fill="#2dd4bf" rx="2"/>
-<text x="465.02000000000004" y="275" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">69,4</text>
-<rect x="230" y="281" width="228.7" height="13" fill="#5eead4" rx="2"/>
-<text x="464.69" y="292" fill="#e2e8f0" font-size="11" text-anchor="start" font-weight="normal">69,3</text>
-<rect x="230" y="312" width="12" height="10" fill="#64748b"/><text x="248" y="321" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">MuSiQue</text>
-<rect x="330" y="312" width="12" height="10" fill="#94a3b8"/><text x="348" y="321" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">NarrativeQA</text>
+<svg viewBox="0 0 600 538" role="img" aria-label="En MuSiQue y NarrativeQA el protocolo de varios turnos sobre pasajes de BM25 (E) es el que más acierta; el protocolo con una memoria vacía o sin entrenar (C, D) saca más o menos lo mismo que el libro cerrado (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="538" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Acierto (%), media de 3 corridas</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">A libro cerrado</text>
+<rect x="20" y="64" width="239.2" height="17" fill="#64748b" rx="2"/>
+<text x="267.23" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">50,9</text>
+<rect x="20" y="85" width="212.4" height="17" fill="#94a3b8" rx="2"/>
+<text x="240.44" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">45,2</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">B BM25, una pasada</text>
+<rect x="20" y="142" width="292.3" height="17" fill="#64748b" rx="2"/>
+<text x="320.34" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">62,2</text>
+<rect x="20" y="163" width="302.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="330.21" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">64,3</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">C protocolo, memoria vacía</text>
+<rect x="20" y="220" width="228.4" height="17" fill="#64748b" rx="2"/>
+<text x="256.41999999999996" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">48,6</text>
+<rect x="20" y="241" width="225.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="253.13" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47,9</text>
+<text x="20" y="290" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">D protocolo, 1,5B sin entrenar</text>
+<rect x="20" y="298" width="222.8" height="17" fill="#64748b" rx="2"/>
+<text x="250.78" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47,4</text>
+<rect x="20" y="319" width="224.2" height="17" fill="#94a3b8" rx="2"/>
+<text x="252.19" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">47,7</text>
+<text x="20" y="368" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">F protocolo, BM25 leído por el 1,5B</text>
+<rect x="20" y="376" width="300.3" height="17" fill="#64748b" rx="2"/>
+<text x="328.33" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">63,9</text>
+<rect x="20" y="397" width="242.1" height="17" fill="#94a3b8" rx="2"/>
+<text x="270.05" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">51,5</text>
+<text x="20" y="446" fill="#5eead4" font-size="18" text-anchor="start" font-weight="bold">E protocolo, pasajes de BM25</text>
+<rect x="20" y="454" width="326.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="354.18000000000006" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69,4</text>
+<rect x="20" y="475" width="325.7" height="17" fill="#5eead4" rx="2"/>
+<text x="353.71" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">69,3</text>
+<rect x="20" y="508" width="14" height="14" fill="#64748b"/><text x="40" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">MuSiQue</text>
+<rect x="127" y="508" width="14" height="14" fill="#94a3b8"/><text x="147" y="521" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">NarrativeQA</text>
 </svg>
 <figcaption>El protocolo sobre pasajes de BM25 (E) es el mejor brazo en los dos benchmarks. Con una memoria vacía que siempre dice «no lo sé» (C), o con un 1,5B sin entrenar (D), el protocolo saca más o menos lo que el ejecutivo sabe solo (A).</figcaption>
 </figure>
@@ -92,51 +92,51 @@ Las memorias siguen la receta del paper a la escala que cabe en una GPU gratuita
 Los brazos que leen el texto: el blog entero en el contexto del ejecutivo (G, que cuesta 518.000 tokens de prompt por pregunta), un agente con grep que lee rangos de líneas (H, lo que hace hoy mi propio agente de escritura del blog) y el protocolo sobre BM25 (I).
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 392" role="img" aria-label="Todos los brazos que leen el texto aciertan por encima del 88 por ciento. Las memorias entrenadas aciertan como mucho el 28 por ciento de las preguntas con respuesta y casi nunca dicen que no lo saben; el modelo de 1,5B sin entrenar se abstiene." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="392" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Acierto (%) en mi blog: preguntas con respuesta y sin ella</text>
-<text x="20" y="57" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">G blog entero en contexto</text>
-<rect x="210" y="43" width="336.6" height="12" fill="#2dd4bf" rx="2"/>
-<text x="552.6" y="53" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">99,0</text>
-<rect x="210" y="58" width="332.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="548.52" y="68" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">97,8</text>
-<text x="20" y="97" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">I protocolo + BM25</text>
-<rect x="210" y="83" width="317.2" height="12" fill="#2dd4bf" rx="2"/>
-<text x="533.22" y="93" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">93,3</text>
-<rect x="210" y="98" width="332.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="548.52" y="108" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">97,8</text>
-<text x="20" y="137" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">H agente con grep</text>
-<rect x="210" y="123" width="315.5" height="12" fill="#2dd4bf" rx="2"/>
-<text x="531.52" y="133" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">92,8</text>
-<rect x="210" y="138" width="294.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="510.78" y="148" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">86,7</text>
-<text x="20" y="177" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">L memoria 1,5B, entrenada</text>
-<rect x="210" y="163" width="96.6" height="12" fill="#2dd4bf" rx="2"/>
-<text x="312.56" y="173" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">28,4</text>
-<rect x="210" y="178" width="7.5" height="12" fill="#f59e0b" rx="2"/>
-<text x="223.48" y="188" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">2,2</text>
-<text x="20" y="217" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">J memoria 0,5B, entrenada</text>
-<rect x="210" y="203" width="55.8" height="12" fill="#2dd4bf" rx="2"/>
-<text x="271.76" y="213" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">16,4</text>
-<rect x="210" y="218" width="30.3" height="12" fill="#f59e0b" rx="2"/>
-<text x="246.26" y="228" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">8,9</text>
-<text x="20" y="257" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">K memoria 1,5B, LoRA</text>
-<rect x="210" y="243" width="26.2" height="12" fill="#2dd4bf" rx="2"/>
-<text x="242.18" y="253" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">7,7</text>
-<rect x="210" y="258" width="22.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="238.78" y="268" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">6,7</text>
-<text x="20" y="297" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">L0 el mismo 1,5B, sin entrenar</text>
-<rect x="210" y="283" width="5.1" height="12" fill="#2dd4bf" rx="2"/>
-<text x="221.1" y="293" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">1,5</text>
-<rect x="210" y="298" width="317.2" height="12" fill="#f59e0b" rx="2"/>
-<text x="533.22" y="308" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">93,3</text>
-<text x="20" y="337" fill="#fbbf24" font-size="12" text-anchor="start" font-weight="normal">J0 el mismo 0,5B, sin entrenar</text>
-<rect x="210" y="323" width="8.8" height="12" fill="#2dd4bf" rx="2"/>
-<text x="224.84" y="333" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">2,6</text>
-<rect x="210" y="338" width="22.8" height="12" fill="#f59e0b" rx="2"/>
-<text x="238.78" y="348" fill="#e2e8f0" font-size="10.5" text-anchor="start" font-weight="normal">6,7</text>
-<rect x="210" y="366" width="12" height="10" fill="#2dd4bf"/><text x="228" y="375" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">respuesta en el blog (65 preguntas)</text>
-<rect x="440" y="366" width="12" height="10" fill="#f59e0b"/><text x="458" y="375" fill="#94a3b8" font-size="11" text-anchor="start" font-weight="normal">sin respuesta (15)</text>
+<svg viewBox="0 0 600 694" role="img" aria-label="Todos los brazos que leen el texto aciertan por encima del 88 por ciento. Las memorias entrenadas aciertan como mucho el 28 por ciento de las preguntas con respuesta y casi nunca dicen que no lo saben; el modelo de 1,5B sin entrenar se abstiene." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="694" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Acierto (%) en mi blog</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">G blog entero en contexto</text>
+<rect x="20" y="64" width="465.3" height="17" fill="#2dd4bf" rx="2"/>
+<text x="493.3" y="79" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">99,0</text>
+<rect x="20" y="85" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="100" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97,8</text>
+<text x="20" y="134" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">I protocolo + BM25</text>
+<rect x="20" y="142" width="438.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="466.51" y="157" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93,3</text>
+<rect x="20" y="163" width="459.7" height="17" fill="#f59e0b" rx="2"/>
+<text x="487.66" y="178" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">97,8</text>
+<text x="20" y="212" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">H agente con grep</text>
+<rect x="20" y="220" width="436.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="464.16" y="235" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">92,8</text>
+<rect x="20" y="241" width="407.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="435.49" y="256" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">86,7</text>
+<text x="20" y="290" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L memoria 1,5B, entrenada</text>
+<rect x="20" y="298" width="133.5" height="17" fill="#2dd4bf" rx="2"/>
+<text x="161.48" y="313" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">28,4</text>
+<rect x="20" y="319" width="10.3" height="17" fill="#f59e0b" rx="2"/>
+<text x="38.34" y="334" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2,2</text>
+<text x="20" y="368" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J memoria 0,5B, entrenada</text>
+<rect x="20" y="376" width="77.1" height="17" fill="#2dd4bf" rx="2"/>
+<text x="105.07999999999998" y="391" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">16,4</text>
+<rect x="20" y="397" width="41.8" height="17" fill="#f59e0b" rx="2"/>
+<text x="69.83" y="412" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">8,9</text>
+<text x="20" y="446" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">K memoria 1,5B, LoRA</text>
+<rect x="20" y="454" width="36.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="64.19" y="469" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">7,7</text>
+<rect x="20" y="475" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="490" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6,7</text>
+<text x="20" y="524" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">L0 el mismo 1,5B, sin entrenar</text>
+<rect x="20" y="532" width="7.0" height="17" fill="#2dd4bf" rx="2"/>
+<text x="35.05" y="547" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">1,5</text>
+<rect x="20" y="553" width="438.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="466.51" y="568" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">93,3</text>
+<text x="20" y="602" fill="#fbbf24" font-size="18" text-anchor="start" font-weight="bold">J0 el mismo 0,5B, sin entrenar</text>
+<rect x="20" y="610" width="12.2" height="17" fill="#2dd4bf" rx="2"/>
+<text x="40.22" y="625" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">2,6</text>
+<rect x="20" y="631" width="31.5" height="17" fill="#f59e0b" rx="2"/>
+<text x="59.489999999999995" y="646" fill="#e2e8f0" font-size="16" text-anchor="start" font-weight="normal">6,7</text>
+<rect x="20" y="664" width="14" height="14" fill="#2dd4bf"/><text x="40" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">con respuesta (65)</text>
+<rect x="298" y="664" width="14" height="14" fill="#f59e0b"/><text x="318" y="677" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">sin respuesta (15)</text>
 </svg>
 <figcaption>Los brazos que leen el texto lo aciertan casi todo. Las memorias entrenadas aciertan como mucho el 28 % de las preguntas que tienen respuesta, y casi nunca dicen que no lo saben. Sin entrenar, el mismo modelo de 1,5B se abstiene en el 93 % de las preguntas sin respuesta y no acierta casi ninguna de las demás.</figcaption>
 </figure>
@@ -166,59 +166,59 @@ Los modelos sin entrenar enseñan de dónde viene. Qwen 1,5B antes de entrenar d
 Cada respuesta se codificó como valor nuevo, valor viejo, los dos, «no lo sé» u otro valor, con un juez que veía los dos valores como A y B en orden aleatorio y no sabía cuál era el nuevo. Revisé a mano 24 de sus códigos; los 24 estaban bien.
 
 <figure class="mm-fig">
-<svg viewBox="0 0 600 274" role="img" aria-label="Tras la actualización, el índice rehecho con el texto nuevo da el valor nuevo el 93 por ciento de las veces y conserva los controles; cada memoria en pesos lo da entre el 19 y el 56 por ciento, mantiene el viejo hasta en el 44 por ciento y pierde acierto en datos que ninguna edición tocó." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
-<rect width="600" height="274" fill="#1a1a24" rx="8"/>
-<text x="20" y="24" fill="#94a3b8" font-size="12" text-anchor="start" font-weight="normal">Pregunta directa sobre un dato editado (% de respuestas)</text>
-<text x="560" y="24" fill="#94a3b8" font-size="11" text-anchor="end" font-weight="normal">controles</text>
-<text x="20" y="61" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">M índice rehecho con v2</text>
-<rect x="190.0" y="46" width="278.4" height="20" fill="#2dd4bf"/>
-<text x="329.2" y="60" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">93</text>
-<rect x="468.4" y="46" width="12.9" height="20" fill="#f59e0b"/>
-<rect x="481.3" y="46" width="8.7" height="20" fill="#64748b"/>
-<text x="560" y="61" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">97%</text>
-<text x="20" y="101" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">N índice de v1 + v2</text>
-<rect x="190.0" y="86" width="130.5" height="20" fill="#2dd4bf"/>
-<text x="255.25" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">44</text>
-<rect x="320.5" y="86" width="52.2" height="20" fill="#f59e0b"/>
-<text x="346.6" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">17</text>
-<rect x="372.7" y="86" width="73.8" height="20" fill="#e2e8f0"/>
-<text x="409.59999999999997" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">25</text>
-<rect x="446.5" y="86" width="34.8" height="20" fill="#94a3b8"/>
-<text x="463.9" y="100" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">12</text>
-<rect x="481.3" y="86" width="8.7" height="20" fill="#64748b"/>
-<text x="560" y="101" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">97%</text>
-<text x="20" y="141" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">O memoria reentrenada con v2</text>
-<rect x="190.0" y="126" width="126.0" height="20" fill="#2dd4bf"/>
-<text x="253.0" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">42</text>
-<rect x="316.0" y="126" width="52.2" height="20" fill="#f59e0b"/>
-<text x="342.1" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">17</text>
-<rect x="368.2" y="126" width="17.4" height="20" fill="#94a3b8"/>
-<rect x="385.6" y="126" width="104.4" height="20" fill="#64748b"/>
-<text x="437.79999999999995" y="140" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">35</text>
-<text x="560" y="141" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">42%</text>
-<text x="20" y="181" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">P memoria + pares editados</text>
-<rect x="190.0" y="166" width="169.5" height="20" fill="#2dd4bf"/>
-<text x="274.75" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">56</text>
-<rect x="359.5" y="166" width="60.9" height="20" fill="#f59e0b"/>
-<text x="389.95" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">20</text>
-<rect x="420.4" y="166" width="4.2" height="20" fill="#e2e8f0"/>
-<rect x="424.6" y="166" width="65.1" height="20" fill="#64748b"/>
-<text x="457.15" y="180" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">22</text>
-<text x="560" y="181" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">29%</text>
-<text x="20" y="221" fill="#e2e8f0" font-size="12" text-anchor="start" font-weight="normal">Q memoria fusionada (TIES)</text>
-<rect x="190.0" y="206" width="56.4" height="20" fill="#2dd4bf"/>
-<text x="218.2" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">19</text>
-<rect x="246.4" y="206" width="130.5" height="20" fill="#f59e0b"/>
-<text x="311.65" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">44</text>
-<rect x="376.9" y="206" width="12.9" height="20" fill="#94a3b8"/>
-<rect x="389.8" y="206" width="99.9" height="20" fill="#64748b"/>
-<text x="439.74999999999994" y="220" fill="#1a1a24" font-size="10.5" text-anchor="middle" font-weight="bold">33</text>
-<text x="560" y="221" fill="#e2e8f0" font-size="12" text-anchor="end" font-weight="normal">29%</text>
-<rect x="190" y="250" width="11" height="10" fill="#2dd4bf"/><text x="205" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">valor nuevo</text>
-<rect x="271" y="250" width="11" height="10" fill="#f59e0b"/><text x="286" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">valor viejo</text>
-<rect x="352" y="250" width="11" height="10" fill="#e2e8f0"/><text x="367" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">los dos</text>
-<rect x="403" y="250" width="11" height="10" fill="#94a3b8"/><text x="418" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">no lo sé</text>
-<rect x="490" y="250" width="11" height="10" fill="#64748b"/><text x="505" y="259" fill="#94a3b8" font-size="10.5" text-anchor="start" font-weight="normal">otro valor</text>
+<svg viewBox="0 0 600 376" role="img" aria-label="Tras la actualización, el índice rehecho con el texto nuevo da el valor nuevo el 93 por ciento de las veces y conserva los controles; cada memoria en pesos lo da entre el 19 y el 56 por ciento, mantiene el viejo hasta en el 44 por ciento y pierde acierto en datos que ninguna edición tocó." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
+<rect width="600" height="376" fill="#1a1a24" rx="8"/>
+<text x="20" y="26" fill="#94a3b8" font-size="17" text-anchor="start" font-weight="normal">Pregunta directa sobre un dato editado (%)</text>
+<text x="580" y="26" fill="#94a3b8" font-size="15" text-anchor="end" font-weight="normal">controles</text>
+<text x="20" y="56" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">M índice rehecho con v2</text>
+<rect x="20.0" y="64" width="408.3" height="24" fill="#2dd4bf"/>
+<text x="224.16" y="82" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">93</text>
+<rect x="428.3" y="64" width="18.9" height="24" fill="#f59e0b"/>
+<rect x="447.2" y="64" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="82" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="116" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">N índice de v1 + v2</text>
+<rect x="20.0" y="124" width="191.4" height="24" fill="#2dd4bf"/>
+<text x="115.7" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="211.4" y="124" width="76.6" height="24" fill="#f59e0b"/>
+<text x="249.68" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="288.0" y="124" width="108.2" height="24" fill="#e2e8f0"/>
+<text x="342.08" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">25</text>
+<rect x="396.2" y="124" width="51.0" height="24" fill="#94a3b8"/>
+<text x="421.71999999999997" y="142" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">12</text>
+<rect x="447.2" y="124" width="12.8" height="24" fill="#64748b"/>
+<text x="580" y="142" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">97%</text>
+<text x="20" y="176" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">O memoria reentrenada con v2</text>
+<rect x="20.0" y="184" width="184.8" height="24" fill="#2dd4bf"/>
+<text x="112.4" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">42</text>
+<rect x="204.8" y="184" width="76.6" height="24" fill="#f59e0b"/>
+<text x="243.08" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">17</text>
+<rect x="281.4" y="184" width="25.5" height="24" fill="#94a3b8"/>
+<rect x="306.9" y="184" width="153.1" height="24" fill="#64748b"/>
+<text x="383.44" y="202" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">35</text>
+<text x="580" y="202" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">42%</text>
+<text x="20" y="236" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">P memoria + pares editados</text>
+<rect x="20.0" y="244" width="248.6" height="24" fill="#2dd4bf"/>
+<text x="144.3" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">56</text>
+<rect x="268.6" y="244" width="89.3" height="24" fill="#f59e0b"/>
+<text x="313.26" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">20</text>
+<rect x="357.9" y="244" width="6.2" height="24" fill="#e2e8f0"/>
+<rect x="364.1" y="244" width="95.5" height="24" fill="#64748b"/>
+<text x="411.82000000000005" y="262" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">22</text>
+<text x="580" y="262" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<text x="20" y="296" fill="#e2e8f0" font-size="18" text-anchor="start" font-weight="normal">Q memoria fusionada (TIES)</text>
+<rect x="20.0" y="304" width="82.7" height="24" fill="#2dd4bf"/>
+<text x="61.36" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">19</text>
+<rect x="102.7" y="304" width="191.4" height="24" fill="#f59e0b"/>
+<text x="198.42000000000002" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">44</text>
+<rect x="294.1" y="304" width="18.9" height="24" fill="#94a3b8"/>
+<rect x="313.0" y="304" width="146.5" height="24" fill="#64748b"/>
+<text x="386.3" y="322" fill="#1a1a24" font-size="15" text-anchor="middle" font-weight="bold">33</text>
+<text x="580" y="322" fill="#e2e8f0" font-size="17" text-anchor="end" font-weight="normal">29%</text>
+<rect x="20" y="344" width="14" height="14" fill="#2dd4bf"/><text x="40" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">valor nuevo</text>
+<rect x="138.5" y="344" width="14" height="14" fill="#f59e0b"/><text x="158.5" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">valor viejo</text>
+<rect x="257.0" y="344" width="14" height="14" fill="#e2e8f0"/><text x="277.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">los dos</text>
+<rect x="333.0" y="344" width="14" height="14" fill="#94a3b8"/><text x="353.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">no lo sé</text>
+<rect x="460.0" y="344" width="14" height="14" fill="#64748b"/><text x="480.0" y="357" fill="#94a3b8" font-size="16" text-anchor="start" font-weight="normal">otro valor</text>
 </svg>
 <figcaption>Al preguntar por un dato editado, el índice reconstruido da el valor nuevo el 93 % de las veces. Las memorias lo dan entre el 19 y el 56 % y mantienen el viejo hasta en el 44 %. A la derecha, el acierto en datos que ninguna edición tocó: el índice lo conserva; cada actualización de la memoria pierde algo.</figcaption>
 </figure>
