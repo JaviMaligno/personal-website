@@ -50,7 +50,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--groups", default=str(HERE / "data" / "exp2_groups.json"))
     ap.add_argument("--out", default=str(HERE / "data" / "exp2_pairs.jsonl"))
+    ap.add_argument("--gen", default=None,
+                    help="generation folder (default runs/exp2_gen; experiment 3: runs/exp3_gen_v2)")
     args = ap.parse_args(argv)
+    if args.gen:
+        global GEN
+        GEN = Path(args.gen)
     spec = json.loads(Path(args.groups).read_text(encoding="utf-8"))
     rows = collect(spec["groups"], spec.get("ungrouped", []))
     kept = dedup(rows)

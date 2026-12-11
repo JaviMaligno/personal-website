@@ -27,6 +27,11 @@ HERE = Path(__file__).parent
 BLOG = HERE.parent.parent / "src" / "content" / "blog" / "en"
 PROMPTS = HERE / "prompts"
 OUT = HERE / "runs" / "exp2_gen"
+# --version v2 (experiment 3): output in runs/exp3_gen_v2; a step whose inputs no edit touches
+# is read from the v1 cache instead of being generated again
+FALLBACK = None
+AFFECTED = set()
+EDITS = {"e": None}
 MODEL = "sonnet"
 VERIFY_BATCH = 80
 
@@ -61,7 +66,11 @@ def article(slug):
     front, body = (m.group(1), m.group(2)) if m else ("", raw)
     title = re.search(r'^title:\s*"?(.*?)"?\s*$', front, re.M)
     date = re.search(r"^pubDate:\s*(\S+)", front, re.M)
-    text = (f"# {title.group(1)}\n\n" if title else "") + body.strip()
+    body = body.strip()
+    if EDITS["e"] is not None:
+        from exp3_corpus import apply_edits
+        body = apply_edits(slug, body, EDITS["e"])
+    text = (f"# {title.group(1)}\n\n" if title else "") + body
     return text, date.group(1) if date else "unknown"
 
 
@@ -108,10 +117,21 @@ class OutOfTime(Exception):
 DEADLINE = {"t": None}  # --deadline: no new call starts after this time; done steps are kept
 
 
-def cached(slug, step, fn):
+def _affected(slug, step):
+    # step 5 callers pass `affected` explicitly; a group step without it is regenerated
+    return slug.startswith("_groups/") or slug in AFFECTED
+
+
+def cached(slug, step, fn, affected=None):
     path = OUT / slug / f"{step}.json"
     if path.exists():
         return json.loads(path.read_text(encoding="utf-8"))
+    if FALLBACK is not None and not (_affected(slug, step) if affected is None else affected):
+        old = FALLBACK / slug / f"{step}.json"
+        if old.exists():  # copied, so the v2 folder holds the whole training set
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(old.read_text(encoding="utf-8"), encoding="utf-8")
+            return json.loads(path.read_text(encoding="utf-8"))
     if DEADLINE["t"] is not None and time.time() > DEADLINE["t"]:
         raise OutOfTime(f"{slug}/{step}")
     res = fn()
@@ -188,7 +208,8 @@ def per_group(name, slugs):
                           if len(sub) > 2 else "__".join(sub))
         pairs += cached(f"_groups/{name}", key, lambda sub=sub: call(
             fill("gen5_cross.txt", group=f"{name} ({', '.join(sub)})", pairs=lines(sub)),
-            CROSS, f"group:{name}:5:{len(sub)}")["pairs"])
+            CROSS, f"group:{name}:5:{len(sub)}")["pairs"],
+            affected=any(s in AFFECTED for s in sub))
     return pairs
 
 
@@ -197,11 +218,19 @@ def main(argv=None):
     ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--groups", default=None, help="JSON {group: [slugs]}")
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--version", choices=["v1", "v2"], default="v1",
+                    help="v2: experiment 3's edited corpus, output in runs/exp3_gen_v2")
     ap.add_argument("--deadline", type=float, default=None,
                     help="seconds; start no new call after that (run in foreground slices)")
     args = ap.parse_args(argv)
     if args.deadline:
         DEADLINE["t"] = time.time() + args.deadline
+    if args.version == "v2":
+        global OUT, FALLBACK, AFFECTED
+        from exp3_corpus import edited_slugs, load_edits
+        EDITS["e"] = load_edits()
+        FALLBACK, OUT = OUT, HERE / "runs" / "exp3_gen_v2"
+        AFFECTED = edited_slugs(EDITS["e"])
     ungrouped = []
     if args.pilot or not args.groups:
         groups = PILOT_GROUPS
