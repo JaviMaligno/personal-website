@@ -2321,3 +2321,20 @@ A small warehouse shelf grid anchors the lower centre as a secondary domain deta
 
 Opaque graphite background, teal structural elements, warm amber correction highlights and off-white cards and lettering. No logos, no brand names, no people, no humanoid robots, no headline, no paragraphs, no purple gradient blobs, no bokeh, no watermark.
 ```
+
+
+## The Memory Learned the Shape, Not the Fact — 2026-12-11
+
+- Article: `src/content/blog/en/memory-learns-the-shape.md`
+- Image: `public/blog/memory-learns-the-shape.png`
+- Generator: built-in `image_gen` via Codex, 1020x510.
+
+```text
+Create a 1020×510 landscape blog hero for “The Memory Learned the Shape, Not the Fact”. Keep the title outside the artwork. Draw two working systems side by side on matte graphite, like a cutaway illustration in a technical magazine. Use crisp bitmap edges, warm off-white paper, shallow relief, generous spacing and precise arrows.
+
+Left: a small chip labelled “MEMORY” fills in a question card. The card asks “How many days?” and its answer slot confidently reads “43 days” in bold amber. Tucked behind it, a faded training card clearly reads “53 days”. Align the units so the changed digit catches the eye. Place a small amber training-loss curve beside the chip, descending in three steps. Label it “loss” and leave its axes unnumbered.
+
+Right: an open drawer of indexed documents exchanges cards with a noticeably larger chip labelled “EXECUTIVE”. Show a teal arrow from the executive back to the drawer carrying the follow-up slips “Which bug?” and “How long?”. On a second arrow pointing from drawer to executive, a source passage reads “53 days” with a teal underline. In the drawer, a separate pair of document tabs marked “v1” and “v2” shows how an edit works: a short grey ink stroke crossed out, a fresh teal stroke directly below. Use strokes alone for the revision, with no words or numerals. The only occurrence of 43 in the entire image is the memory’s answer.
+
+Keep every label readable at blog size. Balance graphite, teal, amber and off-white in a high-contrast geometric composition for an AI/developer publication. Use only the quoted component and card lettering. No headline, logos, brands, people, text-heavy poster, purple gradient blobs or bokeh.
+```
