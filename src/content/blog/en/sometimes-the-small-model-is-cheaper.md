@@ -8,13 +8,13 @@ translationKey: sometimes-the-small-model-is-cheaper
 heroImage: "/blog/sometimes-the-small-model-is-cheaper.png"
 repoUrl: "https://github.com/JaviMaligno/code-world-models/tree/exp/claude-cost-per-win"
 linkedinSummary: |
-  A small model can beat a big one on cost, by a lot, if you stop asking it to think at every step and ask it once to write down how its world works.
+  Sometimes the small model is cheaper, by a lot. But what decides it?
 
-  I tried it in Connect Four. Claude Haiku wrote the game's rules as a short program, once, for about a third of a cent. A classic search algorithm then played on that program without calling any model. It won 63 of 100 games against a fixed opponent, at a fraction of a cent per win. Sonnet and Opus choosing every move themselves won 39 and 44, at 58 and 75 cents per win.
+  I tried it in Connect Four. Instead of asking Claude Haiku to think at every move, I asked it once to write the game's rules as a short program, for about a third of a cent. A classic search algorithm then played on that program without calling any model. It won 63 of 100 games against a fixed opponent, at a fraction of a cent per win. Sonnet and Opus choosing every move themselves won 39 and 44, at 58 and 75 cents per win.
 
   It isn't a free lunch. In an earlier study of mine, a model that passed every test still lost games, because one rare rule was missing and that rule decided the games good players reach. And on a real planning task from Terminal-Bench, two rules were ambiguous in the instructions and I could not get a working model at all.
 
-  The line between the three cases is whether the rules can be written down completely. Board games: yes. Real systems with gaps in the spec: often not.
+  What decides it is whether the rules can be written down completely. Board games: yes. Real systems with gaps in the spec: often not.
 
   So before paying a large model for every step of a repetitive decision, ask whether the decision has rules you could write down and test. If it does, a small model plus ordinary code may do it for almost nothing.
 linkedinLinks:
