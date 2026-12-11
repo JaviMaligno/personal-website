@@ -33,7 +33,7 @@ Esas dos lecturas fijan los experimentos: el brazo que el paper deja fuera, una 
 
 ## El brazo que faltaba
 
-**Ejecuté el protocolo con un índice de palabras clave como memoria, y ganó a todo lo demás.** El mismo ejecutivo que el paper (Gemini-3-Flash) y los mismos dos benchmarks públicos: MuSiQue, preguntas de varios saltos sobre párrafos de Wikipedia, y NarrativeQA, preguntas sobre libros enteros. Tres corridas de 300 y 293 preguntas, juzgadas por Gemini-3.1-Flash-Lite, un modelo más pequeño de la misma familia, contra las respuestas de referencia.
+**Ejecuté el protocolo con un índice de palabras clave como memoria, y ganó a todos los demás brazos que ejecuté.** El mismo ejecutivo que el paper (Gemini-3-Flash) y los mismos dos benchmarks públicos: MuSiQue, preguntas de varios saltos sobre párrafos de Wikipedia, y NarrativeQA, preguntas sobre libros enteros. Tres corridas de 300 y 293 preguntas, juzgadas por Gemini-3.1-Flash-Lite, un modelo más pequeño de la misma familia, contra las respuestas de referencia.
 
 <figure class="mm-fig">
 <svg viewBox="0 0 600 338" role="img" aria-label="En MuSiQue y NarrativeQA el protocolo de varios turnos sobre pasajes de BM25 (E) es el que más acierta; el protocolo con una memoria vacía o sin entrenar (C, D) saca más o menos lo mismo que el libro cerrado (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">

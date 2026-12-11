@@ -50,7 +50,7 @@ Those two readings set up the experiments: the arm the paper leaves out, a memor
 
 ## The arm that was missing
 
-**I ran the protocol with a plain keyword index as the memory, and it beat everything else.** Same executive as the paper (Gemini-3-Flash), same two public benchmarks: MuSiQue, multi-hop questions over Wikipedia paragraphs, and NarrativeQA, questions about whole books. Three runs of 300 and 293 questions, judged by Gemini-3.1-Flash-Lite, a smaller model of the same family, against the reference answers.
+**I ran the protocol with a plain keyword index as the memory, and it beat every other arm I ran.** Same executive as the paper (Gemini-3-Flash), same two public benchmarks: MuSiQue, multi-hop questions over Wikipedia paragraphs, and NarrativeQA, questions about whole books. Three runs of 300 and 293 questions, judged by Gemini-3.1-Flash-Lite, a smaller model of the same family, against the reference answers.
 
 <figure class="mm-fig">
 <svg viewBox="0 0 600 338" role="img" aria-label="On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A)." style="width:100%;height:auto;font-family:Inter,system-ui,sans-serif">
