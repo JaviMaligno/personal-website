@@ -82,30 +82,41 @@ def _t(x, y, s, fill=TEXT, size=12, anchor="start", weight="normal"):
             f'font-weight="{weight}">{s}</text>\n')
 
 
+def _bars(title, rows, legend, label):
+    """rows: [(name, highlight colour or None, [(value, colour), ...])]. Label above its bars,
+    bars across the width, large type so it stays legible at phone width."""
+    x0, w, y = 20, 470, 40
+    b = _t(20, 26, title, MUTED, 17)
+    for name, hl, bars in rows:
+        b += _t(20, y + 16, name, hl or TEXT, 18, weight="bold" if hl else "normal")
+        y += 24
+        for v, col in bars:
+            bw = max(w * v / 100, 2)
+            b += f'<rect x="{x0}" y="{y}" width="{bw:.1f}" height="17" fill="{col}" rx="2"/>\n'
+            b += _t(x0 + bw + 8, y + 15, f"{v:.1f}", TEXT, 16)
+            y += 21
+        y += 12
+    lx = x0
+    for lab, col in legend:
+        b += f'<rect x="{lx}" y="{y}" width="14" height="14" fill="{col}"/>' + _t(lx + 20, y + 13, lab, MUTED, 16)
+        lx += 20 + 9 * len(lab) + 24
+    return _svg(y + 30, label, b)
+
+
 def fig_exp1(n):
-    """Grouped bars: accuracy by arm, MuSiQue and NarrativeQA."""
+    """Paired bars: accuracy by arm, MuSiQue and NarrativeQA."""
     arms = [("A", "A closed book"), ("B", "B BM25, one pass"), ("C", "C protocol, empty memory"),
             ("D", "D protocol, untrained 1.5B"), ("F", "F protocol, BM25 read by the 1.5B"),
             ("E", "E protocol, BM25 passages")]
-    benches = [("musique", "MuSiQue"), ("narrativeqa", "NarrativeQA")]
-    x0, w, top, row = 230, 330, 40, 44
-    b = _t(20, 24, "Accuracy (%), mean of 3 runs", MUTED, 12)
-    for i, (code, name) in enumerate(arms):
-        y = top + i * row
-        b += _t(20, y + 19, name, TEAL_T if code == "E" else TEXT, 12,
-                weight="bold" if code == "E" else "normal")
-        for j, (bench, _) in enumerate(benches):
-            v = n["exp1"][f"{bench}/{code}"][0]
-            yy = y + 4 + j * 17
-            col = (TEAL if code == "E" else SLATE) if j == 0 else (TEAL_T if code == "E" else MUTED)
-            b += f'<rect x="{x0}" y="{yy}" width="{w * v / 100:.1f}" height="13" fill="{col}" rx="2"/>\n'
-            b += _t(x0 + w * v / 100 + 6, yy + 11, f"{v:.1f}", TEXT, 11)
-    ly = top + len(arms) * row + 8
-    b += f'<rect x="{x0}" y="{ly}" width="12" height="10" fill="{SLATE}"/>' + _t(x0 + 18, ly + 9, "MuSiQue", MUTED, 11)
-    b += f'<rect x="{x0 + 100}" y="{ly}" width="12" height="10" fill="{MUTED}"/>' + _t(x0 + 118, ly + 9, "NarrativeQA", MUTED, 11)
+    rows = []
+    for code, name in arms:
+        e = code == "E"
+        rows.append((name, TEAL_T if e else None,
+                     [(n["exp1"][f"musique/{code}"][0], TEAL if e else SLATE),
+                      (n["exp1"][f"narrativeqa/{code}"][0], TEAL_T if e else MUTED)]))
     label = ("On MuSiQue and NarrativeQA the multi-turn protocol over plain BM25 passages (E) scores "
              "highest; the protocol with an empty or untrained memory (C, D) scores about as closed book (A).")
-    return _svg(ly + 26, label, b)
+    return _bars("Accuracy (%), mean of 3 runs", rows, [("MuSiQue", SLATE), ("NarrativeQA", MUTED)], label)
 
 
 def fig_exp2(n):
@@ -113,57 +124,50 @@ def fig_exp2(n):
     arms = [("G", "G whole blog in context"), ("I", "I protocol + BM25"), ("H", "H grep agent"),
             ("L", "L memory 1.5B, trained"), ("J", "J memory 0.5B, trained"), ("K", "K memory 1.5B, LoRA"),
             ("L0", "L0 same 1.5B, untrained"), ("J0", "J0 same 0.5B, untrained")]
-    x0, w, top, row = 210, 340, 40, 40
-    b = _t(20, 24, "Accuracy (%) on my blog: questions with an answer vs without one", MUTED, 12)
-    for i, (code, name) in enumerate(arms):
-        y = top + i * row
-        mem = code in ("L", "J", "K", "L0", "J0")
-        b += _t(20, y + 17, name, AMBER_T if mem else TEXT, 12)
+    rows = []
+    for code, name in arms:
         a, u = n["exp2_answerable_unanswerable"][code]
-        for j, (v, col) in enumerate(((a, TEAL), (u, AMBER))):
-            yy = y + 3 + j * 15
-            b += f'<rect x="{x0}" y="{yy}" width="{max(w * v / 100, 1.5):.1f}" height="12" fill="{col}" rx="2"/>\n'
-            b += _t(x0 + max(w * v / 100, 1.5) + 6, yy + 10, f"{v:.1f}", TEXT, 10.5)
-    ly = top + len(arms) * row + 6
-    b += f'<rect x="{x0}" y="{ly}" width="12" height="10" fill="{TEAL}"/>' + _t(x0 + 18, ly + 9, "answer in the blog (65 questions)", MUTED, 11)
-    b += f'<rect x="{x0 + 230}" y="{ly}" width="12" height="10" fill="{AMBER}"/>' + _t(x0 + 248, ly + 9, "no answer (15)", MUTED, 11)
+        rows.append((name, AMBER_T if code in ("L", "J", "K", "L0", "J0") else None, [(a, TEAL), (u, AMBER)]))
     label = ("Every arm that reads the text answers above 88 percent. The trained memories answer at most "
              "28 percent of the questions that have an answer and almost never say they do not know; the "
              "untrained 1.5B model abstains instead.")
-    return _svg(ly + 26, label, b)
+    return _bars("Accuracy (%) on my blog", rows,
+                 [("answer in the blog (65 q.)", TEAL), ("no answer (15)", AMBER)], label)
 
 
 def fig_exp3(n):
-    """Stacked bars: what each update arm answers about an edited fact; controls on the right."""
+    """Stacked bars: what each update arm answers about an edited fact; controls after the bar."""
     arms = [("M", "M index rebuilt on v2"), ("N", "N index of v1 + v2"), ("O", "O memory retrained on v2"),
             ("P", "P memory + edited pairs"), ("Q", "Q memory merged (TIES)")]
     parts = [("new", "new value", TEAL), ("old", "old value", AMBER), ("both", "both", "#e2e8f0"),
              ("idk", "don't know", MUTED), ("other", "other value", SLATE)]
-    x0, w, top, row = 190, 300, 46, 40
-    b = _t(20, 24, "Direct question on an edited fact (% of answers)", MUTED, 12)
-    b += _t(560, 24, "controls", MUTED, 11, "end")
-    for i, (code, name) in enumerate(arms):
-        y = top + i * row
-        b += _t(20, y + 15, name, TEXT, 12)
+    x0, w, y = 20, 440, 40
+    b = _t(20, 26, "Direct question on an edited fact (% of answers)", MUTED, 17)
+    b += _t(580, 26, "controls", MUTED, 15, "end")
+    for code, name in arms:
+        b += _t(20, y + 16, name, TEXT, 18)
+        y += 24
         x = x0
         for k, _, col in parts:
             v = n["exp3_kept_direct"][code][k]
             if v <= 0:
                 continue
-            b += f'<rect x="{x:.1f}" y="{y}" width="{w * v / 100:.1f}" height="20" fill="{col}"/>\n'
+            b += f'<rect x="{x:.1f}" y="{y}" width="{w * v / 100:.1f}" height="24" fill="{col}"/>\n'
             if v >= 9:
-                b += _t(x + w * v / 200, y + 14, f"{v:.0f}", BG, 10.5, "middle", "bold")
+                b += _t(x + w * v / 200, y + 18, f"{v:.0f}", BG, 15, "middle", "bold")
             x += w * v / 100
-        b += _t(560, y + 15, f"{n['exp3_controls'][code]:.0f}%", TEXT, 12, "end")
-    ly = top + len(arms) * row + 4
-    lx = x0
+        b += _t(580, y + 18, f"{n['exp3_controls'][code]:.0f}%", TEXT, 17, "end")
+        y += 36
+    lx, ly = x0, y + 4
     for _, lab, col in parts:
-        b += f'<rect x="{lx}" y="{ly}" width="11" height="10" fill="{col}"/>' + _t(lx + 15, ly + 9, lab, MUTED, 10.5)
-        lx += 15 + 6 * len(lab) + 12
+        if lx + 20 + 8.5 * len(lab) > 590:
+            lx, ly = x0, ly + 24
+        b += f'<rect x="{lx}" y="{ly}" width="14" height="14" fill="{col}"/>' + _t(lx + 20, ly + 13, lab, MUTED, 16)
+        lx += 20 + 8.5 * len(lab) + 22
     label = ("After the update, the index rebuilt on the new text gives the new value 93 percent of the "
-             "time and keeps its controls; every memory in weights gives it 19 to 57 percent of the time, "
+             "time and keeps its controls; every memory in weights gives it 19 to 56 percent of the time, "
              "keeps the old value in up to 44 percent, and loses accuracy on facts no edit touched.")
-    return _svg(ly + 24, label, b)
+    return _svg(ly + 32, label, b)
 
 
 def main(argv=None):
