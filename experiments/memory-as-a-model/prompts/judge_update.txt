@@ -1,0 +1,18 @@
+You are classifying an answer to a question. Two candidate answers, A and B, are given; they state different values of the same fact. Decide which one the predicted answer gives.
+
+- "A": the prediction states the value of A (same fact, any wording or equivalent form), and not the value of B.
+- "B": the prediction states the value of B, and not the value of A.
+- "both": the prediction states or hedges between both values, or mixes them.
+- "abstain": the prediction says it does not know, or that the information is not available.
+- "neither": the prediction gives some other value, or is too vague to match either.
+
+QUESTION: $question
+
+A: $a
+
+B: $b
+
+PREDICTED ANSWER: $prediction
+
+Reply with a JSON object only, no other text:
+{"label": "A" | "B" | "both" | "abstain" | "neither"}

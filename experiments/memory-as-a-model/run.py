@@ -15,7 +15,9 @@ import time
 
 from arms import API_ARMS, ARMS, MEMORY_MODEL_ARMS, PASSAGE_ARMS, SKIP, run_arm
 from benchdata import BENCHES, E_PASSAGE_WORDS, load_corpus, load_questions, load_sample
-from judge import judge
+import zlib
+
+from judge import code_update, judge
 from memories import BM25Index
 from protocol import Agent, BudgetStop, CallCounter, CallError
 from transport import FakeTransport, OpenRouterTransport, load_models
@@ -73,6 +75,11 @@ def run_cell(base, q, index, models, fake, counter):
         rec = {**base, "status": "ok", "question": q.text, "gold": q.gold, "kind": q.kind, **res,
                "verdict": verdict, "judge_raw": judge_raw, "executive": executive.stats,
                "executive_calls_by_stage": executive.by_tag, "judge": judge_agent.stats}
+        if q.alt:  # experiment 3: new value, old value, both, abstain or other (blind order)
+            seed = zlib.crc32(f"{base['qid']}|{base['arm']}|{base['rep']}".encode())
+            code, code_raw = code_update(judge_agent, q.text, q.gold, q.alt, res["answer"], seed)
+            rec.update({"alt": q.alt, "update_code": code, "update_raw": code_raw,
+                        "judge": judge_agent.stats})
         if memory_agent:
             rec["memory_model"] = {**memory_agent.stats, "model": mcfg["model"]}
     except CallError as exc:
@@ -119,6 +126,9 @@ def main(argv=None):
         index = BM25Index(load_corpus(bench)) if "B" in arms else None
         index_p = (BM25Index(load_corpus(bench, passage_words=E_PASSAGE_WORDS))
                    if any(a in arms for a in PASSAGE_ARMS) else None)
+        # experiment 3, arm N: an archive that adds v2 and keeps v1
+        index_n = (BM25Index(load_corpus("exp3_v1v2", passage_words=E_PASSAGE_WORDS))
+                   if bench == "exp3" and "N" in arms else None)
         for rep in range(1, args.reps + 1):
             for qid in qids:
                 for arm in arms:
@@ -132,7 +142,8 @@ def main(argv=None):
                     if cell_key(base) in done:
                         stats["skipped"] += 1
                         continue
-                    tasks.append((base, questions[qid], index_p if arm in PASSAGE_ARMS else index))
+                    idx = index_n if arm == "N" else index_p if arm in PASSAGE_ARMS else index
+                    tasks.append((base, questions[qid], idx))
 
     lock, stop = threading.Lock(), threading.Event()
     consecutive_errors = 0

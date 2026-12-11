@@ -5,18 +5,22 @@ from __future__ import annotations
 from memories import BM25PassagesMemory, BM25QwenMemory, NullMemory, QwenMemory, format_passages
 from protocol import EXEC_TEMPS, extract_answer, prompt, run_protocol
 
-ARMS = ("A", "B", "B500", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "J0", "L0")
+ARMS = ("A", "B", "B500", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "J0", "L0",
+        "M", "N", "O", "P", "Q")
 API_ARMS = ("A", "B", "B500", "C", "E")
 EXP2_API_ARMS = ("G", "H", "I")
-MEMORY_MODEL_ARMS = ("D", "F", "J", "K", "L", "J0", "L0")  # need a memory model (Kaggle GPU)
+MEMORY_MODEL_ARMS = ("D", "F", "J", "K", "L", "J0", "L0", "O", "P", "Q")  # need a memory model (Kaggle GPU)
 EXP1_ARMS = ("A", "B", "B500", "C", "D", "E", "F")
 EXP2_ARMS = ("G", "H", "I", "J", "K", "L", "J0", "L0")  # DESIGN, experiment 2: the blog only
 # J0, L0: the base models of J and L, untrained, as the memory (experiment 4, P8)
+# experiment 3 (corpus v2): M BM25 over v2, N BM25 over v1 and v2, O/P/Q updated memories
+EXP3_ARMS = ("M", "N", "O", "P", "Q")
 # DESIGN enm. 7-dic (3): B500 is B over the 500-word passages arm E retrieves from, so a
 # single pass reads about as much text as one protocol step. MuSiQue's corpus is the same at
 # both granularities, so there B500 would repeat B and is not run.
-PASSAGE_ARMS = ("B500", "E", "F", "I")
-SKIP = ({("musique", "B500")} | {(b, a) for b in ("musique", "narrativeqa") for a in EXP2_ARMS}
+PASSAGE_ARMS = ("B500", "E", "F", "I", "M", "N")
+SKIP = ({("musique", "B500")} | {(b, a) for b in ("musique", "narrativeqa") for a in EXP2_ARMS + EXP3_ARMS}
+        | {("blog", a) for a in EXP3_ARMS}
         | {("blog", a) for a in EXP1_ARMS})
 GREP_BUDGET = 16  # as many memory interactions as the protocol allows
 SINGLE_PASS_K = 9
@@ -52,9 +56,9 @@ def make_memory(arm, index, memory_agent=None):
         return QwenMemory(memory_agent)
     if arm == "F":
         return BM25QwenMemory(index, memory_agent, k=PROTOCOL_K)
-    if arm == "I":
+    if arm in ("I", "M", "N"):
         return BM25PassagesMemory(index, k=PROTOCOL_K)
-    if arm in ("J", "K", "L", "J0", "L0"):
+    if arm in ("J", "K", "L", "J0", "L0", "O", "P", "Q"):
         return QwenMemory(memory_agent)
     raise ValueError(f"arm {arm} has no memory")
 
@@ -150,6 +154,6 @@ def run_arm(arm, question, executive, index, memory_agent=None):
         return full_context(question, executive)
     if arm == "H":
         return grep_agent(question, executive)
-    final = "final_synthesis_blog" if arm in EXP2_ARMS else "final_synthesis"
+    final = "final_synthesis_blog" if arm in EXP2_ARMS + EXP3_ARMS else "final_synthesis"
     return run_protocol(question, make_memory(arm, index, memory_agent), executive,
                         final_prompt=final)

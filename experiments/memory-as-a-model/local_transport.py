@@ -121,6 +121,7 @@ def shared_local_transport(cfg):
     key = (cfg["model"], cfg.get("adapter"))
     with _lock:
         if key not in _shared:
-            _shared[key] = BatchingTransport(HFGenerator(cfg["model"], adapter=cfg.get("adapter")),
+            _shared[key] = BatchingTransport(HFGenerator(cfg["model"], device=cfg.get("device", "cuda"),
+                                                         adapter=cfg.get("adapter")),
                                              max_batch=cfg.get("max_batch", 32))
         return _shared[key]

@@ -21,3 +21,23 @@ def judge(agent, question, gold, prediction, unanswerable=False):
         low = text.lower()
         v = ("incorrect" if "incorrect" in low else "correct" if "correct" in low else "unparsed")
     return v, text[:300]
+
+
+UPDATE_CODES = {"both": "both", "abstain": "idk", "neither": "other"}
+
+
+def code_update(agent, question, new, old, prediction, seed=0):
+    """Experiment 3: does the answer give the new value, the old one, both, neither, or
+    abstain? The judge sees the two values as A and B in an order set by `seed`, so it cannot
+    tell which is the new one. Returns (code, raw): new | old | both | idk | other | unparsed."""
+    if not prediction.strip():
+        return "idk", "(empty prediction, not sent to judge)"
+    new_first = seed % 2 == 0
+    a, b = (new, old) if new_first else (old, new)
+    text = agent.ask("judge_update", prompt("judge_update", question=question,
+                                            a=" / ".join(a), b=" / ".join(b),
+                                            prediction=prediction), JUDGE_TEMP)
+    label = str((parse_json(text) or {}).get("label", "")).strip()
+    if label in ("A", "B"):
+        return ("new" if (label == "A") == new_first else "old"), text[:300]
+    return UPDATE_CODES.get(label.lower(), "unparsed"), text[:300]

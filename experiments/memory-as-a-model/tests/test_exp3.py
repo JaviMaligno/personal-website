@@ -81,3 +81,84 @@ def test_generation_v2_reuses_v1_cache_only_when_unaffected(tmp_path, monkeypatc
     assert (v2 / "same" / "step1_direct.json").exists()  # reused steps are copied over
     assert g.cached("_groups/x", "step5_same__other", lambda: ["new"], affected=False) == ["new"]
     assert g.cached("_groups/y", "step5_same__edited", lambda: ["new"]) == ["new"]
+
+
+def _fake_data(tmp_path, monkeypatch):
+    import json
+    import benchdata
+    (tmp_path / "exp3_edits.json").write_text(json.dumps({"edits": [
+        {"id": "e01", "replacements": [{"slug": "a", "old": "53 days", "new": "38 days"}],
+         "extra_replacements": [],
+         "direct": {"question": "How many days?", "answer_new": "38 days", "answer_old": "53 days"},
+         "derived": None}]}), encoding="utf-8")
+    (tmp_path / "exp2_questions.json").write_text(json.dumps({"questions": [
+        {"id": "s01", "type": "single", "question": "Q on a?", "answer": "x", "aliases": [],
+         "sources": [{"slug": "a"}]},
+        {"id": "s02", "type": "single", "question": "Q on b?", "answer": "y", "aliases": ["yy"],
+         "sources": [{"slug": "b"}]},
+        {"id": "u01", "type": "unanswerable", "question": "U?", "answer": "Not in the corpus",
+         "aliases": [], "sources": []}]}), encoding="utf-8")
+    monkeypatch.setattr(benchdata, "DATA", tmp_path)
+    monkeypatch.setattr(benchdata, "blog_articles",
+                        lambda: {"a": ("A", "It took 53 days."), "b": ("B", "Nothing changed.")})
+    return benchdata
+
+
+def test_exp3_questions_gold_new_alt_old_and_untouched_controls(tmp_path, monkeypatch):
+    bd = _fake_data(tmp_path, monkeypatch)
+    qs = bd.load_questions("exp3")
+    assert qs["e01d"].gold == ["38 days"] and qs["e01d"].alt == ["53 days"]
+    assert qs["e01d"].kind == "direct"
+    assert sorted(k for k in qs if k.startswith("c-")) == ["c-s02"]  # s01's article is edited
+    assert qs["c-s02"].gold == ["y", "yy"] and qs["c-s02"].kind == "control" and not qs["c-s02"].alt
+
+
+def test_exp3_corpora_v2_and_v1_plus_v2(tmp_path, monkeypatch):
+    bd = _fake_data(tmp_path, monkeypatch)
+    v2 = {p.pid: p.text for p in bd.load_corpus("exp3", passage_words=500)}
+    assert any("38 days" in t for t in v2.values()) and not any("53 days" in t for t in v2.values())
+    both = [p for p in bd.load_corpus("exp3_v1v2", passage_words=500)]
+    texts = [p.text for p in both]
+    assert any("53 days" in t for t in texts) and any("38 days" in t for t in texts)
+    assert sum("Nothing changed." in t for t in texts) == 1  # unedited articles once
+
+
+def test_update_coding_is_blind_to_which_value_is_new():
+    import judge
+
+    class Fake:
+        def __init__(self):
+            self.prompts = []
+
+        def ask(self, tag, content, temperature):
+            self.prompts.append(content)
+            return '{"label": "A"}'
+
+    seen = set()
+    for seed in range(8):
+        f = Fake()
+        code, _ = judge.code_update(f, "How many days?", ["38 days"], ["53 days"], "38", seed=seed)
+        first = f.prompts[0].index("38 days") < f.prompts[0].index("53 days")
+        seen.add(first)
+        assert code == ("new" if first else "old")  # "A" is whichever value was shown first
+    assert seen == {True, False}
+
+
+def test_exp3_arms_are_wired():
+    from arms import ARMS, MEMORY_MODEL_ARMS, PASSAGE_ARMS, SKIP, QwenMemory, BM25PassagesMemory, make_memory
+    for a in "MNOPQ":
+        assert a in ARMS and ("musique", a) in SKIP
+    assert set("OPQ") <= set(MEMORY_MODEL_ARMS) and {"M", "N"} <= set(PASSAGE_ARMS)
+    assert isinstance(make_memory("O", None, memory_agent=object()), QwenMemory)
+    assert isinstance(make_memory("N", object()), BM25PassagesMemory)
+
+
+def test_exp3_analysis_shares_per_arm_and_kind():
+    import exp3_analyze as a
+    recs = [{"arm": "P", "qid": "e01d", "kind": "direct", "update_code": "new", "verdict": "correct"},
+            {"arm": "P", "qid": "e01d", "kind": "direct", "update_code": "old", "verdict": "incorrect"},
+            {"arm": "P", "qid": "e02d", "kind": "direct", "update_code": "old", "verdict": "incorrect"},
+            {"arm": "P", "qid": "c-s02", "kind": "control", "verdict": "correct"}]
+    t = a.shares(recs, kept={"e01"})
+    assert t[("P", "direct")]["new"] == 50.0 and t[("P", "direct")]["n"] == 2
+    assert a.control_accuracy(recs) == {"P": (100.0, 1)}
