@@ -13,6 +13,7 @@ appended to runs/exp2_gen/calls.jsonl.
 from __future__ import annotations
 
 import argparse
+import os
 import hashlib
 import itertools
 from concurrent.futures import ThreadPoolExecutor
@@ -26,6 +27,7 @@ import time
 HERE = Path(__file__).parent
 from memo_paths import CORPUS as BLOG, RUNS  # noqa: E402
 PROMPTS = HERE / "prompts"
+GEN_PROMPTS = Path(os.environ["MEMO_GEN_PROMPTS"]) if os.environ.get("MEMO_GEN_PROMPTS") else None
 OUT = RUNS / "exp2_gen"
 # --version v2 (experiment 3): output in runs/exp3_gen_v2; a step whose inputs no edit touches
 # is read from the v1 cache instead of being generated again
@@ -75,7 +77,8 @@ def article(slug):
 
 
 def fill(name, **kw):
-    s = (PROMPTS / name).read_text(encoding="utf-8")
+    own = GEN_PROMPTS / name if GEN_PROMPTS else None  # a replica's wording, file by file
+    s = (own if own and own.exists() else PROMPTS / name).read_text(encoding="utf-8")
     for k, v in kw.items():
         s = s.replace("{" + k + "}", v)
     return s
