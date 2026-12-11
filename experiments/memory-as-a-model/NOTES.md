@@ -482,3 +482,32 @@ v1 on the same 24 questions in experiment 2: 37.5 (J 31.9, K 15.3).
   less than P on the direct question (17.4 against 20.3), not on the derived one (14.3 against 0).
 - P7: waits for Q. P loses 8 points on the controls against L v1 (29.2 against 37.5; 72 cells,
   so about 6 points of standard error).
+
+### Experiment 3, arm Q re-run re-tied, and the verdicts (11 Dec 2026)
+
+Eval kernel version 5: arm Q only, output head dropped so it ties to the TIES-merged embeddings
+(log: "re-tied", no tied-weights warning), 276 cells, 0 errors, 2,222 calls. Final file:
+`runs/exp3_eval_final.jsonl` = version 4 without Q + version 5.
+
+| arm | question | new | old | both | abstain | other |
+|---|---|---|---|---|---|---|
+| Q (L v1 TIES edited) | direct | 18.8 | 43.5 | 0.0 | 4.3 | 33.3 |
+| Q | derived | 14.3 | 14.3 | 0.0 | 0.0 | 71.4 |
+
+Controls: Q 29.2 % (P 29.2, O 41.7, L v1 37.5).
+
+- Q keeps the old value: 43.5 % of the direct cells, the most of any arm, and the new value in
+  18.8 %. With rho 0.3 each task vector keeps its top 30 % of entries and the sign election
+  goes by summed magnitude; L v1's vector (14,781 pairs) outweighs the edits' (7,667 pairs on
+  the same articles), so the merge mostly restores L v1.
+- P5: not supported. P goes the other way (direct 56.5 new, derived 66.7); Q goes the predicted
+  way by a hair (18.8 against 14.3) and with 7 derived edits that is noise. What the derived
+  question shows is "other" (71 % for Q, 33 % for P): a wrong value that is neither, not the
+  old reflection.
+- P6: half holds (see above): N mixes, M does not; N gives the old value less than P and Q on the
+  direct question (17.4 against 20.3 and 43.5), not on the derived one.
+- P7: not supported. Q and P break the controls equally (29.2 both), 8 points under L v1 (37.5),
+  less than the paper's 11-19 and within one standard error of 72 cells (about 6 points).
+- Main result: retrieval updates; weights do not. Rebuilding the index on v2 (M) gives the new
+  value in 93 % of the direct cells and loses nothing on the controls; the best memory update
+  (P) gives it in 57 %, keeps the old one in 20 % and drops 8 points on the controls.
