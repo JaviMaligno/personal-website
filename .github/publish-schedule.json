@@ -87,6 +87,12 @@
       "branch": "blog/lies-edges-of-language",
       "article": "src/content/blog/en/lies-edges-of-language.md",
       "date": "2027-01-02"
+    },
+    {
+      "slug": "sometimes-the-small-model-is-cheaper",
+      "branch": "blog/sometimes-the-small-model-is-cheaper",
+      "article": "src/content/blog/en/sometimes-the-small-model-is-cheaper.md",
+      "date": "2027-01-05"
     }
   ]
 }
