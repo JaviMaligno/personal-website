@@ -408,3 +408,21 @@ question, 32 one-article edits with a direct question only), gold = the old valu
   article to begin with. It stays as a descriptive measure on 7 edits.
 - Decided: v2 applies all 50 edits (more edited facts, as a real update would have), and the
   scores of M–Q are computed on the 23 kept; the other 27 are reported apart.
+
+## Experiment 3, training pairs of corpus v2 (11 Dec 2026)
+
+v2 = v1 with all 50 edits applied (`exp3_corpus.py`; every replacement must match exactly once,
+checked on the 102 articles). The edits touch 49 articles (source articles and the ones that
+cite the datum) and 22 of the 26 groups. Pairs regenerated with the experiment-2 pipeline
+(`exp2_generate.py --version v2`): steps whose inputs no edit touches are copied from the v1
+cache, the rest generated again; 367 `claude -p` calls (Sonnet, subscription), none failed,
+about 40 min in foreground slices with 3 workers.
+
+- `data/exp3_pairs_v2.jsonl`: 14,781 pairs after deduplication (v1: 15,320); step 3 9,119,
+  step 4 2,364, step 5 3,298. 7,667 of them come from an edited article (P and Q train on those).
+- Pairs of the touched articles that state an edited value: v1 515 with the old value and none
+  with the new; v2 482 with the new and 34 with the old. The 34 read by hand are other facts
+  that share the string (GPT-5.6's tiers in the routing article; another Laya figure).
+- Six edits have no v2 pair with the new value as a literal string; five are there in other
+  words ("six of 3,200", "Two."), and one (e48, a conclusion about a warning note) produced no
+  pair at all, in v1 or v2.
