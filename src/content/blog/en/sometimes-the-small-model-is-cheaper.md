@@ -1,6 +1,6 @@
 ---
-title: "Sometimes the Small Model Is Cheaper, and What Decides It"
-description: "I gave the small model a model of its world. In Connect Four, Claude Haiku writing the rules as code and letting a search algorithm play beat Sonnet and Opus per win by thousands of times; with one rare rule missing, a model that passed every test still lost; on a real Terminal-Bench task I could not build one that worked. What decides it is whether the rules can be written down."
+title: "Sometimes the Small Model Is Cheaper. But What Decides It?"
+description: "In Connect Four, Claude Haiku writing the rules once and letting a search algorithm play was thousands of times cheaper per win than Sonnet and Opus. With one rare rule missing, a model that passed every test still lost; on a real Terminal-Bench task I couldn't build one at all. What decides it is whether the rules can be written down."
 pubDate: 2027-01-05
 tags: ["AI", "LLM", "Economics", "Agents", "World Models"]
 lang: en
@@ -28,24 +28,30 @@ linkedinLinks:
 .ssm-fig figcaption { color: #94a3b8; font-size: 0.9rem; margin-top: 0.6rem; line-height: 1.5; }
 </style>
 
-In [the previous article](/en/blog/the-bigger-model-can-be-cheaper) the bigger, pricier model sometimes came out cheaper per finished task, because it burned far fewer tokens to get there. It ended with another way to flip the bill, from the small model's side: give it a model of its environment, so it can work the problem out with ordinary code instead of paying a model at every step.
+In [the previous article](/en/blog/the-bigger-model-can-be-cheaper), the bigger, pricier model sometimes came out cheaper per finished task, because it burned far fewer tokens to get there. This one looks at the other side: give the small model a model of its world, so ordinary code can do the work instead of a paid call at every step.
 
-I tried that in three places. The first time it worked spectacularly, the second time the model passed every check and still lost, and the third time I could not get a usable model at all. So the honest answer is "sometimes yes, sometimes no", and the interesting part is what decides which one you get.
+I tried it in three places. Once it worked spectacularly. Once the model passed every check and still lost. Once I couldn't build a usable model at all. So the answer is "sometimes", and the interesting part is what decides it.
 
 ## The idea: write the world down once, then let search play
 
-**A code world model is the rules of an environment written as a program, so a classical planner can look ahead without calling a language model.** The idea comes from DeepMind's [Code World Models for General Game Playing](https://arxiv.org/abs/2510.04542): instead of asking a model to choose every move of a game, you ask it once to write the game as Python (legal moves, what each move does, who has won) and hand that program to [Monte Carlo Tree Search](https://en.wikipedia.org/wiki/Monte_Carlo_tree_search) (MCTS), a search algorithm that plays out many possible continuations and picks the move that does best. I spent part of last summer on this paradigm and wrote [a paper on where it breaks](/en/blog/verified-world-model-still-loses).
+**A code world model is the rules of an environment written as a program, so a classical planner can look ahead without calling a language model.** The idea comes from DeepMind's [Code World Models for General Game Playing](https://arxiv.org/abs/2510.04542). Instead of asking a model to choose every move, you ask it once to write the game in Python (legal moves, what each move does, who has won). Then [Monte Carlo Tree Search](https://en.wikipedia.org/wiki/Monte_Carlo_tree_search) (MCTS), a search algorithm that tries many continuations and picks the best, plays on that program. I spent part of last summer on this and wrote [a paper on where it breaks](/en/blog/verified-world-model-still-loses).
 
-The cost argument is simple. A model that plays directly pays for a call on every move of every game. A model that writes the world model pays once; after that, every game is CPU. If the program is right, the small model only has to be good at translating rules into code, which is much easier than playing well.
+The cost argument is simple. A model that plays directly pays for a call on every move. A model that writes the rules pays once; after that, every game is CPU.
 
-## Yes: Connect Four, priced at API list prices
+## Yes: Connect Four
 
-**In Connect Four, Haiku writing the rules once and MCTS playing on them cost a fraction of a cent per win; Sonnet and Opus choosing every move cost 58 and 75 cents.** I set it up so the comparison could fail:
+**In Connect Four, Haiku writing the rules once and MCTS playing on them cost a fraction of a cent per win. Sonnet and Opus choosing every move cost 58 and 75 cents.** Here is one real game from the run, the world-model player against Opus:
 
-- **The world-model arm.** Claude Haiku 5.5, Anthropic's smallest current model, at its default (medium) effort, writes Connect Four as Python from the rules text, refining it until it reproduces its own sample games. I built five independent versions and checked each against the real game on 3,300 positions it had never seen, including the ones a strong planner actually visits. All five passed at the first attempt. MCTS with 400 simulations per move then plays on them.
-- **The direct arms.** Sonnet 5.5 at high effort and Opus 5.5 at medium choose every move themselves. They get the full rules, a labelled board, the list of legal moves and one paid retry if they answer with an illegal move. I picked each model's effort before the real games, on twelve held-out puzzles, with a rule written down in advance.
-- **The opponent.** MCTS with 200 simulations playing on the true rules, chosen in a pilot so that neither the direct players nor the planner sat at 0% or 100%.
-- **The bill.** 100 games per arm, in 50 pairs with the seats swapped. Every call went through Claude Code on my subscription, and I priced the tokens it reported at Anthropic's API list prices, failed calls included. The world model's one-off cost, about \$0.003 per version, is spread over 30 games per version.
+<figure class="ssm-fig">
+<img src="/blog/sometimes-the-small-model-is-cheaper-fig-1.gif" width="900" height="600" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px" aria-label="A Connect Four game replayed move by move. Opus 5.5 (amber) moves first and chooses every move; Haiku's rules plus MCTS (teal) win in 18 moves with a diagonal four. Opus's bill climbs to $0.18 over its 9 moves; the world-model side stays at $0." alt="A Connect Four game replayed move by move: Haiku's rules plus MCTS beat Opus 5.5 in 18 moves; Opus paid $0.18 for its 9 moves.">
+<figcaption>Game 2 of the 30 the world-model player played directly against Opus 5.5, rebuilt from the run's logs (the replay ends with the recorded winner and length). Over the 30 games it beat Opus 17–12 with one draw, and Sonnet 23–7.</figcaption>
+</figure>
+
+The setup, built so the comparison could fail:
+
+- **The world-model arm.** Claude Haiku 5.5, Anthropic's smallest current model, at its default effort, writes Connect Four in Python from the rules text. I built five independent versions and checked each against the real game on 3,300 unseen positions, including those a strong planner visits. All five passed at the first attempt. MCTS with 400 simulations per move plays on them.
+- **The direct arms.** Sonnet 5.5 (high effort) and Opus 5.5 (medium) choose every move, with the full rules, a labelled board, the legal moves and one retry. I picked each effort level beforehand, on twelve held-out puzzles.
+- **The opponent and the bill.** 100 games per arm against MCTS with 200 simulations on the true rules, seats swapped in pairs. Calls went through my Claude Code subscription; I priced the tokens at Anthropic's API list prices, failed calls included. Writing the rules cost about \$0.003 per version, spread over its 30 games.
 
 <figure class="ssm-fig">
 <svg viewBox="0 0 600 340" role="img" aria-label="Connect Four against MCTS-200, wins out of 100 against cost per win on a log scale. Haiku writing a world model: 63 wins at 0.016 cents per win. Haiku medium playing directly: 23 wins at 3.6 cents. Haiku max: 98 wins at 39 cents or more. Sonnet high: 39 wins at 58 cents. Opus medium: 44 wins at 75 cents.">
@@ -77,7 +83,7 @@ The cost argument is simple. A model that plays directly pays for a call on ever
     </g>
   </g>
 </svg>
-<figcaption>Up and to the left is better. The world-model arm is more than 3,000 times cheaper per win than Sonnet and Opus and wins more games than either. Haiku at max effort playing directly wins almost every game, at a price per win in the same range as the big models.</figcaption>
+<figcaption>Up and to the left is better. The world-model arm is more than 3,000 times cheaper per win than Sonnet and Opus, and wins more. Haiku at max effort playing directly wins almost everything, at a big-model price.</figcaption>
 </figure>
 
 | Connect Four, 100 games vs MCTS-200 | Cost per win | Wins–draws–losses |
@@ -88,41 +94,37 @@ The cost argument is simple. A model that plays directly pays for a call on ever
 | Haiku 5.5 medium, direct | \$0.036 | 23–1–76 |
 | Haiku 5.5 max, direct | \$0.39 or more | 98–0–2 |
 
-**The result passed every check I had fixed before the games.** The paired 95% interval for how much more Sonnet pays per win runs from \$0.40 to \$0.94, and for Opus from \$0.58 to \$0.99; both stay well above zero when I drop any one of the five world-model versions, and when I score every replayed game against the cheaper side. The world model would stay cheaper even if it were used for a single game: one version's \$0.003 spread over its own results still comes to half a cent per win. When the world-model player met Sonnet and Opus directly, it beat Opus 17–12 (one draw) and Sonnet 23–7 over 30 games each.
+**It held up under every check I had fixed in advance.** The 95% interval for how much more Sonnet pays per win runs from \$0.40 to \$0.94, and for Opus from \$0.58 to \$0.99. Both stay well above zero if I drop any of the five versions, or score every replayed game against the cheaper side. Even used for a single game, one version would cost about half a cent per win.
 
-**Haiku's program played exactly like the real game.** MCTS with the same 400 simulations on the true rules, which I ran as a control, scored the same 63 wins, 3 draws and 34 losses, game for game. All the strength comes from the search; Haiku only had to translate the rules correctly, and it did, five times out of five. In tic-tac-toe, the secondary check, the same arm was again the cheapest per win against every direct player, with most games drawn.
+**Haiku's program played exactly like the real game.** MCTS on the true rules, which I ran as a control, scored the same 63 wins, 3 draws and 34 losses, game for game. The strength comes from the search; Haiku only had to translate the rules correctly. In tic-tac-toe, the secondary check, the world model was again the cheapest per win.
 
 ## The objection: Haiku at max effort wins almost everything
 
-**Haiku 5.5 at max effort, choosing every move itself, won 98 of 100 games, but each win cost at least \$0.39, about 2,400 times the world model's.** It is the strongest player in the table and the clearest case of [the previous article's](/en/blog/the-bigger-model-can-be-cheaper) warning that effort is part of the price: at medium effort the same model won 23. If you need to win as often as possible and cost doesn't matter, it is the answer; if you need cheap wins, it isn't.
+**Haiku 5.5 at max effort, choosing every move itself, won 98 of 100, but each win cost at least \$0.39, about 2,400 times the world model's.** It's the strongest player in the table and the clearest case of [the previous article's](/en/blog/the-bigger-model-can-be-cheaper) point that effort is part of the price: at medium effort the same model won 23. If you need the most wins and cost doesn't matter, it's the answer. If you need cheap wins, it isn't.
 
-Its row also carries the run's practical trouble, which I report as it happened:
+That row was also the hardest to run. Haiku at max effort can think for hundreds of thousands of tokens on one move, and one game was restarted 14 times without finishing under my limits of 1,800 seconds per call and 2,700 per move. On 9 December I raised them to 5,400 and 8,100 seconds for the last 15 games of that batch, and dated the change in the design document; two of the calls that then succeeded took about 2,100 seconds, past the old cap. The price barely moved: \$0.37 per win before the change, \$0.50 after. In all, 27 of its 100 games had to be replayed after timeouts or interruptions, and 50 of its calls have no recorded cost, so \$0.39 is a floor. With that many replays I don't treat it as a clean comparison against the world model, even though the gap is enormous.
 
-- **Some of its moves took longer than any limit I had planned for.** Haiku at max effort can think for hundreds of thousands of tokens on a single Connect Four move. I had capped each call at 1,800 seconds and each move at 2,700 including retries. Game 25 of one batch was restarted 14 times without finishing. On 9 December, before the last 15 games of that batch, I raised the limits to 5,400 and 8,100 seconds for those games only, and dated the change in the design document. Both limits changed together, so I can't say which one let those games finish. After the change, two successful calls took about 2,100 seconds each, so under the original cap they would have timed out.
-- **The two limits gave similar results.** Under the original limits: 84 wins, 1 loss, \$0.37 per win, counting the \$3.49 spent on game 25's failed attempts. Under the longer ones: 14 wins, 1 loss, \$0.50 per win. Leaving those 15 games out: \$0.33 per win.
-- **Its comparison with the world model stays inconclusive by my own rules.** 27 of its 100 games had to be replayed after a timeout, a quota stop, a network drop or an interrupted run, and I had fixed in advance that more than 5% replayed makes a comparison inconclusive. Its cost is also a lower bound: 50 of its calls, most of them timeouts, have no recorded cost. The world model's interval against it is far from zero, but I keep the verdict the rules give.
-
-**Sonnet at max effort was not scored.** It qualified in the effort pilot, solving all twelve puzzles to Sonnet high's eleven, but it would have taken about 80% of the budget, roughly \$770 instead of \$149 at list prices. I dropped it for cost before any scored game, so this says nothing about how well Sonnet max plays. The whole run came to \$143.82 at list prices, a lower bound for the same reason as above, all of it through my subscription.
+**Sonnet at max effort didn't play.** It would have taken about 80% of the budget, roughly \$770 instead of \$149 at list prices, so I dropped it before any scored game; this says nothing about how well it plays. The whole run came to \$143.82 at list prices, also a floor, all on my subscription.
 
 ## Partial: the rule the tests don't see
 
-**A world model can pass every check and still lose, when a rule that rarely shows up in testing decides the games that matter.** That was the subject of [my paper from last summer](/en/blog/verified-world-model-still-loses) ([arXiv:2607.14169](https://arxiv.org/abs/2607.14169)), and it is the middle case here. I took a small chess-like game from the DeepMind paper and added one rule: if a long game reaches the move limit with both generals alive, the side with more material wins. Random play almost never reaches that point; good play reaches it about half the time.
+**A world model can pass every check and still lose, when a rule that rarely shows up in testing decides the games that matter.** That was [my paper from last summer](/en/blog/verified-world-model-still-loses) ([arXiv:2607.14169](https://arxiv.org/abs/2607.14169)). I took a small chess-like game from the DeepMind paper and added one rule: if a long game reaches the move limit with both generals alive, the side with more material wins. Random play almost never gets there; good play gets there about half the time.
 
-Left out of the rules text, that rule produced a world model that reproduced its sample games perfectly and was at least 98% accurate on the positions the planner visits, and that still lost systematically: a win rate of 0.404 against 0.495 for the correct rules. The cost side of the bargain is unchanged, one cheap synthesis and free play, but what you buy is a player that is wrong exactly where it counts. Cheap per game, worse per win, and nothing in the usual checks warns you.
+With that rule left out of the rules text, the synthesis produced a model that reproduced its sample games perfectly and was at least 98% accurate on the positions the planner visits. It still lost systematically: a win rate of 0.404 against 0.495 with the correct rules. Still cheap per game, but worse per win, and no usual check warns you.
 
 ## No: a real planning task from Terminal-Bench
 
-**On a real Terminal-Bench task, I could not get the small model a world model that worked, so the cost question never got asked.** [Terminal-Bench](https://www.tbench.ai/) is the benchmark of long command-line tasks from the previous article. I picked production-planning, where the agent has to schedule five days of factory orders against machines, stock and expiry dates. It looked made for this: a planning problem with an objective. On the public leaderboard, Opus 5.5 passed it 5 times out of 5 at \$7.31 per attempt, against 2 of 5 for both Haiku and Sonnet.
+**On a real Terminal-Bench task, I couldn't give the small model a world model that worked, so the cost question never came up.** [Terminal-Bench](https://www.tbench.ai/) is the benchmark of long command-line tasks from the previous article. I picked production-planning: schedule five days of factory orders against machines, stock and expiry dates. On the public leaderboard, Opus 5.5 passed it 5 times out of 5, at \$7.31 per attempt; Haiku and Sonnet passed it 2 times out of 5.
 
-- **Haiku's executable model passed its own checks and found no valid plan.** Haiku read the task's data and wrote a model of the plant (orders, lines, lots, changeovers) for a search algorithm to plan with. It passed 14 of 14 and 13 of 14 synthetic checks I had written from the public instructions. On the real data the search reached 5 to 8 of the 10 orders the task needs, so it submitted nothing.
-- **Two rules decided it, and the instructions leave both open.** Whether an order takes the time of its first operation or of all of them, and whether a group of substitute parts is shared across the whole factory or only within one product. Haiku chose the wrong reading of both. The answers are in the grader's code, so writing them into the instructions would have meant tuning the task to the test. With both fixed in memory, only to diagnose, the 10-order plan exists, and Haiku's search still didn't find it: its estimate of which partial plans were promising steered it the wrong way.
-- **A learned world model failed too.** On another task, which Opus and Sonnet passed every time on the leaderboard and Haiku never did, I fine-tuned a small open model (Qwen2.5 with 0.5 billion parameters) to predict what the terminal would print for a proposed command. I had fixed a fidelity exam before using it with Haiku. It passed 5 of 9 checks: it ordered only 53% of pairs of commands correctly against the required 70%, and it predicted success for 83% of commands that had actually failed. I stopped there, as the exam said to.
+- **Haiku's model passed its checks and found no plan.** Haiku wrote a model of the plant for a search algorithm to plan with. It passed 14 of 14 and 13 of 14 checks I had written from the public instructions, but on the real data the search placed only 5 to 8 of the 10 orders needed.
+- **Two rules decided it, and the instructions leave both open:** whether an order takes the time of its first operation or of all of them, and whether a group of substitute parts is shared across the factory or within one product. Haiku guessed wrong on both. The answers are only in the grader's code. Even with both fixed, just to diagnose, Haiku's search didn't find the 10-order plan.
+- **A learned model failed too.** On another task, I fine-tuned a small open model (Qwen2.5, 0.5 billion parameters) to predict what the terminal would print. It failed the exam I had set in advance, 5 of 9 checks: among other things, it predicted success for 83% of commands that had actually failed.
 
-This doesn't show that world models can't make Haiku cheaper on terminal tasks. It shows that I couldn't build one that was right, for a few dollars of Haiku calls and about nine hours on Kaggle's free GPUs, and that what got in the way was the world itself: rules that aren't fully written down, and outcomes that are hard to predict.
+That doesn't show world models can't make Haiku cheaper on terminal tasks. It shows I couldn't build a right one, with a few dollars of Haiku calls and about nine hours of Kaggle's free GPUs, and that what got in the way was the world itself: rules not fully written down, outcomes hard to predict.
 
 ## What decides it
 
-**What decides it is whether the rules can be written down completely, and whether the cases that matter show up when you check them.**
+**Whether the rules can be written down completely, and whether the cases that matter show up when you check them.**
 
 | Case | Rules | Result |
 |---|---|---|
@@ -130,19 +132,16 @@ This doesn't show that world models can't make Haiku cheaper on terminal tasks. 
 | The rare rule | One decisive rule missing from the text | Passes every check and loses: cheap, on worse results |
 | Terminal-Bench | Two rules ambiguous in the instructions | The wrong reading, no plan: no cost comparison possible |
 
-Two more things move the line:
-
-- **How often you reuse it.** Here the model cost a third of a cent and paid for itself in the first game. A world model that takes a large model hours to write needs many decisions to pay back.
-- **Whether you can check it where it will be used.** Connect Four could be checked on the positions a strong planner visits. The rare rule hid because the checks came from random play. The terminal had no cheap way to check at all.
+Two more things move the line. **Reuse:** here the rules cost a third of a cent and paid for themselves in the first game; a model that takes hours to write needs many decisions to pay back. **Checking where it's used:** Connect Four could be checked on the positions a strong planner visits, while the rare rule hid because the checks came from random play.
 
 ## What to take from this
 
-- **Before paying a model for every step of a repetitive decision, ask whether the decision has rules you could write down.** If it does, a small model writing them once and ordinary code doing the search can be thousands of times cheaper, and as strong.
-- **Test the world model on the situations good decisions reach, not on random ones.** That is where a missing rule hides.
-- **If the rules are ambiguous in the spec, the small model will pick a reading, and you won't know which until it fails.** Clear up the ambiguity in the spec first, from information you'd have in production, not from the grader.
-- **Count effort and win rate next to the price.** The same small model at max effort was the best player and the expensive one. Cheapest per win and most wins are different questions.
+- **Before paying a model for every step of a repetitive decision, ask whether the decision has rules you could write down.** If it does, a small model writing them once plus ordinary search can be thousands of times cheaper, and as strong.
+- **Test the world model where good decisions go, not on random situations.** That's where a missing rule hides.
+- **Clear up ambiguous rules in the spec before the small model picks a reading for you.**
+- **Look at effort and win rate next to the price.** Cheapest per win and most wins are different questions.
 
-Together with the previous article, the picture is the same from both sides: the price list doesn't decide the bill. The bigger model wins when it burns far fewer tokens; the smaller one wins when it can turn the problem into code it only has to write once.
+Put next to the previous article, the lesson is the same from both sides: the price list doesn't decide the bill. The bigger model wins when it burns far fewer tokens; the smaller one wins when it can turn the problem into code it writes once.
 
 ---
 
