@@ -138,7 +138,7 @@ Las memorias siguen la receta del paper al tamaño de un proyecto. Claude gener�
 
 **Las memorias entrenadas inventan una respuesta a casi cualquier pregunta sobre algo que el blog no dice, y el ejecutivo se la cree.** En las 15 preguntas sin respuesta, las memorias entrenadas dijeron «no está en el corpus» a menos del 1 % de las subpreguntas, y en 41 a 44 de las 45 casillas de cada memoria la respuesta final se construyó con lo que inventaron.
 
-El modelo sin entrenar enseña de dónde viene. Antes de entrenar, Qwen 1,5B dice que no lo sabe casi siempre, así que el ejecutivo acaba absteniéndose: acierta el 93 % de las preguntas sin respuesta. El entrenamiento lo cambia por otra cosa: añade 52 respuestas correctas en las preguntas que la tienen y pierde 41 abstenciones correctas en las que no. Entrenada solo con preguntas que tienen respuesta, la memoria aprende que toda pregunta la tiene.
+El modelo sin entrenar enseña de dónde viene. Antes de entrenar, Qwen 1,5B dice que no lo sabe casi siempre, así que el ejecutivo acaba absteniéndose: acierta el 93 % de las preguntas sin respuesta. El entrenamiento lo cambia por otra cosa: añade 52 respuestas correctas en las preguntas que la tienen y pierde 41 abstenciones correctas en las que no. Entrenada solo con preguntas que tienen respuesta, la memoria aprende que toda pregunta la tiene. No es una rareza de los modelos pequeños: cualquier IA inventa cuando no sabe, y las formas de evitarlo (enseñarle a abstenerse, contrastar sus respuestas con los documentos) piden al menos tanta ingeniería como montar el índice de búsqueda desde el principio.
 
 ## Cuando un dato deja de ser cierto
 
@@ -235,7 +235,7 @@ Casi toda la memoria que necesita un agente es de la que cambia: decisiones, est
 
 Lo que sí se queda del paper es el protocolo: dejar que el modelo haga varias preguntas dirigidas en vez de recuperar una vez. Sobre un índice corriente fue el mejor brazo que ejecuté.
 
-Tres límites. Mis memorias son de 1,5B, no de los 14B del paper, y se entrenaron con muchos menos pares, así que una memoria más grande puede recordar más. Mis preguntas tienen todas la misma forma, un dato concreto que la pregunta identifica, lo que ayuda a cualquier brazo que busque las palabras de la pregunta. Y Claude escribió tanto las preguntas como los pares de entrenamiento, así que la memoria tuvo todas las ocasiones de haber visto algo parecido al examen, lo que hace su 23 % todavía más difícil de disculpar.
+Tres límites. Mis memorias son de 1,5B, el tamaño que cualquiera puede entrenar en una GPU gratuita, no de los 14B del paper, y se entrenaron con muchos menos pares, así que una memoria más grande puede recordar más. Pero el paper declara entre 150 y 240 horas de GPU para generar los pares de un corpus y otras 90 a 180 en H200 para entrenar la memoria de 14B, y un cambio en los documentos supone volver a entrenar. Mis preguntas tienen todas la misma forma, un dato concreto que la pregunta identifica, lo que ayuda a cualquier brazo que busque las palabras de la pregunta. Y Claude escribió tanto las preguntas como los pares de entrenamiento, así que la memoria tuvo todas las ocasiones de haber visto algo parecido al examen, lo que hace su 23 % todavía más difícil de disculpar.
 
 [TODO-REPLICA: réplica sobre un corpus de trabajo con preguntas de respuesta humana, pendiente.]
 
