@@ -5,7 +5,11 @@ PART = "PQ": needs the experiment-2 kernel's output as a kernel source (memory L
   P = memory L v1 fine-tuned on the v2 pairs of the edited articles (data/exp3_pairs_v2_edited.jsonl);
   Q = memory L v1 merged by TIES (rho 0.3) with a memory trained from the base on those pairs.
 Same recipe as experiment 2's L (exp2_train.py: full fine-tune, 3 epochs, effective batch 32,
-two T4s), only the third epoch kept. Output in /kaggle/working: mem_O/ or mem_P/, mem_Qedit/,
+two T4s), only the third epoch kept.
+PART = "R": needs the experiment-2 kernel (memory L v1) and the PQ kernel (stored arm Q) as kernel
+  sources: retrains the memory of the edits (its weights were deleted after the Q merge), measures
+  the two task vectors and the merge (exp3_ties_diag.py -> ties_diag.json), and writes arm R =
+  the TIES merge with the two vectors equalized in norm tensor by tensor (mem_R). Output in /kaggle/working: mem_O/ or mem_P/, mem_Qedit/,
 mem_Q/, with train_meta.json, and the logs.
 """
 import glob
@@ -38,6 +42,15 @@ sh(f"{sys.executable} -m pip install -q bitsandbytes")
 try:
     if PART == "O":
         train("O", f"{EXP}/data/exp3_pairs_v2.jsonl")
+    elif PART == "R":
+        v1 = glob.glob("/kaggle/input/**/mem_L/epoch3/config.json", recursive=True)[0].rsplit("/", 1)[0]
+        q = glob.glob("/kaggle/input/**/mem_Q/config.json", recursive=True)[0].rsplit("/", 1)[0]
+        qedit = train("Qedit", f"{EXP}/data/exp3_pairs_v2_edited.jsonl")
+        sh(f"{sys.executable} exp3_ties_diag.py --base {BASE} --a {v1} --b {qedit} --q {q} "
+           f"--out {WORK}/ties_diag.json 2>&1 | tee {WORK}/ties_diag.log", cwd=EXP)
+        sh(f"{sys.executable} exp3_merge.py --base {BASE} --models {v1} {qedit} --equalize "
+           f"--out {WORK}/mem_R 2>&1 | tee {WORK}/merge_R.log", cwd=EXP)
+        sh(f"rm -rf {WORK}/mem_Qedit/epoch3/*.safetensors")  # disk; mem_R holds the merge
     else:
         found = glob.glob("/kaggle/input/**/mem_L/epoch3/config.json", recursive=True)
         assert found, sorted(glob.glob("/kaggle/input/*/*"))[:50]

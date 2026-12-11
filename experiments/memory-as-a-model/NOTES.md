@@ -511,3 +511,27 @@ Controls: Q 29.2 % (P 29.2, O 41.7, L v1 37.5).
 - Main result: retrieval updates; weights do not. Rebuilding the index on v2 (M) gives the new
   value in 93 % of the direct cells and loses nothing on the controls; the best memory update
   (P) gives it in 57 %, keeps the old one in 20 % and drops 8 points on the controls.
+
+### Experiment 3, testing why Q keeps the old value (11 Dec 2026)
+
+Behaviour, from runs already made (gate = L v1 on the same questions, gold = old value): per
+question, share of reps that give the old value.
+
+| arm | kept edits (30 q.) | r with L v1 | other edits (38 q.) | r with L v1 |
+|---|---|---|---|---|
+| L v1 (gate) | 77.8 | | 17.5 | |
+| Q | 36.7 | 0.31 | 21.9 | 0.35 |
+| P | 15.6 | 0.18 | 4.4 | 0.14 |
+| O | 13.3 | 0.23 | 1.8 | -0.01 |
+
+Q tracks L v1 more than P and O do, but keeps the old value half as often as L v1: it does not
+"mostly restore L v1". The weight-space part of the hypothesis is measured on Kaggle
+(`kaggle/run_kaggle_exp3_train.py` PART "R"): retrain the memory of the edits (same recipe and
+seed), count over all tensors with `exp3_ties_diag.py`, and merge again with the two task
+vectors equalized in norm tensor by tensor (arm R, `exp3_merge.py --equalize`), evaluated like Q.
+
+Predictions, fixed before the run. If the hypothesis holds: (H1) L v1's task vector is larger,
+norm ratio L/edits above 1.2; (H2) in the entries both keep with opposite signs, the elected sign
+follows L v1 in more than 60 %; (H3) R gives the new value on the direct questions of the kept
+edits clearly more often than Q (18.8 %), by more than 10 points. Check of the retrain: the merge
+recomputed from it has cosine above 0.9 with the stored Q.

@@ -36,7 +36,8 @@ def find(pattern):
 from kaggle_secrets import UserSecretsClient  # noqa: E402
 
 os.environ["OPENROUTER_API_KEY"] = UserSecretsClient().get_secret("OPENROUTER_API_KEY")
-paths = {"O": find("mem_O/epoch3"), "P": find("mem_P/epoch3"), "Q": find("mem_Q")}
+WHERE = {"O": "mem_O/epoch3", "P": "mem_P/epoch3", "Q": "mem_Q", "R": "mem_R"}
+paths = {a: find(WHERE[a]) for a in "OPQR" if a in ARMS.split(",")}
 print("memories:", paths, flush=True)
 
 
@@ -59,8 +60,8 @@ def retie(src, dst):
     return dst
 
 
-paths["Q"] = retie(paths["Q"], f"{WORK}/mem_Q_tied")
-paths = {a: p for a, p in paths.items() if a in ARMS.split(",")}
+if "Q" in paths:
+    paths["Q"] = retie(paths["Q"], f"{WORK}/mem_Q_tied")
 
 sh(f"git clone --depth 1 --branch {BRANCH} {REPO} {WORK}/repo")
 sh(f"{sys.executable} -m pip install -q rank_bm25")
@@ -68,7 +69,7 @@ atexit.register(lambda: subprocess.run(["rm", "-rf", f"{WORK}/repo", f"{WORK}/me
 
 base = json.load(open(f"{EXP}/models_kaggle.json"))
 mem = {"transport": "local_hf", "max_batch": 32, "max_tokens": 128, "params": {}}
-devices = {"O": "cuda:0", "P": "cuda:1", "Q": "cuda:0"}
+devices = {"O": "cuda:0", "P": "cuda:1", "Q": "cuda:0", "R": "cuda:1"}
 models = {"executive": base["executive"], "judge": base["judge"],
           **{f"memory_{a}": {**mem, "model": p, "device": devices[a]} for a, p in paths.items()}}
 json.dump(models, open(f"{EXP}/models_kaggle_exp3_eval.json", "w"), indent=1)

@@ -37,6 +37,14 @@ def ties(base, taus, rho=RHO, lam=1.0):
     return base.float() + lam * merged
 
 
+def equalize(taus):
+    """Scale every task vector to the norm of the first (experiment 3, the counterfactual merge
+    that tests whether the larger vector wins by magnitude). A zero vector stays zero."""
+    ref = taus[0].float().norm()
+    return [t if i == 0 or t.float().norm() == 0 else t * (ref / t.float().norm())
+            for i, t in enumerate(taus)]
+
+
 def _tensors(path):
     """name -> (file, key) over the safetensors shards of a local or hub checkpoint."""
     from huggingface_hub import snapshot_download
@@ -74,6 +82,8 @@ def main(argv=None):
     ap.add_argument("--models", nargs="+", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--rho", type=float, default=RHO)
+    ap.add_argument("--equalize", action="store_true",
+                    help="scale each task vector to the first one's norm, tensor by tensor")
     a = ap.parse_args(argv)
     from safetensors.torch import save_file
     _, base = _tensors(a.base)
@@ -85,7 +95,8 @@ def main(argv=None):
         ts = [_get(ix, name) for ix in idxs]
         if name in base:
             b = _get(base, name)
-            merged[name] = ties(b, [t.float() - b.float() for t in ts], a.rho).half()
+            taus = [t.float() - b.float() for t in ts]
+            merged[name] = ties(b, equalize(taus) if a.equalize else taus, a.rho).half()
         elif name == "lm_head.weight" and _tied(a.base):
             # the base ties the output head to the input embeddings and does not store it:
             # leave it out so the merged model ties it to the merged embeddings
@@ -97,7 +108,7 @@ def main(argv=None):
     for f in dirs[0].iterdir():  # config and tokenizer of the first model
         if f.suffix in (".json", ".txt", ".jinja", ".model") and not f.name.endswith(".index.json"):
             (out / f.name).write_bytes(f.read_bytes())
-    meta = {"method": "ties", "rho": a.rho, "lambda": 1.0, "base": a.base,
+    meta = {"method": "ties", "rho": a.rho, "equalize": a.equalize, "lambda": 1.0, "base": a.base,
             "models": list(a.models), "tensors": len(merged), "not_in_base": n_base_missing}
     (out / "merge_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(json.dumps(meta))

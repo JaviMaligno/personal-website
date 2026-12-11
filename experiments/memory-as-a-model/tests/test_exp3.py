@@ -146,9 +146,9 @@ def test_update_coding_is_blind_to_which_value_is_new():
 
 def test_exp3_arms_are_wired():
     from arms import ARMS, MEMORY_MODEL_ARMS, PASSAGE_ARMS, SKIP, QwenMemory, BM25PassagesMemory, make_memory
-    for a in "MNOPQ":
+    for a in "MNOPQR":
         assert a in ARMS and ("musique", a) in SKIP
-    assert set("OPQ") <= set(MEMORY_MODEL_ARMS) and {"M", "N"} <= set(PASSAGE_ARMS)
+    assert set("OPQR") <= set(MEMORY_MODEL_ARMS) and {"M", "N"} <= set(PASSAGE_ARMS)
     assert isinstance(make_memory("O", None, memory_agent=object()), QwenMemory)
     assert isinstance(make_memory("N", object()), BM25PassagesMemory)
 

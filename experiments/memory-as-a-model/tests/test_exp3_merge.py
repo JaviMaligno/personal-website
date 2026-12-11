@@ -62,3 +62,22 @@ def test_untied_head_missing_from_base_is_averaged(tmp_path):
             "--out", str(tmp_path / "out")])
     assert torch.allclose(load_file(str(tmp_path / "out" / "model.safetensors"))["lm_head.weight"].float(),
                           torch.full((2,), 3.0))
+
+
+def test_equalize_scales_every_vector_to_the_first_ones_norm():
+    a, b = torch.tensor([3.0, 4.0]), torch.tensor([0.0, 1.0])
+    ea, eb = m.equalize([a, b])
+    assert torch.equal(ea, a) and torch.allclose(eb, torch.tensor([0.0, 5.0]))
+    assert torch.equal(m.equalize([a, torch.zeros(2)])[1], torch.zeros(2))  # nothing to scale
+
+
+def test_diag_counts_who_wins_the_sign_election():
+    import exp3_ties_diag as d
+    a = torch.tensor([5.0, 5.0, -5.0, 1.0])  # L: big
+    b = torch.tensor([-1.0, 1.0, 1.0, -9.0])  # edits: small but one big entry
+    s = d.tensor_stats(a, b, rho=1.0)
+    assert s["n"] == 4 and s["both"] == 4 and s["agree"] == 1
+    assert s["conflict_won_a"] == 2 and s["conflict_won_b"] == 1
+    assert s["sq_a"] == 76.0 and s["sq_b"] == 84.0
+    total = d.add({}, s)
+    assert d.add(total, s)["n"] == 8

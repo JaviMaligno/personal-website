@@ -6,15 +6,16 @@ from memories import BM25PassagesMemory, BM25QwenMemory, NullMemory, QwenMemory,
 from protocol import EXEC_TEMPS, extract_answer, prompt, run_protocol
 
 ARMS = ("A", "B", "B500", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "J0", "L0",
-        "M", "N", "O", "P", "Q")
+        "M", "N", "O", "P", "Q", "R")
 API_ARMS = ("A", "B", "B500", "C", "E")
 EXP2_API_ARMS = ("G", "H", "I")
-MEMORY_MODEL_ARMS = ("D", "F", "J", "K", "L", "J0", "L0", "O", "P", "Q")  # need a memory model (Kaggle GPU)
+MEMORY_MODEL_ARMS = ("D", "F", "J", "K", "L", "J0", "L0", "O", "P", "Q", "R")  # need a memory model (Kaggle GPU)
 EXP1_ARMS = ("A", "B", "B500", "C", "D", "E", "F")
 EXP2_ARMS = ("G", "H", "I", "J", "K", "L", "J0", "L0")  # DESIGN, experiment 2: the blog only
 # J0, L0: the base models of J and L, untrained, as the memory (experiment 4, P8)
-# experiment 3 (corpus v2): M BM25 over v2, N BM25 over v1 and v2, O/P/Q updated memories
-EXP3_ARMS = ("M", "N", "O", "P", "Q")
+# experiment 3 (corpus v2): M BM25 over v2, N BM25 over v1 and v2, O/P/Q updated memories;
+# R = Q with the two task vectors equalized in norm (tests why Q keeps the old value)
+EXP3_ARMS = ("M", "N", "O", "P", "Q", "R")
 # DESIGN enm. 7-dic (3): B500 is B over the 500-word passages arm E retrieves from, so a
 # single pass reads about as much text as one protocol step. MuSiQue's corpus is the same at
 # both granularities, so there B500 would repeat B and is not run.
@@ -58,7 +59,7 @@ def make_memory(arm, index, memory_agent=None):
         return BM25QwenMemory(index, memory_agent, k=PROTOCOL_K)
     if arm in ("I", "M", "N"):
         return BM25PassagesMemory(index, k=PROTOCOL_K)
-    if arm in ("J", "K", "L", "J0", "L0", "O", "P", "Q"):
+    if arm in ("J", "K", "L", "J0", "L0", "O", "P", "Q", "R"):
         return QwenMemory(memory_agent)
     raise ValueError(f"arm {arm} has no memory")
 
