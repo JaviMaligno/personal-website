@@ -64,7 +64,7 @@ def collate(batch, pad_id):
     return {"input_ids": ids, "labels": labels, "attention_mask": mask}
 
 
-def train(arm, pairs_path, out_dir, seed=0):
+def train(arm, pairs_path, out_dir, seed=0, init=None, keep_last=False):
     import torch
     from transformers import (AutoModelForCausalLM, AutoTokenizer, Trainer, TrainerCallback,
                               TrainingArguments, set_seed)
@@ -76,12 +76,14 @@ def train(arm, pairs_path, out_dir, seed=0):
     data = [encode(tok, p["q"], p["a"]) for p in load_pairs(pairs_path)]
     # fp32 master weights, fp16 autocast (fp16 or bf16 weights break the GradScaler);
     # transformers 5 loads in the checkpoint's dtype (bf16 for Qwen2.5), hence .float()
+    # experiment 3, arm P: start from a trained memory (its weights) instead of the base model
+    weights = init or cfg["model"]
     if cfg.get("gpus", 1) > 1:  # layers spread evenly; the Trainer sees model parallelism
-        model = AutoModelForCausalLM.from_pretrained(cfg["model"], dtype=torch.float32,
+        model = AutoModelForCausalLM.from_pretrained(weights, dtype=torch.float32,
                                                      device_map="balanced")
         assert len(set(model.hf_device_map.values())) > 1, model.hf_device_map
     else:
-        model = AutoModelForCausalLM.from_pretrained(cfg["model"]).float()
+        model = AutoModelForCausalLM.from_pretrained(weights).float()
     model.gradient_checkpointing_enable()
     model.config.use_cache = False
     model.enable_input_require_grads()
@@ -104,6 +106,10 @@ def train(arm, pairs_path, out_dir, seed=0):
                 m.save_pretrained(dest, safe_serialization=True,
                                   state_dict={k: v.half() for k, v in m.state_dict().items()})
             tok.save_pretrained(dest)
+            prev = out / f"epoch{ep - 1}"
+            if keep_last and prev.exists():  # experiment 3: only the third epoch is evaluated
+                import shutil
+                shutil.rmtree(prev)
 
     # warmup as steps: transformers 5 dropped warmup_ratio (Kaggle, 8 Dec 2026)
     steps = math.ceil(len(data) / EFFECTIVE_BATCH) * EPOCHS
@@ -127,7 +133,7 @@ def train(arm, pairs_path, out_dir, seed=0):
                       data_collator=lambda b: collate(b, tok.pad_token_id),
                       callbacks=[SaveEpoch()])
     result = trainer.train()
-    meta = {"arm": arm, **cfg, "pairs": len(data), "epochs": EPOCHS,
+    meta = {"arm": arm, **cfg, "init": init, "pairs": len(data), "epochs": EPOCHS,
             "effective_batch": EFFECTIVE_BATCH, "train_loss": result.training_loss,
             "runtime_s": result.metrics.get("train_runtime"), "log": trainer.state.log_history}
     (out / "train_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
@@ -139,8 +145,11 @@ def main(argv=None):
     ap.add_argument("--arm", required=True, choices=sorted(ARMS))
     ap.add_argument("--pairs", default="data/exp2_pairs.jsonl")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--init", default=None, help="start from these weights (experiment 3, arm P)")
+    ap.add_argument("--keep-last", action="store_true",
+                    help="keep only the latest epoch's checkpoint (disk: experiment 3)")
     args = ap.parse_args(argv)
-    meta = train(args.arm, args.pairs, args.out)
+    meta = train(args.arm, args.pairs, args.out, init=args.init, keep_last=args.keep_last)
     print(json.dumps({k: v for k, v in meta.items() if k != "log"}))
 
 
