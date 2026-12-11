@@ -247,7 +247,7 @@ Each answer was coded as the new value, the old one, both, "I don't know" or ano
 
 The 23 edits are the ones the memory knew before the update, which makes the test strict. Over all 50 edits the order is the same: the rebuilt index gives the new value 93 % of the time, the best memory update 49 %.
 
-[TODO-R: why the merge keeps the old value — arm R (merge with the two task vectors equalised in norm) and the weight-space measures, pending.]
+**The merge keeps the old value because the old memory weighs more.** TIES works on each memory's change from the base model: it keeps the largest 30 % of each change and, where the two disagree in sign, sides with the larger total. I measured both changes over all 1.5 billion weights. The old memory's is 1.38 times larger than that of the memory of the edits, and where the two disagree after trimming, the merge sides with the old memory 83 % of the time. To check the cause, I ran the same merge with the two changes scaled to the same size, tensor by tensor. It gave the new value 30 % of the time instead of 19 %, and the old one 26 % instead of 44 %, and it paid for it on the untouched facts, which fell to 19 %. Equalising the weights moves the balance; it does not make the merge an update.
 
 Before running it I had predicted that the merge would break the untouched facts more than fine-tuning, as the paper's own merge loses 11 to 19 points. It did not: P and Q both lose 8 points against the old memory, and end on the same 21 of 72. I had also predicted that the update would reach the direct question more often than a question that asks for the fact through another article. On the 7 edits that have both, it does (P 16 against 14 of 21, Q 7 against 3), but with 7 edits that is a direction, not a result.
 
