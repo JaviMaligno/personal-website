@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 
-// The only on-demand route on the site; everything else stays prerendered.
+// On-demand route (like newsletter.ts); everything else stays prerendered.
 export const prerender = false;
 
 const BREVO_API = 'https://api.brevo.com/v3';
