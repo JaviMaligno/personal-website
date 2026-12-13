@@ -20,7 +20,9 @@ export function stripPrefix(line) {
 }
 
 const LINKEDIN_TOKEN = /EXPIRED_ACCESS_TOKEN|REVOKED_ACCESS_TOKEN|"serviceErrorCode":\s*65602|token used in the request has (expired|been revoked)/i;
-const LINKEDIN_401 = /linkedin[^\n]*\b401\b|\b401\b[^\n]*linkedin|Video registration failed \(401\)|Image registration failed \(401\)|Post creation failed \(401\)/i;
+// Only the API error lines the LinkedIn scripts print, never any line that merely
+// mentions "linkedin" and 401 (paths such as public/linkedin, file counts).
+const LINKEDIN_401 = /(registration|creation|upload|initialize upload|post|refresh) failed \(401\)|api\.linkedin\.com\S*[^\n]*\b401\b/i;
 const RATE_LIMIT = /\b429\b[^\n]*(Retry later|Too Many Requests|rate)|rate limit/i;
 const DEVTO_401 = /dev\.to[^\n]*\b401\b|\b401\b[^\n]*dev\.to|DEVTO_API_KEY[^\n]*(invalid|unauthori)/i;
 const NOISE = /Process completed with exit code|^##\[error\]$|issue creation failed/;

@@ -25,6 +25,13 @@ test('revoked token and a bare LinkedIn 401 are also flagged as token problems',
   assert.match(failureReason('❌ Post creation failed (401): Unauthorized'), /TOKEN DE LINKEDIN/);
 });
 
+test('a line that only mentions linkedin and 401 is not a token problem', () => {
+  const out = failureReason('j\ts\t2026-12-12T00:00:00.0Z ❌ Uploading public/linkedin failed after 401 files');
+  assert.doesNotMatch(out, /TOKEN DE LINKEDIN/);
+  assert.match(out, /^Motivo: ❌ Uploading public\/linkedin/);
+  assert.doesNotMatch(failureReason('##[group]Run node scripts/linkedin/post-standalone.js 401'), /TOKEN/);
+});
+
 test('a generic failure reports its first error line, never the exit-code line', () => {
   const log = [
     'j\ts\t2026-12-12T00:00:00.0Z ##[error]Process completed with exit code 1.',
