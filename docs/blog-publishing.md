@@ -365,6 +365,21 @@ on the branch. Flow:
 > above) is the one that publishes new articles. `linkedin-scheduled-posts.yml`
 > reads `scripts/linkedin/posts/schedule.json` and is a **separate, legacy** path
 > not used by recent articles. Don't confuse them.
+>
+> **`linkedin-scheduled-posts.yml` catches up** (since 2026-12-13). It runs twice a
+> day (08:00 and 15:41 UTC, both hours late) and each run posts **one** entry: the
+> oldest dated within the last 3 days that was never attempted and is not posted
+> (`scripts/linkedin/pick-due-post.mjs`). Before calling LinkedIn the run uploads a
+> `linkedin-attempt-<entry date>` artifact; after posting, `linkedin-posted-<entry date>`.
+> So a day whose cron never came (2026-12-10) goes out at the next run, hours apart
+> from the current one. A **failed** attempt (expired token, 2026-12-12) is *not*
+> retried automatically: it may have reached LinkedIn before the run died, or fail on
+> every run and block the newer entries. The Telegram failure notice carries the
+> retry command — check the post is not on LinkedIn, then
+> `gh workflow run linkedin-scheduled-posts.yml -f retry_date=<YYYY-MM-DD>`. An entry
+> more than 3 days old is only posted that way (`retry_date` up to 6 days back, below
+> the artifacts' 7-day retention) or by moving its date. A late post
+> shows as a `LinkedIn catch-up` warning on the run.
 
 ### Getting extra links into the post
 
