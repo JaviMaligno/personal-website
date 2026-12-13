@@ -42,7 +42,11 @@ DOUBT = re.compile(
 
 
 def prompt(name, **kw):
-    return Template((HERE / "prompts" / f"{name}.txt").read_text(encoding="utf-8")).substitute(**kw)
+    """A prompt template; a replica can override any of them, file by file, from MEMO_EVAL_PROMPTS."""
+    import os
+    own = Path(os.environ["MEMO_EVAL_PROMPTS"]) / f"{name}.txt" if os.environ.get("MEMO_EVAL_PROMPTS") else None
+    path = own if own is not None and own.exists() else HERE / "prompts" / f"{name}.txt"
+    return Template(path.read_text(encoding="utf-8")).substitute(**kw)
 
 
 def expresses_doubt(text):
