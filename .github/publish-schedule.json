@@ -93,6 +93,12 @@
       "branch": "blog/handwritten-search-holds-up",
       "article": "src/content/blog/en/handwritten-search-holds-up.md",
       "date": "2027-01-08"
+    },
+    {
+      "slug": "patch-or-redesign-depends-on-the-ticket",
+      "branch": "blog/patch-or-redesign-depends-on-the-ticket",
+      "article": "src/content/blog/en/patch-or-redesign-depends-on-the-ticket.md",
+      "date": "2027-01-11"
     }
   ]
 }
