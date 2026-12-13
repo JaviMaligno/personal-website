@@ -87,6 +87,14 @@
       "branch": "blog/sometimes-the-small-model-is-cheaper",
       "article": "src/content/blog/en/sometimes-the-small-model-is-cheaper.md",
       "date": "2027-01-05"
+    },
+    {
+      "slug": "memory-learns-the-shape",
+      "branch": "blog/memory-learns-the-shape",
+      "article": "src/content/blog/en/memory-learns-the-shape.md",
+      "date": "2027-01-08",
+      "blockIfMatches": "TODO-REPLICA",
+      "blockReason": "Falta la réplica en corpus de trabajo (marcador [TODO-REPLICA] en el artículo)."
     }
   ]
 }
