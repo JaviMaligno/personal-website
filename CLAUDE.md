@@ -257,9 +257,11 @@ Use the API tooling in the repo, not browser automation, for posting:
   post with no media of its own that links a YouTube video gets the video's thumbnail
   as its image (`youtube-thumbnail.js`) — the video must be public by then.
   It runs twice a day and catches up: each run posts the oldest entry dated within the
-  last 3 days that has no `linkedin-posted-<entry date>` artifact (one per run), so a
-  dropped cron or a failed post goes out at the next run; older entries need a new date.
-  It can be dispatched by hand safely; an entry with `"posted": true` is never posted.
+  last 3 days that was never attempted (`linkedin-attempt-<entry date>` artifact,
+  uploaded before calling LinkedIn), so a dropped cron goes out at the next run. A failed
+  post is never retried automatically (it could duplicate): check LinkedIn, then
+  `gh workflow run linkedin-scheduled-posts.yml -f retry_date=<date>` (the Telegram
+  notice prints it). Dispatching by hand is safe; `"posted": true` is never posted.
 - LinkedIn messaging/chat is not available through the API for independent apps; replies
   to messages have to be done by hand in the browser.
 - To preview generated posts without publishing, dispatch the

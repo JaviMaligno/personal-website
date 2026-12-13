@@ -28,9 +28,23 @@ test('a day whose cron never came is posted at the next run, oldest first', () =
   assert.equal(pickDuePost(S, '2026-12-12', ['2026-12-10']).entry.file, 'c.txt');
 });
 
-test('a failed post (no artifact) is retried; a posted one is not', () => {
-  assert.equal(pickDuePost(S, '2026-12-13', ['2026-12-10']).entry.file, 'c.txt');
+test('a posted entry is never picked again', () => {
   assert.equal(pickDuePost(S, '2026-12-13', ['2026-12-10', '2026-12-12', '2026-12-13']).entry, null);
+});
+
+test('an attempted-but-failed entry is not retried automatically and does not block newer ones', () => {
+  // 12-12 failed (attempt artifact, no posted artifact): it may have reached LinkedIn,
+  // or it may fail forever. The run moves on to 12-13.
+  const r = pickDuePost(S, '2026-12-13', ['2026-12-10'], 3, { attemptedDates: ['2026-12-10', '2026-12-12'] });
+  assert.equal(r.entry.file, 'd.txt');
+  assert.deepEqual(r.skipped.map(e => e.file), ['c.txt']);
+});
+
+test('retry_date re-posts exactly that entry, even outside the window, but never a posted one', () => {
+  const opts = { attemptedDates: ['2026-12-07'], retryDate: '2026-12-07' };
+  assert.equal(pickDuePost(S, '2026-12-13', [], 3, opts).entry.file, 'a.txt');
+  assert.equal(pickDuePost(S, '2026-12-13', ['2026-12-07'], 3, opts).entry, null);
+  assert.equal(pickDuePost(S, '2026-12-13', [], 3, { retryDate: '2026-12-08' }).entry, null);
 });
 
 test('entries outside the lookback window or in the future never come out', () => {
@@ -56,8 +70,10 @@ test('the CLI prints date<TAB>file, reads POSTED_DATES and prints nothing when i
   const file = join(dir, 'schedule.json');
   writeFileSync(file, JSON.stringify(S));
   const cli = new URL('./pick-due-post.mjs', import.meta.url).pathname;
-  const run = posted => execFileSync('node', [cli, file, '2026-12-13'],
-    { env: { ...process.env, POSTED_DATES: posted }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const run = (posted, extra = {}) => execFileSync('node', [cli, file, '2026-12-13'],
+    { env: { ...process.env, POSTED_DATES: posted, ...extra }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   assert.equal(run('2026-12-10'), '2026-12-12\tc.txt\n');
+  assert.equal(run('2026-12-10', { ATTEMPTED_DATES: '2026-12-12' }), '2026-12-13\td.txt\n');
+  assert.equal(run('2026-12-10', { ATTEMPTED_DATES: '2026-12-12', RETRY_DATE: '2026-12-12' }), '2026-12-12\tc.txt\n');
   assert.equal(run('2026-12-10 2026-12-12 2026-12-13'), '');
 });

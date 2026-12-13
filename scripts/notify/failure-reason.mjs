@@ -57,6 +57,9 @@ export function failureReason(rawLog) {
     const clean = first.replace(/^##\[error\]/, '').replace(/^::error[^:]*::/, '');
     out.push(`Motivo: ${clean.length > 300 ? clean.slice(0, 300) + '…' : clean}`);
   }
+  // Workflows can print the exact retry command on a line starting with "↻ ".
+  const retry = lines.find(l => l.startsWith('↻ '));
+  if (retry) out.push(retry);
   return out.join('\n');
 }
 

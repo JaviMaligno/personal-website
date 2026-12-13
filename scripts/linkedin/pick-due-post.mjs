@@ -3,17 +3,27 @@
 // .github/workflows/linkedin-scheduled-posts.yml should publish.
 //
 // Rule: the OLDEST entry of scripts/linkedin/posts/schedule.json that is due
-// (today - LOOKBACK_DAYS <= date <= today), not marked `"posted": true`, and with
-// no `linkedin-posted-<date>` artifact. One post per run.
+// (today - LOOKBACK_DAYS <= date <= today), not marked `"posted": true`, and never
+// ATTEMPTED: no `linkedin-attempt-<date>` artifact (uploaded before LinkedIn is
+// called) and no `linkedin-posted-<date>`. One post per run.
+//
+// An attempted entry is never retried automatically: a post that LinkedIn accepted
+// before the run failed would go out again on every run, and an entry that always
+// fails would block the newer ones. A failed entry is retried by hand with
+// RETRY_DATE (workflow_dispatch input retry_date), which skips only the attempt
+// check and the window, never the posted one.
 //
 // WHY: the workflow used to post only the entry dated exactly "today". On
 // 2026-12-10 no cron run came at all and that day's video was silently lost; on
-// 2026-12-12 the post failed (expired token) and nothing retried it. Keying on
-// "due" makes a dropped or failed day go out at the next run. The window is short
-// (and below the artifacts' 7-day retention) so an old post never surfaces weeks late.
+// 2026-12-12 the post failed (expired token). Keying on "due" makes a day whose run
+// never came go out at the next run; a failed day is retried by hand (retry_date),
+// as the Telegram failure notice says. The window is short (and below the
+// artifacts' 7-day retention) so an old post never surfaces weeks late.
 //
 // Usage: node scripts/linkedin/pick-due-post.mjs <schedule.json> <today YYYY-MM-DD>
-//   env POSTED_DATES  space-separated dates that already have an artifact
+//   env POSTED_DATES     space-separated dates with a linkedin-posted-<date> artifact
+//   env ATTEMPTED_DATES  space-separated dates with a linkedin-attempt-<date> artifact
+//   env RETRY_DATE       optional: post exactly this date's entry if it is not posted
 //   env LOOKBACK_DAYS default 3
 // Prints `date<TAB>file` of the entry to post, or nothing. Warnings go to stderr.
 
@@ -28,13 +38,20 @@ export function addDays(isoDate, days) {
   return d.toISOString().slice(0, 10);
 }
 
-export function pickDuePost(schedule, today, postedDates, lookbackDays = DEFAULT_LOOKBACK_DAYS) {
+export function pickDuePost(schedule, today, postedDates, lookbackDays = DEFAULT_LOOKBACK_DAYS,
+  { attemptedDates = [], retryDate = '' } = {}) {
   const posted = new Set(postedDates);
+  if (retryDate) {
+    const entry = schedule.find(e => e.date === retryDate && !e.posted && !posted.has(e.date));
+    return { entry: entry ?? null, waiting: [], skipped: [] };
+  }
+  const attempted = new Set(attemptedDates);
   const from = addDays(today, -lookbackDays);
-  const pending = schedule
+  const due = schedule
     .filter(e => e.date >= from && e.date <= today && !e.posted && !posted.has(e.date))
     .sort((a, b) => a.date.localeCompare(b.date));
-  return { entry: pending[0] ?? null, waiting: pending.slice(1) };
+  const pending = due.filter(e => !attempted.has(e.date));
+  return { entry: pending[0] ?? null, waiting: pending.slice(1), skipped: due.filter(e => attempted.has(e.date)) };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
@@ -46,7 +63,12 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const schedule = JSON.parse(readFileSync(schedulePath, 'utf8'));
   const postedDates = (process.env.POSTED_DATES ?? '').split(/\s+/).filter(Boolean);
   const lookback = Number(process.env.LOOKBACK_DAYS ?? DEFAULT_LOOKBACK_DAYS);
-  const { entry, waiting } = pickDuePost(schedule, today, postedDates, lookback);
+  const split = v => (v ?? '').split(/\s+/).filter(Boolean);
+  const { entry, waiting, skipped } = pickDuePost(schedule, today, postedDates, lookback, {
+    attemptedDates: split(process.env.ATTEMPTED_DATES),
+    retryDate: (process.env.RETRY_DATE ?? '').trim(),
+  });
   for (const w of waiting) console.error(`⏳ Also due, left for the next run: ${w.date} ${w.file}`);
+  for (const k of skipped) console.error(`⚠️  ${k.date} ${k.file} was attempted and failed; not retried automatically (retry_date=${k.date}).`);
   if (entry) process.stdout.write(`${entry.date}\t${entry.file}\n`);
 }

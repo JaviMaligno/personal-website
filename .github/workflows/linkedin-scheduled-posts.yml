@@ -8,14 +8,21 @@ on:
     # Both arrive hours late (docs/blog-publishing.md, "The cron runs late").
     - cron: '0 8 * * *'
     - cron: '41 15 * * *'
-  workflow_dispatch: # Allow manual trigger
+  workflow_dispatch:
+    inputs:
+      retry_date:
+        description: 'Re-post the entry of this date (YYYY-MM-DD) after a failed attempt. Empty = normal run.'
+        required: false
+        default: ''
 
 # A late cron run and a manual dispatch must never post the same entry twice:
 # runs are serialised, and a run that publishes leaves a `linkedin-posted-<entry
 # date>` artifact (kept 7 days) that later runs look for before posting.
-# Catch-up: each run posts the OLDEST entry dated within the last 3 days that has
-# neither that artifact nor `"posted": true`, so a dropped or failed day is posted
-# (or retried) at the next run instead of being lost.
+# Catch-up: each run posts the OLDEST entry dated within the last 3 days that was
+# never attempted (no `linkedin-attempt-<date>`, uploaded BEFORE LinkedIn is called)
+# and is not posted, so a day whose run never came goes out at the next run. A failed
+# attempt is not retried automatically (it may have reached LinkedIn, or may fail
+# forever and block newer entries): re-run with the retry_date input.
 concurrency:
   group: linkedin-scheduled-posts
   cancel-in-progress: false
@@ -37,49 +44,77 @@ jobs:
         with:
           node-version: '22.23.4'
 
-      - name: Check schedule and publish
-        id: publish
+      - name: Pick the entry to post
+        id: pick
         env:
-          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
-          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
           GH_TOKEN: ${{ github.token }}
+          RETRY_DATE: ${{ inputs.retry_date }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
           LOOKBACK_DAYS=3
-          echo "Today is $TODAY (catch-up window: $LOOKBACK_DAYS days)"
+          echo "Today is $TODAY (catch-up window: $LOOKBACK_DAYS days)${RETRY_DATE:+, retry of $RETRY_DATE}"
 
-          # Dates in the window that an earlier run already posted (artifact present).
-          POSTED_DATES=""
-          for i in $(seq 0 "$LOOKBACK_DAYS"); do
-            D=$(date -u -d "$TODAY - $i day" +%Y-%m-%d)
-            N=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=linkedin-posted-$D" \
+          has_artifact() {
+            N=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$1" \
               --jq '[.artifacts[] | select(.expired | not)] | length')
-            if [ "$N" != "0" ]; then POSTED_DATES="$POSTED_DATES $D"; fi
+            [ "$N" != "0" ]
+          }
+          DATES=""
+          for i in $(seq 0 "$LOOKBACK_DAYS"); do DATES="$DATES $(date -u -d "$TODAY - $i day" +%Y-%m-%d)"; done
+          case " $DATES " in *" $RETRY_DATE "*) ;; *) DATES="$DATES $RETRY_DATE" ;; esac
+          POSTED_DATES=""; ATTEMPTED_DATES=""
+          for D in $DATES; do
+            if has_artifact "linkedin-posted-$D"; then POSTED_DATES="$POSTED_DATES $D"; fi
+            if has_artifact "linkedin-attempt-$D"; then ATTEMPTED_DATES="$ATTEMPTED_DATES $D"; fi
           done
-          echo "Already posted in the window:${POSTED_DATES:- none}"
+          echo "Posted:${POSTED_DATES:- none} | attempted:${ATTEMPTED_DATES:- none}"
 
-          PICK=$(POSTED_DATES="$POSTED_DATES" LOOKBACK_DAYS="$LOOKBACK_DAYS" \
+          PICK=$(POSTED_DATES="$POSTED_DATES" ATTEMPTED_DATES="$ATTEMPTED_DATES" \
+            LOOKBACK_DAYS="$LOOKBACK_DAYS" RETRY_DATE="$RETRY_DATE" \
             node scripts/linkedin/pick-due-post.mjs scripts/linkedin/posts/schedule.json "$TODAY")
           if [ -z "$PICK" ]; then
-            echo "📅 Nothing due and unposted between $(date -u -d "$TODAY - $LOOKBACK_DAYS day" +%Y-%m-%d) and $TODAY. Exiting."
+            echo "📅 Nothing to post. Exiting."
             exit 0
           fi
           ENTRY_DATE=$(printf '%s' "$PICK" | cut -f1)
           POST_FILE=$(printf '%s' "$PICK" | cut -f2)
-          echo "entry_date=$ENTRY_DATE" >> "$GITHUB_OUTPUT"
-          if [ "$ENTRY_DATE" != "$TODAY" ]; then
+          if [ "$ENTRY_DATE" != "$TODAY" ] && [ -z "$RETRY_DATE" ]; then
             echo "::warning title=LinkedIn catch-up::Posting the $ENTRY_DATE entry late ($POST_FILE)"
           fi
           echo "📝 Found scheduled post: $POST_FILE (dated $ENTRY_DATE)"
+          printf '%s\n' "$POST_FILE" > attempt.txt
+          echo "entry_date=$ENTRY_DATE" >> "$GITHUB_OUTPUT"
+          echo "post_file=$POST_FILE" >> "$GITHUB_OUTPUT"
 
-          node scripts/linkedin/post-standalone.js "$POST_FILE"
-          printf '%s\n' "$POST_FILE" > posted.txt
-          echo "posted=true" >> "$GITHUB_OUTPUT"
-
-      - name: Record that the entry was posted
-        if: steps.publish.outputs.posted == 'true'
+      # Recorded before LinkedIn is called, so a run that dies after LinkedIn
+      # accepted the post can never lead to an automatic second post.
+      - name: Record the attempt
+        if: steps.pick.outputs.entry_date != ''
         uses: actions/upload-artifact@v4
         with:
-          name: linkedin-posted-${{ steps.publish.outputs.entry_date }}
+          name: linkedin-attempt-${{ steps.pick.outputs.entry_date }}
+          path: attempt.txt
+          retention-days: 7
+          overwrite: true
+
+      - name: Publish
+        if: steps.pick.outputs.entry_date != ''
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          POST_FILE: ${{ steps.pick.outputs.post_file }}
+          ENTRY_DATE: ${{ steps.pick.outputs.entry_date }}
+        run: |
+          if ! node scripts/linkedin/post-standalone.js "$POST_FILE"; then
+            echo "↻ Reintentar (tras comprobar que no salió en LinkedIn): gh workflow run linkedin-scheduled-posts.yml -f retry_date=$ENTRY_DATE"
+            exit 1
+          fi
+          printf '%s\n' "$POST_FILE" > posted.txt
+
+      - name: Record that the entry was posted
+        if: steps.pick.outputs.entry_date != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: linkedin-posted-${{ steps.pick.outputs.entry_date }}
           path: posted.txt
           retention-days: 7

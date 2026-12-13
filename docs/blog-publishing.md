@@ -368,13 +368,17 @@ on the branch. Flow:
 >
 > **`linkedin-scheduled-posts.yml` catches up** (since 2026-12-13). It runs twice a
 > day (08:00 and 15:41 UTC, both hours late) and each run posts **one** entry: the
-> oldest dated within the last 3 days that has no `linkedin-posted-<entry date>`
-> artifact and no `"posted": true` (`scripts/linkedin/pick-due-post.mjs`). A day whose
-> cron never came (2026-12-10) or whose post failed (expired token, 2026-12-12) goes
-> out or is retried at the next run; after a missed day the late entry and the current
-> one go out hours apart, never back to back. An entry more than 3 days old is no
-> longer posted: move its date instead. A late post shows as a `LinkedIn catch-up`
-> warning on the run.
+> oldest dated within the last 3 days that was never attempted and is not posted
+> (`scripts/linkedin/pick-due-post.mjs`). Before calling LinkedIn the run uploads a
+> `linkedin-attempt-<entry date>` artifact; after posting, `linkedin-posted-<entry date>`.
+> So a day whose cron never came (2026-12-10) goes out at the next run, hours apart
+> from the current one. A **failed** attempt (expired token, 2026-12-12) is *not*
+> retried automatically: it may have reached LinkedIn before the run died, or fail on
+> every run and block the newer entries. The Telegram failure notice carries the
+> retry command — check the post is not on LinkedIn, then
+> `gh workflow run linkedin-scheduled-posts.yml -f retry_date=<YYYY-MM-DD>`. An entry
+> more than 3 days old is only posted that way or by moving its date. A late post
+> shows as a `LinkedIn catch-up` warning on the run.
 
 ### Getting extra links into the post
 

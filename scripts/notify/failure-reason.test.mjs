@@ -43,3 +43,13 @@ test('a generic failure reports its first error line, never the exit-code line',
 test('no recognisable error prints nothing', () => {
   assert.equal(failureReason('all good\n'), '');
 });
+
+test('the retry command printed by a workflow ("↻ ...") is carried into the notice', () => {
+  const log = [
+    'j\ts\t2026-12-12T00:00:00.0Z ❌ Media upload failed: Video registration failed (401): {"code":"EXPIRED_ACCESS_TOKEN"}',
+    'j\ts\t2026-12-12T00:00:00.0Z ↻ Reintentar (tras comprobar que no salió en LinkedIn): gh workflow run linkedin-scheduled-posts.yml -f retry_date=2026-12-12',
+  ].join('\n');
+  const out = failureReason(log).split('\n');
+  assert.match(out[0], /TOKEN DE LINKEDIN/);
+  assert.equal(out.at(-1), '↻ Reintentar (tras comprobar que no salió en LinkedIn): gh workflow run linkedin-scheduled-posts.yml -f retry_date=2026-12-12');
+});
