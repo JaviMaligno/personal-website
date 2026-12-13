@@ -1,6 +1,6 @@
 ---
-title: "Que un agente de código parchee o rediseñe depende de tu reporte de bug"
-description: "Vlad Tokarev dice que los agentes de código parchean casos límite en lugar de revisar el diseño. En 300 sesiones con Claude Code y Codex, el parche apareció cuando el agente solo veía ejemplos sueltos. Escribirle la regla, o elegir ejemplos que descartan la lectura fácil, le hizo rediseñar desde la primera sesión."
+title: "Los agentes de código sí replantean el diseño sin que se lo pidas. Tu reporte de bug decide cuándo"
+description: "Vlad Tokarev dice que los agentes de código parchean casos límite en lugar de revisar el diseño. En 300 sesiones con Claude Code y Codex, los dos agentes volvieron al diseño sin que nadie se lo pidiera; el reporte de bug decidió cuándo. Los ejemplos sueltos lo retrasaron. Escribirle la regla, o elegir ejemplos que descartan la lectura fácil, lo adelantó a la primera sesión."
 pubDate: 2027-01-11
 tags: ["Agentes", "Claude Code", "Codex", "Diseño de software", "Experimentos"]
 lang: es
@@ -20,6 +20,8 @@ Le pasas a un agente de código los reportes de bug de uno en uno. «`1.5h` debe
 Vlad Tokarev [sostenía en LinkedIn](https://lnkd.in/p/eszifKxn) que no. En un post que pasó de las dos mil reacciones enseñaba una animación con dos caminos a través de 24 casos límite: uno que añade un caso especial por bug y otro que da un paso atrás y cambia el diseño de fondo. Su tesis es que los agentes de código toman el primero y que, incluso cuando les pides explícitamente que lo replanteen, siguen anclados al código que ya tienen.
 
 El post no publica código ni datos, así que lo que sigue no es una reproducción. Es mi propia prueba de la misma pregunta, y acabó respondiendo una algo distinta: **que un agente parchee o rediseñe dependió menos del agente que de lo que le decía el reporte de bug.**
+
+**A su pregunta tal como la planteaba, mi respuesta es que sí dan el paso atrás por su cuenta, la mayoría de las veces.** El prompt normal nunca pedía un rediseño; solo decía que se arreglaran los reportes. Aun así, en las dos rondas que partían del código heredado, Claude tiró el diseño heredado en su primera sesión en las 15 cadenas, y Codex en 11 de 15. Las otras cuatro cadenas de Codex parchearon primero y rediseñaron después, sin que nadie se lo pidiera, entre una y tres sesiones más tarde. La excepción es la primera ronda, donde Codex no generalizó sus casos especiales para frases como `half an hour` hasta que un párrafo le pidió dar un paso atrás. Lo que cambió el reporte, casi siempre, fue cuándo volvía el agente al diseño.
 
 ## La prueba
 

@@ -1,6 +1,6 @@
 ---
-title: "Whether a Coding Agent Patches or Redesigns Depends on Your Bug Report"
-description: "Vlad Tokarev says coding agents patch edge cases instead of revisiting the design. In 300 sessions with Claude Code and Codex, the patching showed up when the agent only saw scattered examples. Stating the rule, or choosing examples that rule out the easy reading, made it redesign from the first session."
+title: "Coding Agents Do Rethink the Design Unasked. Your Bug Report Decides When"
+description: "Vlad Tokarev says coding agents patch edge cases instead of revisiting the design. In 300 sessions with Claude Code and Codex, both agents went back to the design without being asked; the bug report decided when. Scattered examples delayed it. Stating the rule, or choosing examples that rule out the easy reading, brought it to the first session."
 pubDate: 2027-01-11
 tags: ["Agents", "Claude Code", "Codex", "Software Design", "Experiments"]
 lang: en
@@ -12,7 +12,7 @@ linkedinSummary: |
 
   Vlad Tokarev made this point in a post a lot of people shared: agents add one special case per bug and never step back to change the decision that causes them. I tested it in 300 sessions with Claude Code and Codex, on a parser with inherited code built as a table of accepted input shapes.
 
-  Claude replaced the table in its first session in every chain. Codex tried to extend it in all three chains where the reports were only scattered examples. The tests stayed green while it failed cases the README already promised.
+  Nobody asked them to redesign, and they did anyway. Claude replaced the table in its first session in every chain. Codex did too, except in the three chains where the reports were only scattered examples: there it first extended the table, and replaced it on its own one to three sessions later. Meanwhile the tests stayed green while it failed cases the README already promised.
 
   Two things made Codex redesign from the first session: writing the rule in the report ("any part can be a decimal") instead of only the case ("1.5h should work"), or choosing examples that rule out the easy reading. In an earlier round, one paragraph asking it to step back was enough as well.
 
@@ -30,6 +30,8 @@ You hand a coding agent bug reports one at a time. "`1.5h` should be accepted." 
 Vlad Tokarev [argued on LinkedIn](https://lnkd.in/p/eszifKxn) that it doesn't. In a post that collected over two thousand reactions, he showed an animation of two ways through 24 edge cases: one that adds a special case per bug, and one that steps back and changes the underlying design. His claim is that coding agents take the first path, and that even when you explicitly ask them to rethink, they stay anchored to the code they already have.
 
 The post publishes no code or data, so what follows is not a reproduction. It is my own test of the same question, and it ended up answering a slightly different one: **whether an agent patches or redesigns depended less on the agent than on what the bug report told it.**
+
+**To his question as he asked it, my answer is that they do step back on their own, most of the time.** The ordinary prompt never asked for a redesign; it only said to fix the reports. Even so, in the two rounds that started from the inherited code, Claude threw out the inherited design in its first session in all 15 chains, and Codex in 11 of 15. The other four Codex chains patched first and redesigned later, unasked, one to three sessions on. The exception is the first round, where Codex never generalised its special cases for phrases like `half an hour` until a paragraph asked it to step back. What the report changed, most of the time, was when the agent went back to the design.
 
 ## The test
 
