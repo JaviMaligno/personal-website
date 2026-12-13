@@ -47,6 +47,14 @@ test('retry_date re-posts exactly that entry, even outside the window, but never
   assert.equal(pickDuePost(S, '2026-12-13', [], 3, { retryDate: '2026-12-08' }).entry, null);
 });
 
+test('retry_date older than the artifact retention, or in the future, is refused', () => {
+  // 12-07 is 7 days before 12-14: its posted marker may have expired
+  const old = pickDuePost(S, '2026-12-14', [], 3, { retryDate: '2026-12-07' });
+  assert.equal(old.entry, null);
+  assert.match(old.refused, /must be between 2026-12-08 and 2026-12-14/);
+  assert.ok(pickDuePost(S, '2026-12-13', [], 3, { retryDate: '2026-12-15' }).refused);
+});
+
 test('entries outside the lookback window or in the future never come out', () => {
   // 12-07 is 6 days before 12-13: outside the default 3-day window
   assert.equal(pickDuePost([S[0], S[4]], '2026-12-13', []).entry, null);
@@ -76,4 +84,5 @@ test('the CLI prints date<TAB>file, reads POSTED_DATES and prints nothing when i
   assert.equal(run('2026-12-10', { ATTEMPTED_DATES: '2026-12-12' }), '2026-12-13\td.txt\n');
   assert.equal(run('2026-12-10', { ATTEMPTED_DATES: '2026-12-12', RETRY_DATE: '2026-12-12' }), '2026-12-12\tc.txt\n');
   assert.equal(run('2026-12-10 2026-12-12 2026-12-13'), '');
+  assert.throws(() => run('', { RETRY_DATE: '2026-12-01' }), /status 1|Command failed/);
 });

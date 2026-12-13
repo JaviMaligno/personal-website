@@ -23,7 +23,7 @@
 // Usage: node scripts/linkedin/pick-due-post.mjs <schedule.json> <today YYYY-MM-DD>
 //   env POSTED_DATES     space-separated dates with a linkedin-posted-<date> artifact
 //   env ATTEMPTED_DATES  space-separated dates with a linkedin-attempt-<date> artifact
-//   env RETRY_DATE       optional: post exactly this date's entry if it is not posted
+//   env RETRY_DATE       optional: post exactly this date's entry (<= 6 days old) if not posted
 //   env LOOKBACK_DAYS default 3
 // Prints `date<TAB>file` of the entry to post, or nothing. Warnings go to stderr.
 
@@ -31,6 +31,9 @@ import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 export const DEFAULT_LOOKBACK_DAYS = 3;
+// Artifacts are kept 7 days: past that, "not posted" can no longer be told from
+// "posted and its marker expired", so a retry could post twice.
+export const MAX_RETRY_AGE_DAYS = 6;
 
 export function addDays(isoDate, days) {
   const d = new Date(`${isoDate}T00:00:00Z`);
@@ -42,6 +45,10 @@ export function pickDuePost(schedule, today, postedDates, lookbackDays = DEFAULT
   { attemptedDates = [], retryDate = '' } = {}) {
   const posted = new Set(postedDates);
   if (retryDate) {
+    if (retryDate < addDays(today, -MAX_RETRY_AGE_DAYS) || retryDate > today) {
+      return { entry: null, waiting: [], skipped: [],
+        refused: `retry_date ${retryDate} must be between ${addDays(today, -MAX_RETRY_AGE_DAYS)} and ${today}; for an older entry, check LinkedIn and give it a new date in schedule.json` };
+    }
     const entry = schedule.find(e => e.date === retryDate && !e.posted && !posted.has(e.date));
     return { entry: entry ?? null, waiting: [], skipped: [] };
   }
@@ -64,10 +71,14 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const postedDates = (process.env.POSTED_DATES ?? '').split(/\s+/).filter(Boolean);
   const lookback = Number(process.env.LOOKBACK_DAYS ?? DEFAULT_LOOKBACK_DAYS);
   const split = v => (v ?? '').split(/\s+/).filter(Boolean);
-  const { entry, waiting, skipped } = pickDuePost(schedule, today, postedDates, lookback, {
+  const { entry, waiting, skipped, refused } = pickDuePost(schedule, today, postedDates, lookback, {
     attemptedDates: split(process.env.ATTEMPTED_DATES),
     retryDate: (process.env.RETRY_DATE ?? '').trim(),
   });
+  if (refused) {
+    console.error(`❌ ${refused}`);
+    process.exit(1);
+  }
   for (const w of waiting) console.error(`⏳ Also due, left for the next run: ${w.date} ${w.file}`);
   for (const k of skipped) console.error(`⚠️  ${k.date} ${k.file} was attempted and failed; not retried automatically (retry_date=${k.date}).`);
   if (entry) process.stdout.write(`${entry.date}\t${entry.file}\n`);

@@ -377,7 +377,8 @@ on the branch. Flow:
 > every run and block the newer entries. The Telegram failure notice carries the
 > retry command — check the post is not on LinkedIn, then
 > `gh workflow run linkedin-scheduled-posts.yml -f retry_date=<YYYY-MM-DD>`. An entry
-> more than 3 days old is only posted that way or by moving its date. A late post
+> more than 3 days old is only posted that way (`retry_date` up to 6 days back, below
+> the artifacts' 7-day retention) or by moving its date. A late post
 > shows as a `LinkedIn catch-up` warning on the run.
 
 ### Getting extra links into the post

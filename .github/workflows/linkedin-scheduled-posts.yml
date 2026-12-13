@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       retry_date:
-        description: 'Re-post the entry of this date (YYYY-MM-DD) after a failed attempt. Empty = normal run.'
+        description: 'Re-post the entry of this date (YYYY-MM-DD, at most 6 days old) after a failed attempt. Empty = normal run.'
         required: false
         default: ''
 
@@ -54,9 +54,14 @@ jobs:
           LOOKBACK_DAYS=3
           echo "Today is $TODAY (catch-up window: $LOOKBACK_DAYS days)${RETRY_DATE:+, retry of $RETRY_DATE}"
 
+          # Called inside `if`, where `bash -e` is off: an API error must not read as
+          # "artifact present" (that would skip every entry with a green run).
           has_artifact() {
             N=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=$1" \
-              --jq '[.artifacts[] | select(.expired | not)] | length')
+              --jq '[.artifacts[] | select(.expired | not)] | length' 2>&1) || N="error: $N"
+            case "$N" in
+              ''|*[!0-9]*) echo "❌ Could not list artifact $1 from the GitHub API: $N"; exit 1 ;;
+            esac
             [ "$N" != "0" ]
           }
           DATES=""

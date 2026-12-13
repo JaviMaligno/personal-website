@@ -42,7 +42,9 @@ export function failureReason(rawLog) {
 
   if (LINKEDIN_TOKEN.test(log) || LINKEDIN_401.test(log)) {
     out.push('🔑 TOKEN DE LINKEDIN CADUCADO O REVOCADO: no se ha publicado nada.');
-    out.push('Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN, y relanzar el workflow (o mover la fecha del post).');
+    out.push(/^↻ /m.test(log)
+      ? 'Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN, y después reintentar con el comando ↻ del final (un relanzamiento normal se salta este post).'
+      : 'Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN, y después reintentar la publicación (o mover la fecha del post).');
   } else if (DEVTO_401.test(log)) {
     out.push('🔑 DEVTO_API_KEY rechazada (401): el artículo no está en Dev.to.');
   } else if (RATE_LIMIT.test(log)) {

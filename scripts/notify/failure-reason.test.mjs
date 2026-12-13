@@ -51,5 +51,7 @@ test('the retry command printed by a workflow ("↻ ...") is carried into the no
   ].join('\n');
   const out = failureReason(log).split('\n');
   assert.match(out[0], /TOKEN DE LINKEDIN/);
+  assert.match(out[1], /comando ↻ del final/);
+  assert.doesNotMatch(out.join('\n'), /relanzar el workflow/);
   assert.equal(out.at(-1), '↻ Reintentar (tras comprobar que no salió en LinkedIn): gh workflow run linkedin-scheduled-posts.yml -f retry_date=2026-12-12');
 });
