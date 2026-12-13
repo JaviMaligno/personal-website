@@ -2321,3 +2321,43 @@ A small warehouse shelf grid anchors the lower centre as a secondary domain deta
 
 Opaque graphite background, teal structural elements, warm amber correction highlights and off-white cards and lettering. No logos, no brand names, no people, no humanoid robots, no headline, no paragraphs, no purple gradient blobs, no bokeh, no watermark.
 ```
+
+
+## An AI Wrote a Search Engine by Hand, and It Holds Up on Queries It Never Saw — 2026-12-13
+
+- Article: `src/content/blog/en/handwritten-search-holds-up.md`
+- Image: `public/blog/handwritten-search-holds-up.png`
+- Generator: built-in `image_gen` via Codex (base generation, then one edit pass).
+
+Base prompt:
+
+```text
+Create a 1020 × 510 pixel (2:1 landscape) blog hero as a crisp raster editorial illustration for a developer audience. Show a concrete search experiment as a working system on a graphite workbench, using a clean geometric composition with generous edge margins.
+
+Read left to right. At left, show one visibly shuffled stack of off-white paper documents next to a single mixed list of search queries. Alternate small teal and amber marks on the rows of the mixed list. Branch thin neutral input lines from the shared documents and the same intact mixed list to both workstations. In the center, place two identical AI coding workstations side by side, with matching monitor shapes and matching terminal layouts. Each terminal has a compact Python code pane and a ranked list of three document IDs, with clear rank numbers. Make the short hand-written retrieval script legible in monospace, using the exact tokens "def stem(w):", "tfidf", "svd", and "bm25". The code visibly feeds the ranked results.
+
+Below the terminals, show two small external score readouts, one per workstation. Derive the left score only from the teal-marked half of the mixed query list and the right score only from the amber-marked half. Use a restrained color-coded connector and a single aggregate score indicator for each station. Both stations still receive the entire mixed list.
+
+At the far right, show a sealed off-white query envelope with a clearly visible closed padlock. Connect it only to the final evaluation chart beside it, where the finished rankers are tested on the held-out queries. The chart is small and schematic, with a teal line rising moderately above a flat amber BM25 baseline and no numerical axes.
+
+Use dark graphite, balanced teal and amber, and warm off-white highlights. Give the terminals, paper edges, connectors and lock precise contours, high contrast and subtle matte depth. Keep the hierarchy readable at thumbnail size. Limit typography to the code, short document IDs, rank numbers and an optional small "BM25" chart label. No logos, brand names, people, headline, dense poster text, purple gradient blobs, bokeh or watermark.
+```
+
+Edit prompt:
+
+```text
+Edit the supplied illustration into a finished 1020 × 510 pixel, 2:1 blog hero. Preserve its refined technical editorial style, dark matte graphite background, crisp bitmap detail, restrained teal and amber accents, warm off-white paper and clean left-to-right geometry. Preserve the shuffled document stack, the one mixed query list, the two identical coding workstations, the padlocked envelope and the compact chart with a rising teal line above a flat amber BM25 baseline.
+
+Make these targeted updates to the working system. Route the shuffled documents and the complete mixed query list through one shared neutral connector, which forks to feed both workstations. Remove the extra neutral line that leads from the input area straight into the left score tile. Each score tile receives only its own workstation's colored connector. Preserve the query IDs q1, q3, q5 in the teal tile and q2, q4, q6 in the amber tile. Replace the numeric score in each tile with a small, simple gauge icon. Add a tiny "Held out" label on the sealed envelope, which feeds only the final chart.
+
+Use the following six compact, readable monospace lines in both terminal code panes, preserving the indentation:
+def stem(w):
+    return stemmer(w)
+terms = tfidf(q, D)
+scores = svd(terms)
+scores += bm25(q, D)
+rank(scores)
+Keep three ranked document IDs beside each code pane. Preserve the left ranking as D004, D007, D002 and change the right ranking to D007, D004, D002. Keep the flow from the code to the ranked results visible.
+
+Retain the original generous spacing and restrained amount of text. The only new wording is the tiny "Held out" label and the replacement code. No headline, explanatory captions, logos, brand names, people, purple gradient blobs, bokeh or watermark.
+```
