@@ -2,13 +2,20 @@ name: LinkedIn Scheduled Posts
 
 on:
   schedule:
-    # Every day at 8:00 UTC = 9:00 BST (Europe/London)
+    # Two runs a day, each posting at most ONE due entry (see pick-due-post.mjs).
+    # The afternoon slot covers a dropped morning run (2026-12-10) and lets a
+    # missed day go out a few hours apart from the current one, not back to back.
+    # Both arrive hours late (docs/blog-publishing.md, "The cron runs late").
     - cron: '0 8 * * *'
+    - cron: '41 15 * * *'
   workflow_dispatch: # Allow manual trigger
 
 # A late cron run and a manual dispatch must never post the same entry twice:
-# runs are serialised, and a run that publishes leaves a `linkedin-posted-<date>`
-# artifact that later runs of the same day look for before posting.
+# runs are serialised, and a run that publishes leaves a `linkedin-posted-<entry
+# date>` artifact (kept 7 days) that later runs look for before posting.
+# Catch-up: each run posts the OLDEST entry dated within the last 3 days that has
+# neither that artifact nor `"posted": true`, so a dropped or failed day is posted
+# (or retried) at the next run instead of being lost.
 concurrency:
   group: linkedin-scheduled-posts
   cancel-in-progress: false
@@ -38,47 +45,41 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
-          echo "Today is $TODAY"
-          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          LOOKBACK_DAYS=3
+          echo "Today is $TODAY (catch-up window: $LOOKBACK_DAYS days)"
 
-          # Read schedule and find today's post
-          POST_FILE=$(node -e "
-            const schedule = JSON.parse(require('fs').readFileSync('scripts/linkedin/posts/schedule.json', 'utf-8'));
-            const today = '$TODAY';
-            const entry = schedule.find(e => e.date === today);
-            if (entry && entry.posted) {
-              console.error('⏭️  ' + entry.file + ' is marked posted: true, skipping.');
-              console.log('');
-            } else if (entry) {
-              console.log(entry.file);
-            } else {
-              console.log('');
-            }
-          ")
+          # Dates in the window that an earlier run already posted (artifact present).
+          POSTED_DATES=""
+          for i in $(seq 0 "$LOOKBACK_DAYS"); do
+            D=$(date -u -d "$TODAY - $i day" +%Y-%m-%d)
+            N=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=linkedin-posted-$D" \
+              --jq '[.artifacts[] | select(.expired | not)] | length')
+            if [ "$N" != "0" ]; then POSTED_DATES="$POSTED_DATES $D"; fi
+          done
+          echo "Already posted in the window:${POSTED_DATES:- none}"
 
-          if [ -z "$POST_FILE" ]; then
-            echo "📅 No post scheduled for today ($TODAY). Exiting."
+          PICK=$(POSTED_DATES="$POSTED_DATES" LOOKBACK_DAYS="$LOOKBACK_DAYS" \
+            node scripts/linkedin/pick-due-post.mjs scripts/linkedin/posts/schedule.json "$TODAY")
+          if [ -z "$PICK" ]; then
+            echo "📅 Nothing due and unposted between $(date -u -d "$TODAY - $LOOKBACK_DAYS day" +%Y-%m-%d) and $TODAY. Exiting."
             exit 0
           fi
-
-          echo "📝 Found scheduled post: $POST_FILE"
-
-          # Did an earlier run today already publish it?
-          ALREADY=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=linkedin-posted-$TODAY" \
-            --jq '[.artifacts[] | select(.expired | not)] | length')
-          if [ "$ALREADY" != "0" ]; then
-            echo "⏭️  An earlier run already posted today's entry (artifact linkedin-posted-$TODAY). Exiting."
-            exit 0
+          ENTRY_DATE=$(printf '%s' "$PICK" | cut -f1)
+          POST_FILE=$(printf '%s' "$PICK" | cut -f2)
+          echo "entry_date=$ENTRY_DATE" >> "$GITHUB_OUTPUT"
+          if [ "$ENTRY_DATE" != "$TODAY" ]; then
+            echo "::warning title=LinkedIn catch-up::Posting the $ENTRY_DATE entry late ($POST_FILE)"
           fi
+          echo "📝 Found scheduled post: $POST_FILE (dated $ENTRY_DATE)"
 
           node scripts/linkedin/post-standalone.js "$POST_FILE"
           printf '%s\n' "$POST_FILE" > posted.txt
           echo "posted=true" >> "$GITHUB_OUTPUT"
 
-      - name: Record that today's entry was posted
+      - name: Record that the entry was posted
         if: steps.publish.outputs.posted == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: linkedin-posted-${{ steps.publish.outputs.today }}
+          name: linkedin-posted-${{ steps.publish.outputs.entry_date }}
           path: posted.txt
           retention-days: 7

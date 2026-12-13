@@ -365,6 +365,16 @@ on the branch. Flow:
 > above) is the one that publishes new articles. `linkedin-scheduled-posts.yml`
 > reads `scripts/linkedin/posts/schedule.json` and is a **separate, legacy** path
 > not used by recent articles. Don't confuse them.
+>
+> **`linkedin-scheduled-posts.yml` catches up** (since 2026-12-13). It runs twice a
+> day (08:00 and 15:41 UTC, both hours late) and each run posts **one** entry: the
+> oldest dated within the last 3 days that has no `linkedin-posted-<entry date>`
+> artifact and no `"posted": true` (`scripts/linkedin/pick-due-post.mjs`). A day whose
+> cron never came (2026-12-10) or whose post failed (expired token, 2026-12-12) goes
+> out or is retried at the next run; after a missed day the late entry and the current
+> one go out hours apart, never back to back. An entry more than 3 days old is no
+> longer posted: move its date instead. A late post shows as a `LinkedIn catch-up`
+> warning on the run.
 
 ### Getting extra links into the post
 
