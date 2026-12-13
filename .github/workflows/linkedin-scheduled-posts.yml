@@ -113,7 +113,7 @@ jobs:
           # Repeated here: the failure notice reads only the failed step's log.
           echo "📝 Found scheduled post: $POST_FILE (dated $ENTRY_DATE)"
           if ! node scripts/linkedin/post-standalone.js "$POST_FILE"; then
-            echo "↻ Reintentar (tras comprobar que no salió en LinkedIn): gh workflow run linkedin-scheduled-posts.yml -f retry_date=$ENTRY_DATE"
+            echo "↻ gh workflow run linkedin-scheduled-posts.yml -f retry_date=$ENTRY_DATE"
             exit 1
           fi
           printf '%s\n' "$POST_FILE" > posted.txt
