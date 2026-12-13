@@ -1,0 +1,330 @@
+publish-devto	UNKNOWN STEP	﻿2026-12-12T10:13:08.9554757Z Current runner version: '2.338.2'
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9575841Z ##[group]Runner Image Provisioner
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9576622Z Hosted Compute Agent
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9577429Z Version: 20261111.635
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9577943Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9578541Z Build Date: 2026-11-11T01:49:01Z
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9579135Z Worker ID: {9cdea034-4fda-49ad-b741-ec2480e4ab33}
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9579742Z Region: eastus2
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9580208Z Cloud: Azure
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9580659Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9581787Z ##[group]Operating System
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9582329Z Ubuntu
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9582759Z 26.04.1
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9583226Z LTS
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9583651Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9584114Z ##[group]Runner Image
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9584632Z Image: ubuntu-26.04
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9585092Z Version: 20261129.15.1
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9586134Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9588064Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9588965Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9589943Z ##[group]GITHUB_TOKEN Permissions
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9591971Z Contents: read
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9592452Z Issues: write
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9592925Z Metadata: read
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9593375Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9595020Z Secret source: Actions
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9595829Z Cache mode: write
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9596558Z Prepare workflow directory
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9864733Z Prepare all required actions
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:08.9922396Z Getting action download info
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.2222579Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.3285277Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5105256Z Complete job name: publish-devto
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5799859Z ##[group]Run actions/checkout@v4
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5800550Z with:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5801061Z   fetch-depth: 0
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5801575Z   repository: JaviMaligno/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5804682Z   token: ***
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5805150Z   ssh-strict: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5805615Z   ssh-user: git
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5806071Z   persist-credentials: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5806563Z   clean: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5807331Z   sparse-checkout-cone-mode: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5807868Z   fetch-tags: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5808297Z   show-progress: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5809096Z   lfs: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5809539Z   submodules: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5809958Z   set-safe-directory: true
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5810469Z   allow-unsafe-pr-checkout: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.5811176Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8175837Z Syncing repository: JaviMaligno/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8178396Z ##[group]Getting Git version info
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8179583Z Working directory is '/home/runner/work/personal-website/personal-website'
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8181453Z [command]/usr/bin/git version
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8182214Z git version 2.56.1
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8184791Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8192928Z Temporarily overriding HOME='/home/runner/work/_temp/4557bb7d-5709-4aa6-85a1-4f9cd2c7fe1d' before making global git config changes
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8195488Z Adding repository directory to the temporary git global config as a safe directory
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8197723Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/personal-website/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8244172Z Deleting the contents of '/home/runner/work/personal-website/personal-website'
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8248492Z ##[group]Initializing the repository
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8252934Z [command]/usr/bin/git init /home/runner/work/personal-website/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8331316Z hint: Using 'master' as the name for the initial branch. This default branch name
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8333121Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8334142Z hint: to use in all of your new repositories, which will suppress this warning,
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8334909Z hint: call:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8335438Z hint:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8336131Z hint: 	git config --global init.defaultBranch <name>
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8337160Z hint:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8337829Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8338758Z hint: 'development'. The just-created branch can be renamed via this command:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8339817Z hint:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8340578Z hint: 	git branch -m <name>
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8341353Z hint:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8342351Z hint: Disable this message with "git config set advice.defaultBranchName false"
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8343936Z Initialized empty Git repository in /home/runner/work/personal-website/personal-website/.git/
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8351332Z [command]/usr/bin/git remote add origin https://github.com/JaviMaligno/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8391259Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8392568Z ##[group]Disabling automatic garbage collection
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8393657Z [command]/usr/bin/git config --local gc.auto 0
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8418490Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8419757Z ##[group]Setting up auth
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8424417Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8449338Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8817765Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.8844217Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9065455Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9091409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9279040Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9314970Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9316674Z ##[group]Fetching the repository
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:09.9323859Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.3998081Z From https://github.com/JaviMaligno/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4001080Z  * [new branch]        blog/ask-the-agent-to-refactor -> origin/blog/ask-the-agent-to-refactor
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4003717Z  * [new branch]        blog/benchmaxing-more-models -> origin/blog/benchmaxing-more-models
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4006142Z  * [new branch]        blog/far-points-arxiv-link -> origin/blog/far-points-arxiv-link
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4008939Z  * [new branch]        blog/letting-the-cache-choose-the-order -> origin/blog/letting-the-cache-choose-the-order
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4011334Z  * [new branch]        blog/lies-edges-of-language -> origin/blog/lies-edges-of-language
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4013659Z  * [new branch]        blog/make-yourself-replaceable -> origin/blog/make-yourself-replaceable
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4015856Z  * [new branch]        blog/memory-learns-the-shape -> origin/blog/memory-learns-the-shape
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4019442Z  * [new branch]        blog/now-it-seems-to-mean-something -> origin/blog/now-it-seems-to-mean-something
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4021890Z  * [new branch]        blog/paste-away-premise-sample -> origin/blog/paste-away-premise-sample
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4024655Z  * [new branch]        blog/post-quantum-update-note -> origin/blog/post-quantum-update-note
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4028059Z  * [new branch]        blog/restart-vs-iterate-karpathy-attribution -> origin/blog/restart-vs-iterate-karpathy-attribution
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4030841Z  * [new branch]        blog/schedule-sport-from-motion -> origin/blog/schedule-sport-from-motion
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4033495Z  * [new branch]        blog/schedule-the-subagent-said-so -> origin/blog/schedule-the-subagent-said-so
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4037784Z  * [new branch]        blog/sometimes-the-small-model-is-cheaper -> origin/blog/sometimes-the-small-model-is-cheaper
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4040982Z  * [new branch]        blog/the-agent-nobody-starts -> origin/blog/the-agent-nobody-starts
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4044310Z  * [new branch]        blog/the-bigger-model-can-be-cheaper -> origin/blog/the-bigger-model-can-be-cheaper
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4047183Z  * [new branch]        blog/the-ticket-nobody-asked-for -> origin/blog/the-ticket-nobody-asked-for
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4050006Z  * [new branch]        blog/where-the-melody-gets-lost -> origin/blog/where-the-melody-gets-lost
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4052147Z  * [new branch]        ccr-a14dfe7e-6fpstw     -> origin/ccr-a14dfe7e-6fpstw
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4053910Z  * [new branch]        ccr-a90bae81-egs792     -> origin/ccr-a90bae81-egs792
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4055776Z  * [new branch]        ccr-d2537ea3-76s679     -> origin/ccr-d2537ea3-76s679
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4057721Z  * [new branch]        chore/agents-md         -> origin/chore/agents-md
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4059787Z  * [new branch]        chore/linkedin-component-rule -> origin/chore/linkedin-component-rule
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4062602Z  * [new branch]        chore/linkedin-videos-javier-voice -> origin/chore/linkedin-videos-javier-voice
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4066478Z  * [new branch]        chore/linkedin-wheres-the-ball-voice -> origin/chore/linkedin-wheres-the-ball-voice
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4069489Z  * [new branch]        chore/tailor-cv-layout  -> origin/chore/tailor-cv-layout
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4072357Z  * [new branch]        ci/canary-new-issue-per-failure -> origin/ci/canary-new-issue-per-failure
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4075491Z  * [new branch]        claude/article-review-feedback-pvcs2v -> origin/claude/article-review-feedback-pvcs2v
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4078626Z  * [new branch]        claude/blissful-mccarthy-ymfd3v -> origin/claude/blissful-mccarthy-ymfd3v
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4081049Z  * [new branch]        claude/bold-clarke-hes7hg -> origin/claude/bold-clarke-hes7hg
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4083512Z  * [new branch]        claude/codin-es-web-inspiration-f3ih3y -> origin/claude/codin-es-web-inspiration-f3ih3y
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4087019Z  * [new branch]        claude/exponential-time-hypothesis-9q3mp1 -> origin/claude/exponential-time-hypothesis-9q3mp1
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4091440Z  * [new branch]        claude/sport-detection-player-movement-5ylxa3 -> origin/claude/sport-detection-player-movement-5ylxa3
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4095989Z  * [new branch]        content/linkedin-video-instagram-20261113 -> origin/content/linkedin-video-instagram-20261113
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4099300Z  * [new branch]        docs/experiment-resources -> origin/docs/experiment-resources
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4101481Z  * [new branch]        docs/memory-audit-2026-12-04 -> origin/docs/memory-audit-2026-12-04
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4103633Z  * [new branch]        exp/memo-design-review  -> origin/exp/memo-design-review
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4105817Z  * [new branch]        experiment/path-evaluation -> origin/experiment/path-evaluation
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4108114Z  * [new branch]        feat/data-source-plugin -> origin/feat/data-source-plugin
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4110155Z  * [new branch]        feat/delivery-loop-codex -> origin/feat/delivery-loop-codex
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4112251Z  * [new branch]        feat/delivery-loop-plugin -> origin/feat/delivery-loop-plugin
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4114619Z  * [new branch]        feat/linkedin-video-posts -> origin/feat/linkedin-video-posts
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4117379Z  * [new branch]        feat/plugins-section    -> origin/feat/plugins-section
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4119543Z  * [new branch]        feat/social-links       -> origin/feat/social-links
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4121801Z  * [new branch]        fix/article-data-corrections -> origin/fix/article-data-corrections
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4124269Z  * [new branch]        fix/article-data-corrections-oct21 -> origin/fix/article-data-corrections-oct21
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4126908Z  * [new branch]        fix/devto-katex         -> origin/fix/devto-katex
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4128737Z  * [new branch]        fix/linkedin-dedupe     -> origin/fix/linkedin-dedupe
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4130620Z  * [new branch]        fix/linkedin-posted-flag -> origin/fix/linkedin-posted-flag
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4133210Z  * [new branch]        fix/repetition-numbers  -> origin/fix/repetition-numbers
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4135128Z  * [new branch]        idea/depth-ladder       -> origin/idea/depth-ladder
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4137403Z  * [new branch]        linkedin/agent-desktop-video -> origin/linkedin/agent-desktop-video
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4139775Z  * [new branch]        linkedin/change-the-locks-videos -> origin/linkedin/change-the-locks-videos
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4142646Z  * [new branch]        linkedin/change-the-locks-youtube-link -> origin/linkedin/change-the-locks-youtube-link
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4145148Z  * [new branch]        linkedin/eth-video-avatar -> origin/linkedin/eth-video-avatar
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4147572Z  * [new branch]        linkedin/eth-video-posts -> origin/linkedin/eth-video-posts
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4149663Z  * [new branch]        linkedin/far-points-video -> origin/linkedin/far-points-video
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4151882Z  * [new branch]        linkedin/lies-video     -> origin/linkedin/lies-video
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4153854Z  * [new branch]        linkedin/nobody-tells-avatar -> origin/linkedin/nobody-tells-avatar
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4156378Z  * [new branch]        linkedin/the-task-not-the-model-video -> origin/linkedin/the-task-not-the-model-video
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4159267Z  * [new branch]        linkedin/too-small-to-automate -> origin/linkedin/too-small-to-automate
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4161178Z  * [new branch]        main                    -> origin/main
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4163831Z  * [new branch]        research/software-practices-for-coding-agents -> origin/research/software-practices-for-coding-agents
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4166568Z  * [new branch]        schedule/lies-edges-of-language -> origin/schedule/lies-edges-of-language
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4168909Z  * [new branch]        schedule/post-quantum   -> origin/schedule/post-quantum
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4170983Z  * [new branch]        schedule/prefix-cache-today -> origin/schedule/prefix-cache-today
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4173179Z  * [new branch]        schedule/sport-from-motion-laya -> origin/schedule/sport-from-motion-laya
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4175712Z  * [new branch]        schedule/why-only-the-prefix-is-cached -> origin/schedule/why-only-the-prefix-is-cached
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4178679Z  * [new branch]        security/personal-runtime-deps-20261022 -> origin/security/personal-runtime-deps-20261022
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4181113Z  * [new branch]        skill/blog-writer-phases -> origin/skill/blog-writer-phases
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4183542Z  * [new branch]        video/exponential-time-hypothesis-falls -> origin/video/exponential-time-hypothesis-falls
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4186026Z  * [new tag]           archive/wheres-the-ball-origin -> archive/wheres-the-ball-origin
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4189974Z [command]/usr/bin/git branch --list --remote origin/main
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4191486Z   origin/main
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4194065Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4195584Z ae009f7c5cb8461dc1a78e4526d58108e0c95a16
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4199236Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4200830Z ##[group]Determining the checkout info
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4202664Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4203677Z [command]/usr/bin/git sparse-checkout disable
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4206497Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4209837Z ##[group]Checking out the ref
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:18.4211431Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:19.5180083Z Updating files:  83% (2078/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:19.7297748Z Updating files:  84% (2094/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0340631Z Updating files:  85% (2119/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0744131Z Updating files:  86% (2144/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0756080Z Updating files:  87% (2169/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0788427Z Updating files:  88% (2193/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0795080Z Updating files:  89% (2218/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0819450Z Updating files:  90% (2243/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0845334Z Updating files:  91% (2268/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0874722Z Updating files:  92% (2293/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0902973Z Updating files:  93% (2318/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0927180Z Updating files:  94% (2343/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0948894Z Updating files:  95% (2368/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.0976560Z Updating files:  96% (2393/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1005400Z Updating files:  97% (2418/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1029290Z Updating files:  98% (2443/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1036402Z Updating files:  99% (2468/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1037019Z Updating files: 100% (2492/2492)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1068883Z Updating files: 100% (2492/2492), done.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1069425Z Switched to a new branch 'main'
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1070536Z branch 'main' set up to track 'origin/main'.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1131282Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1169557Z [command]/usr/bin/git log -1 --format=%H
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1192985Z ae009f7c5cb8461dc1a78e4526d58108e0c95a16
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1412990Z ##[group]Run actions/setup-node@v4
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1413298Z with:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1413567Z   node-version: 22.23.4
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1413873Z   always-auth: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1414137Z   check-latest: false
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1416064Z   token: ***
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.1416314Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.2615885Z Attempting to download 22.23.4...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.2739502Z (node:2182) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.7869990Z (Use `node --trace-deprecation ...` to show where the warning was created)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:20.7911930Z Acquiring 22.23.4 - x64 from https://github.com/actions/node-versions/releases/download/22.23.4-39619033003/node-22.23.4-linux-x64.tar.gz
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:21.1054152Z Extracting ...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:21.1148814Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/67a77a74-efc6-4400-a501-21e91772b51c -f /home/runner/work/_temp/2d3bc46c-9fc1-4986-8495-7ff3f40ce065
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:21.7893830Z Adding to the cache ...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.7720368Z ##[group]Environment details
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9676312Z node: v22.23.4
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9676884Z npm: 10.9.9
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9677300Z yarn: 1.22.22
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9677973Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9815490Z ##[group]Run npm install gray-matter
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9815922Z [36;1mnpm install gray-matter[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9841182Z shell: /usr/bin/bash -e {0}
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:23.9841597Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:24.4358413Z npm warn EBADENGINE Unsupported engine {
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:24.4358972Z npm warn EBADENGINE   package: 'personal-website@0.0.1',
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:24.4359613Z npm warn EBADENGINE   required: { node: '>=24.22.1 <25' },
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:24.4360083Z npm warn EBADENGINE   current: { node: 'v22.23.4', npm: '10.9.9' }
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:24.4360487Z npm warn EBADENGINE }
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4098029Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4128622Z added 591 packages, and audited 592 packages in 7s
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4129412Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4129826Z 208 packages are looking for funding
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4130704Z   run `npm fund` for details
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4336390Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4337960Z 13 vulnerabilities (6 moderate, 6 high, 1 critical)
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4338816Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4339403Z To address all issues, run:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4339938Z   npm audit fix
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4340188Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4340489Z Run `npm audit` for details.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4760500Z ##[group]Run if [ "workflow_dispatch" = "workflow_dispatch" ]; then
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4761295Z [36;1mif [ "workflow_dispatch" = "workflow_dispatch" ]; then[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4761847Z [36;1m  case "$INPUT_POST_PATH" in[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4762296Z [36;1m    src/content/blog/en/*.md) ;;[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4762779Z [36;1m    *)[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4763547Z [36;1m      echo "::error::post_path must be an EN article under src/content/blog/en/ ending in .md (got '$INPUT_POST_PATH')"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4764323Z [36;1m      exit 1[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4764694Z [36;1m      ;;[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4765027Z [36;1m  esac[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4765487Z [36;1m  if [ ! -f "$INPUT_POST_PATH" ]; then[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4766064Z [36;1m    echo "::error::No article at '$INPUT_POST_PATH' on ref 'main'"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4767178Z [36;1m    exit 1[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4767542Z [36;1m  fi[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4768160Z [36;1m  echo "post_path=$INPUT_POST_PATH" >> "$GITHUB_OUTPUT"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4768782Z [36;1m  echo "post_title=$INPUT_POST_PATH" >> "$GITHUB_OUTPUT"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4769278Z [36;1melse[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4769755Z [36;1m  echo "post_path=$DETECTED_PATH" >> "$GITHUB_OUTPUT"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4770395Z [36;1m  echo "post_title=$DETECTED_TITLE" >> "$GITHUB_OUTPUT"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4770943Z [36;1mfi[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4798692Z shell: /usr/bin/bash -e {0}
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4799135Z env:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4799653Z   INPUT_POST_PATH: src/content/blog/en/explicit-state-misremembers.md
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4800247Z   DETECTED_PATH: 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4800654Z   DETECTED_TITLE: 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4801025Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4899661Z ##[group]Run node scripts/devto/publish-to-devto.js
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4900065Z [36;1mnode scripts/devto/publish-to-devto.js[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4917236Z shell: /usr/bin/bash -e {0}
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4917612Z env:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4918051Z   DEVTO_API_KEY: ***
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4918410Z   NEW_POST_PATH: src/content/blog/en/explicit-state-misremembers.md
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4918860Z   SITE_URL: https://www.javieraguilar.ai
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.4919174Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.5998933Z 📝 Publishing to Dev.to...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6000500Z 📄 Reading post: src/content/blog/en/explicit-state-misremembers.md
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6027433Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6027793Z Post details:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6028678Z   Title: Explicit State Doesn't Forget. It Misremembers.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6030030Z   Description: The second half of my SKILL.state replication, on the paper's own model and a second one, with every...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6031487Z   Tags: AI, Agents, Context Engineering, Evaluation, Research
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6527160Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6547613Z Publishing to Dev.to:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6548482Z   Canonical URL: https://www.javieraguilar.ai/en/blog/explicit-state-misremembers
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6549273Z   Tags: ai, agents, contextengineering, evaluation
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6549816Z   Status: PUBLISHED
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6550055Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.6550557Z 🔍 Checking for existing article...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9036099Z 📝 Article exists (ID: 4749890), updating...
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9188639Z ❌ Error publishing to Dev.to: Dev.to API error (429): Retry later
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9189262Z 
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9314157Z ##[error]Process completed with exit code 1.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9384857Z ##[group]Run gh issue create \
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9385344Z [36;1mgh issue create \[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9385820Z [36;1m  --title "❌ Dev.to cross-post FAILED" \[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9386402Z [36;1m  --body "$ISSUE_BODY" \[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9386991Z [36;1m  || echo "issue creation failed (non-fatal)"[0m
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9412863Z shell: /usr/bin/bash -e {0}
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9413480Z env:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9416990Z   GH_TOKEN: ***
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9420159Z   ISSUE_BODY: The article was merged into `main` but **Dev.to cross-posting failed**, so it is not on Dev.to.
+publish-devto	UNKNOWN STEP	
+publish-devto	UNKNOWN STEP	- Article: `src/content/blog/en/explicit-state-misremembers.md` (empty means the failure happened during detection)
+publish-devto	UNKNOWN STEP	- Failed run: https://github.com/JaviMaligno/personal-website/actions/runs/48961909825
+publish-devto	UNKNOWN STEP	- Commit: ae009f7c5cb8461dc1a78e4526d58108e0c95a16
+publish-devto	UNKNOWN STEP	
+publish-devto	UNKNOWN STEP	**Retry:** run the *Publish to Dev.to* workflow via `workflow_dispatch` with `post_path` set to the
+publish-devto	UNKNOWN STEP	article above. `publish-to-devto.js` is idempotent — it looks the article up by `canonical_url` and
+publish-devto	UNKNOWN STEP	PUTs, so a retry updates instead of duplicating.
+publish-devto	UNKNOWN STEP	
+publish-devto	UNKNOWN STEP	Usual causes: an expired `DEVTO_API_KEY`, or a Dev.to outage.
+publish-devto	UNKNOWN STEP	
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:31.9423192Z ##[endgroup]
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.7628337Z https://github.com/JaviMaligno/personal-website/issues/270
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.7768265Z Post job cleanup.
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8498795Z [command]/usr/bin/git version
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8538243Z git version 2.56.1
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8572566Z Temporarily overriding HOME='/home/runner/work/_temp/5242a289-e0f6-4fe7-a27c-0214a53adb45' before making global git config changes
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8573613Z Adding repository directory to the temporary git global config as a safe directory
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8578080Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/personal-website/personal-website
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8610461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8641302Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8899606Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8923901Z http.https://github.com/.extraheader
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8928872Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.8958636Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.9184872Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.9211570Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.9533408Z Cleaning up orphan processes
+publish-devto	UNKNOWN STEP	2026-12-12T10:13:32.9820456Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

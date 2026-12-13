@@ -45,7 +45,19 @@ jobs:
           # Deduplicate: skip if an open token issue already exists
           existing=$(gh issue list --label "linkedin-token" --state open --json number --jq 'length')
           if [ "$existing" != "0" ]; then
-            echo "An open 'linkedin-token' issue already exists — skipping."
+            # The issue alone went unnoticed: the token expired on 2026-12-10 and two
+            # video posts failed. Once it is expired or about to (<= 2 days), remind
+            # on Telegram every day until it is renewed.
+            if [ "$TOKEN_STATUS" != "active" ] || [ "$DAYS_LEFT" -le 2 ]; then
+              if [ "$TOKEN_STATUS" != "active" ]; then
+                WHAT="ha CADUCADO (estado: ${TOKEN_STATUS}): los posts programados de LinkedIn están fallando"
+              else
+                WHAT="caduca en ${DAYS_LEFT} días (${EXPIRES_ON})"
+              fi
+              TELEGRAM_BOT_TOKEN="$TG_TOKEN" TELEGRAM_CHAT_ID="$TG_CHAT" bash scripts/notify/telegram.sh \
+                "🔑 personal-website: el token de LinkedIn ${WHAT}. Renovar con node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN."
+            fi
+            echo "An open 'linkedin-token' issue already exists — not opening another."
             exit 0
           fi
 
