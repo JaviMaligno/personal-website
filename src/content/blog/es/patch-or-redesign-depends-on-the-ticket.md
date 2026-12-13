@@ -74,7 +74,7 @@ Codex sí lo mostró, en una parte del lenguaje. Los números con unidad los gen
     <text x="20" y="44">Claude · arregla los reportes</text>
     <text x="20" y="94">Codex · arregla los reportes</text>
     <text x="20" y="144">Codex · + paso atrás</text>
-    <text x="20" y="194">Codex · fichero vacío, todo a la vez</text>
+    <text x="20" y="194">Codex · desde cero, todo junto</text>
   </g>
   <g>
     <rect x="240" y="30" width="300" height="9" rx="2" fill="#2dd4bf"/><rect x="240" y="41" width="300" height="9" rx="2" fill="#2dd4bf"/><rect x="240" y="52" width="300" height="9" rx="2" fill="#2dd4bf"/>
@@ -112,10 +112,10 @@ Quedaba una pregunta que esta ronda no podía responder: ¿fue la regla, o algo 
     <text x="406" y="40">b1</text><text x="428" y="40">b2</text><text x="450" y="40">b3</text><text x="472" y="40">b4</text><text x="494" y="40">b5</text>
   </g>
   <g font-size="11.5" fill="#e2e8f0">
-    <text x="20" y="72">Regla + sueltos</text>
-    <text x="20" y="140">Regla + diagnósticos</text>
-    <text x="20" y="208">Sin regla + sueltos</text>
-    <text x="20" y="276">Sin regla + diagnósticos</text>
+    <text x="20" y="66">Regla<tspan x="20" dy="15">+ sueltos</tspan></text>
+    <text x="20" y="134">Regla<tspan x="20" dy="15">+ diagnósticos</tspan></text>
+    <text x="20" y="202">Sin regla<tspan x="20" dy="15">+ sueltos</tspan></text>
+    <text x="20" y="270">Sin regla<tspan x="20" dy="15">+ diagnósticos</tspan></text>
   </g>
   <defs><g id="porC">
     <rect x="137" y="0" width="18" height="14" rx="2" fill="#2dd4bf"/><rect x="159" y="0" width="18" height="14" rx="2" fill="#2dd4bf"/><rect x="181" y="0" width="18" height="14" rx="2" fill="#2dd4bf"/><rect x="203" y="0" width="18" height="14" rx="2" fill="#2dd4bf"/><rect x="225" y="0" width="18" height="14" rx="2" fill="#2dd4bf"/>
