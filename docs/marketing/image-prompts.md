@@ -2321,3 +2321,19 @@ A small warehouse shelf grid anchors the lower centre as a secondary domain deta
 
 Opaque graphite background, teal structural elements, warm amber correction highlights and off-white cards and lettering. No logos, no brand names, no people, no humanoid robots, no headline, no paragraphs, no purple gradient blobs, no bokeh, no watermark.
 ```
+
+## Whether a Coding Agent Patches or Redesigns Depends on Your Bug Report — 2026-12-13
+
+- Article: `src/content/blog/en/patch-or-redesign-depends-on-the-ticket.md`
+- Image: `public/blog/patch-or-redesign-depends-on-the-ticket.png`
+- Generator: built-in `image_gen` via Codex.
+
+```text
+Create a 1020 × 510 pixel blog hero image, wide 2:1 landscape, for the technical article “Whether a Coding Agent Patches or Redesigns Depends on Your Bug Report.” Use the title as context only. Illustrate a concrete duration-parser workflow as a single, refined technical editorial scene.
+
+Compose three zones from left to right on a continuous matte graphite workspace, with two vertically aligned paths and generous outer margins. On the left, show two recognizable bug-report cards for the same parser. The upper card has the heading “Examples only” and two short, clearly readable input lines: “1.5h” and “2 hrs 30 mins”. The lower card has the heading “General rule” and the line “Any part can be a decimal”. In the middle, use one unbranded terminal window labeled “Coding agent”, with a simple command prompt and a restrained suggestion of code. Trace the two paths through that same terminal with fine, clearly directional connectors, keeping the amber upper path and teal lower path visually distinct.
+
+On the upper right, the amber path ends at a code-editor table labeled “Regex table”. Show a long stack of subdued rows, one per whole input format, with a single new row visibly appended at the very bottom, marked by a plus sign and a saturated amber highlight. Use regex-like glyphs sparingly. On the lower right, the teal path ends at a much smaller parser loop: three crisp modules labeled “quantity”, “unit”, and “separator” in that order, with a distinct return arrow from separator back to quantity. The repeated table rows and the compact loop should have visibly different silhouettes at thumbnail size.
+
+Use crisp bitmap illustration with precise linework, subtly layered matte panels, restrained depth, and high contrast. Balance warm amber, cool teal, dark graphite, and off-white type. Keep the few quoted UI labels large and correctly spelled, with readable monospaced inputs. Aim for a polished professional developer-blog aesthetic. Keep the composition comfortably within the centered 2:1 frame. No logos, brand names, people, headline overlay, dense copy, purple gradient blobs, bokeh, or decorative interface clutter.
+```
