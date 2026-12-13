@@ -1,0 +1,243 @@
+publish-if-scheduled	UNKNOWN STEP	﻿2026-12-12T23:36:30.2609858Z Current runner version: '2.338.2'
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2626502Z ##[group]Runner Image Provisioner
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2627207Z Hosted Compute Agent
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2627664Z Version: 20261111.635
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2628156Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2628701Z Build Date: 2026-11-11T01:49:01Z
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2629314Z Worker ID: {22a78b80-d788-415f-ac44-1295b8607bb2}
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2629870Z Region: us-west-2
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2630278Z Cloud: AWS
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2630694Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2631570Z ##[group]Operating System
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2632057Z Ubuntu
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2632439Z 26.04.1
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2632841Z LTS
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2633229Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2633645Z ##[group]Runner Image
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2634104Z Image: ubuntu-26.04
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2634524Z Version: 20261129.15.1
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2635684Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2636785Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2637496Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2638373Z ##[group]GITHUB_TOKEN Permissions
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2639936Z Actions: read
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2640389Z Contents: read
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2641050Z Metadata: read
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2641447Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2642939Z Secret source: Actions
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2643616Z Cache mode: write
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2644104Z Prepare workflow directory
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2866478Z Prepare all required actions
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.2916230Z Getting action download info
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:30.7274416Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.2266274Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.3251556Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.5911930Z Complete job name: publish-if-scheduled
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6491725Z ##[group]Run actions/checkout@v4
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6492297Z with:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6492587Z   repository: JaviMaligno/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6494680Z   token: ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6494961Z   ssh-strict: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6495493Z   ssh-user: git
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6495819Z   persist-credentials: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6496108Z   clean: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6496395Z   sparse-checkout-cone-mode: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6496705Z   fetch-depth: 1
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6496989Z   fetch-tags: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6497305Z   show-progress: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6497571Z   lfs: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6497823Z   submodules: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6498133Z   set-safe-directory: true
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6498437Z   allow-unsafe-pr-checkout: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:32.6498918Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7851367Z Syncing repository: JaviMaligno/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7852929Z ##[group]Getting Git version info
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7853539Z Working directory is '/home/runner/work/personal-website/personal-website'
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7854158Z [command]/usr/bin/git version
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7854466Z git version 2.56.1
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7857368Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7867805Z Temporarily overriding HOME='/home/runner/work/_temp/24487bc2-4f21-4963-ace3-7263d7d2ac28' before making global git config changes
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7868749Z Adding repository directory to the temporary git global config as a safe directory
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7871160Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/personal-website/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7926214Z Deleting the contents of '/home/runner/work/personal-website/personal-website'
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7927092Z ##[group]Initializing the repository
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.7946026Z [command]/usr/bin/git init /home/runner/work/personal-website/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8341654Z hint: Using 'master' as the name for the initial branch. This default branch name
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8342511Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8343132Z hint: to use in all of your new repositories, which will suppress this warning,
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8343726Z hint: call:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8344023Z hint:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8344455Z hint: 	git config --global init.defaultBranch <name>
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8344901Z hint:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8345553Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8346230Z hint: 'development'. The just-created branch can be renamed via this command:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8346698Z hint:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8347501Z hint: 	git branch -m <name>
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8347833Z hint:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8348268Z hint: Disable this message with "git config set advice.defaultBranchName false"
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8352527Z Initialized empty Git repository in /home/runner/work/personal-website/personal-website/.git/
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8366545Z [command]/usr/bin/git remote add origin https://github.com/JaviMaligno/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8401420Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8402162Z ##[group]Disabling automatic garbage collection
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8403318Z [command]/usr/bin/git config --local gc.auto 0
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8426550Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8427091Z ##[group]Setting up auth
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8429761Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.8450647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9456092Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9478340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9653671Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9676378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9846256Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9870281Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9870757Z ##[group]Fetching the repository
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:34.9876549Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ae009f7c5cb8461dc1a78e4526d58108e0c95a16:refs/remotes/origin/main
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7307755Z From https://github.com/JaviMaligno/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7308622Z  * [new ref]         ae009f7c5cb8461dc1a78e4526d58108e0c95a16 -> origin/main
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7326967Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7327689Z ##[group]Determining the checkout info
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7328308Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7328733Z [command]/usr/bin/git sparse-checkout disable
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7362056Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7382052Z ##[group]Checking out the ref
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:52.7385241Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:53.7770409Z Updating files:  83% (2091/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:53.9763828Z Updating files:  84% (2094/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.2616537Z Updating files:  85% (2119/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.2992311Z Updating files:  86% (2144/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3001991Z Updating files:  87% (2169/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3027991Z Updating files:  88% (2193/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3034047Z Updating files:  89% (2218/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3053354Z Updating files:  90% (2243/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3078713Z Updating files:  91% (2268/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3102409Z Updating files:  92% (2293/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3126784Z Updating files:  93% (2318/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3148613Z Updating files:  94% (2343/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3167508Z Updating files:  95% (2368/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3190378Z Updating files:  96% (2393/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3219210Z Updating files:  97% (2418/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3239392Z Updating files:  98% (2443/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3245464Z Updating files:  99% (2468/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3246065Z Updating files: 100% (2492/2492)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3246418Z Updating files: 100% (2492/2492), done.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3278707Z Switched to a new branch 'main'
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3284272Z branch 'main' set up to track 'origin/main'.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3344278Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3388832Z [command]/usr/bin/git log -1 --format=%H
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3407733Z ae009f7c5cb8461dc1a78e4526d58108e0c95a16
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3609071Z ##[group]Run actions/setup-node@v4
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3609335Z with:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3609588Z   node-version: 22.23.4
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3609844Z   always-auth: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3610065Z   check-latest: false
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3611899Z   token: ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.3612096Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.5018959Z Attempting to download 22.23.4...
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.5153444Z (node:2365) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:54.5154708Z (Use `node --trace-deprecation ...` to show where the warning was created)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:55.1589532Z Acquiring 22.23.4 - x64 from https://github.com/actions/node-versions/releases/download/22.23.4-39619033003/node-22.23.4-linux-x64.tar.gz
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:55.6391170Z Extracting ...
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:55.6489830Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/9c8b79ee-727f-47c0-9975-0eee4d725428 -f /home/runner/work/_temp/d2de8f45-1c59-402e-b2a1-9467e9472a33
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:56.2587731Z Adding to the cache ...
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.1751172Z ##[group]Environment details
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6092000Z node: v22.23.4
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6092310Z npm: 10.9.9
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6092682Z yarn: 1.22.22
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6093257Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6237126Z ##[group]Run TODAY=$(date -u +%Y-%m-%d)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6237572Z [36;1mTODAY=$(date -u +%Y-%m-%d)[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6237918Z [36;1mecho "Today is $TODAY"[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6238237Z [36;1mecho "today=$TODAY" >> "$GITHUB_OUTPUT"[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6238523Z [36;1m[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6238776Z [36;1m# Read schedule and find today's post[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6239065Z [36;1mPOST_FILE=$(node -e "[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6239548Z [36;1m  const schedule = JSON.parse(require('fs').readFileSync('scripts/linkedin/posts/schedule.json', 'utf-8'));[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6239980Z [36;1m  const today = '$TODAY';[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6240296Z [36;1m  const entry = schedule.find(e => e.date === today);[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6240619Z [36;1m  if (entry && entry.posted) {[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6240994Z [36;1m    console.error('⏭️  ' + entry.file + ' is marked posted: true, skipping.');[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6241382Z [36;1m    console.log('');[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6241715Z [36;1m  } else if (entry) {[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6241987Z [36;1m    console.log(entry.file);[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6242243Z [36;1m  } else {[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6242536Z [36;1m    console.log('');[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6242773Z [36;1m  }[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6242965Z [36;1m")[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6243195Z [36;1m[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6243458Z [36;1mif [ -z "$POST_FILE" ]; then[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6243776Z [36;1m  echo "📅 No post scheduled for today ($TODAY). Exiting."[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6244078Z [36;1m  exit 0[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6244280Z [36;1mfi[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6244578Z [36;1m[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6244946Z [36;1mecho "📝 Found scheduled post: $POST_FILE"[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6245414Z [36;1m[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6245679Z [36;1m# Did an earlier run today already publish it?[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6246165Z [36;1mALREADY=$(gh api "repos/JaviMaligno/personal-website/actions/artifacts?name=linkedin-posted-$TODAY" \[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6246760Z [36;1m  --jq '[.artifacts[] | select(.expired | not)] | length')[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6247136Z [36;1mif [ "$ALREADY" != "0" ]; then[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6247578Z [36;1m  echo "⏭️  An earlier run already posted today's entry (artifact linkedin-posted-$TODAY). Exiting."[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6247962Z [36;1m  exit 0[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6248173Z [36;1mfi[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6248390Z [36;1m[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6248668Z [36;1mnode scripts/linkedin/post-standalone.js "$POST_FILE"[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6249041Z [36;1mprintf '%s\n' "$POST_FILE" > posted.txt[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6249343Z [36;1mecho "posted=true" >> "$GITHUB_OUTPUT"[0m
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6272091Z shell: /usr/bin/bash -e {0}
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6272440Z env:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6273842Z   LINKEDIN_ACCESS_TOKEN: ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6274131Z   LINKEDIN_PERSON_URN: ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6276203Z   GH_TOKEN: ***
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6276433Z ##[endgroup]
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6363126Z Today is 2026-12-12
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:57.6569384Z 📝 Found scheduled post: scripts/linkedin/posts/change-the-locks-video-en.txt
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0712086Z 📝 LinkedIn Standalone Post Publisher
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0712470Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0712880Z ────────────────────────────────────────────────────────────
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0714087Z On 2 December eight of the biggest tech companies asked everyone to change the internet's locks. Nothing was broken, and Bitcoin fell about 10% the next morning anyway.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0714746Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0715419Z The companies: Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0715913Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0717065Z Every lock on the internet is a maths problem nobody has proved hard: we trust RSA and elliptic curves because clever people have tried for decades and failed. A quantum computer would open both, and nobody has built a big enough one yet.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0718069Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0718991Z So why now? This autumn AI started solving maths that had beaten people for a century, and the new locks are ready.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0719476Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0720096Z Your phone will switch by itself. Bitcoin can't: only the owner can move each coin, and about 30% of all coins sit behind keys that are already visible.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0720758Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0721411Z 📖 Read more: https://www.javieraguilar.ai/en/blog/post-quantum-warning-mathematics/
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0722186Z ▶️ Full video on YouTube: https://youtu.be/V4G6o6CL1K8
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0723055Z 🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0723583Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0724007Z Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0724402Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0724725Z #AI #Bitcoin #QuantumComputing #Cryptography #PostQuantum
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0725621Z ────────────────────────────────────────────────────────────
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0725894Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0726107Z 📊 Character count: 1164/3000
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0726557Z ✅ Within character limit
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0726780Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0726954Z 🏷️  No mentions detected
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0727163Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0728064Z 📎 Media found: VIDEO — /home/runner/work/personal-website/personal-website/scripts/linkedin/posts/change-the-locks-video-en/video.mp4 (16.0 MB)
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0728783Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0729526Z 🎬 Uploading video: /home/runner/work/personal-website/personal-website/scripts/linkedin/posts/change-the-locks-video-en/video.mp4
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0730139Z 
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.0730706Z 🎬 Step 1: Registering video upload (16.0 MB)...
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.2062710Z ❌ Error uploading video to LinkedIn: Video registration failed (401): {"status":401,"serviceErrorCode":65602,"code":"EXPIRED_ACCESS_TOKEN","message":"The token used in the request has expired"}
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.2064697Z ❌ Media upload failed: Video registration failed (401): {"status":401,"serviceErrorCode":65602,"code":"EXPIRED_ACCESS_TOKEN","message":"The token used in the request has expired"}
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.2458041Z ##[error]Process completed with exit code 1.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.2588848Z Post job cleanup.
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3230661Z [command]/usr/bin/git version
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3260954Z git version 2.56.1
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3306561Z Temporarily overriding HOME='/home/runner/work/_temp/336b8e4b-0464-4af6-bf91-6328b5cbdc69' before making global git config changes
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3307918Z Adding repository directory to the temporary git global config as a safe directory
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3309190Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/personal-website/personal-website
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3317774Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3342267Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3536692Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3553759Z http.https://github.com/.extraheader
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3557882Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3574558Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3776806Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.3806155Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.4082345Z Cleaning up orphan processes
+publish-if-scheduled	UNKNOWN STEP	2026-12-12T23:36:58.4338386Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -25,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to read the failed run's log and put the reason in the message
 
 jobs:
   notify:
@@ -41,11 +42,20 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
           WF_NAME: ${{ github.event.workflow_run.name }}
           WF_EVENT: ${{ github.event.workflow_run.event }}
           WF_BRANCH: ${{ github.event.workflow_run.head_branch }}
           WF_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
+          # The reason goes in the message itself (an expired LinkedIn token must be
+          # obvious without opening the run). A log that cannot be read only drops
+          # the reason; the notice is still sent.
+          REASON=$(gh run view "$RUN_ID" --repo "${{ github.repository }}" --log-failed 2>/dev/null \
+            | node scripts/notify/failure-reason.mjs 2>/dev/null || true)
+          [ -n "$REASON" ] || REASON="Motivo: no encontrado en el log; abrir el run."
           bash scripts/notify/telegram.sh "❌ personal-website: «${WF_NAME}» ha fallado
+          ${REASON}
           (${WF_EVENT} en ${WF_BRANCH})
           ${WF_URL}"
