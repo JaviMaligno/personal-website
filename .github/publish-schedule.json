@@ -87,6 +87,12 @@
       "branch": "blog/sometimes-the-small-model-is-cheaper",
       "article": "src/content/blog/en/sometimes-the-small-model-is-cheaper.md",
       "date": "2027-01-05"
+    },
+    {
+      "slug": "handwritten-search-holds-up",
+      "branch": "blog/handwritten-search-holds-up",
+      "article": "src/content/blog/en/handwritten-search-holds-up.md",
+      "date": "2027-01-08"
     }
   ]
 }
