@@ -16,9 +16,17 @@ test('expired LinkedIn token (real run 49041066521): cause once, post, renewal s
   assert.equal(out.match(/caducad|EXPIRED/gi).length, 1);
 });
 
-test('Dev.to 429 (real run 48961909825) is a rate limit, not a key problem, and skips echoed script lines', () => {
-  const out = failureReason(fixture('devto-failure.log'));
-  assert.equal(out, '⏳ Límite de peticiones (429): basta con relanzar el workflow más tarde.\nArtículo: src/content/blog/en/explicit-state-misremembers.md');
+test('Dev.to 429 (real run 48961909825): raw error names the service, hint after it, no relaunch advice', () => {
+  assert.equal(failureReason(fixture('devto-failure.log')), [
+    'Artículo: src/content/blog/en/explicit-state-misremembers.md',
+    'Motivo: ❌ Error publishing to Dev.to: Dev.to API error (429): Retry later',
+    'Pista: límite de peticiones (429), reintentar más tarde.',
+  ].join('\n'));
+});
+
+test('a loose hint never hides the real error', () => {
+  const log = 'j\ts\t2026-12-12T00:00:00.0Z Checking rate limit: 4999 remaining\nj\ts\t2026-12-12T00:00:00.0Z ❌ Video exceeds LinkedIn 200 MB limit!';
+  assert.match(failureReason(log), /^Motivo: ❌ Video exceeds LinkedIn 200 MB limit!/);
 });
 
 test('revoked token and a bare LinkedIn 401 are also flagged as token problems', () => {
