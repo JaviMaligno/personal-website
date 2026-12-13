@@ -39,29 +39,35 @@ export function failureReason(rawLog) {
 
   const post = log.match(/Found scheduled post: (\S+)/);
   const article = log.match(/Article: `([^`]+)`/);
+  // Workflows print the exact retry command on a line "↻ <command>".
+  const retryLine = lines.find(l => l.startsWith('↻ '));
+  const retry = retryLine ? `Reintentar (tras comprobar que no salió): ${retryLine.slice(2).trim()}` : '';
 
-  if (LINKEDIN_TOKEN.test(log) || LINKEDIN_401.test(log)) {
-    out.push('🔑 TOKEN DE LINKEDIN CADUCADO O REVOCADO: no se ha publicado nada.');
-    out.push(/^↻ /m.test(log)
-      ? 'Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN, y después reintentar con el comando ↻ del final (un relanzamiento normal se salta este post).'
-      : 'Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN, y después reintentar la publicación (o mover la fecha del post).');
-  } else if (DEVTO_401.test(log)) {
-    out.push('🔑 DEVTO_API_KEY rechazada (401): el artículo no está en Dev.to.');
-  } else if (RATE_LIMIT.test(log)) {
-    out.push('⏳ Límite de peticiones (429): basta con relanzar el workflow más tarde.');
-  }
+  // Each fact appears once. Only the LinkedIn token pattern is precise enough to
+  // replace the raw error line; the looser 401/429 hints go after it, so a wrong
+  // match can never hide the real error (or which service failed).
+  const token = LINKEDIN_TOKEN.test(log) || LINKEDIN_401.test(log);
+  if (token) out.push('🔑 Token de LinkedIn caducado: no se ha publicado nada.');
 
   if (post) out.push(`Post: ${post[1]}`);
   if (article) out.push(`Artículo: ${article[1]}`);
 
-  const first = lines.find(l => ERROR_LINE.test(l) && !NOISE.test(l));
-  if (first) {
-    const clean = first.replace(/^##\[error\]/, '').replace(/^::error[^:]*::/, '');
-    out.push(`Motivo: ${clean.length > 300 ? clean.slice(0, 300) + '…' : clean}`);
+  if (!token) {
+    const first = lines.find(l => ERROR_LINE.test(l) && !NOISE.test(l));
+    if (first) {
+      const clean = first.replace(/^##\[error\]/, '').replace(/^::error[^:]*::/, '');
+      out.push(`Motivo: ${clean.length > 300 ? clean.slice(0, 300) + '…' : clean}`);
+    }
+    if (DEVTO_401.test(log)) out.push('Pista: DEVTO_API_KEY rechazada (401).');
+    else if (RATE_LIMIT.test(log)) out.push('Pista: límite de peticiones (429), reintentar más tarde.');
   }
-  // Workflows can print the exact retry command on a line starting with "↻ ".
-  const retry = lines.find(l => l.startsWith('↻ '));
-  if (retry) out.push(retry);
+
+  if (token) {
+    out.push('1. Renovar: node scripts/linkedin-oauth-setup.js + gh secret set LINKEDIN_ACCESS_TOKEN');
+    out.push(retry ? `2. ${retry}` : '2. Reintentar la publicación (o mover la fecha del post)');
+  } else if (retry) {
+    out.push(retry);
+  }
   return out.join('\n');
 }
 
