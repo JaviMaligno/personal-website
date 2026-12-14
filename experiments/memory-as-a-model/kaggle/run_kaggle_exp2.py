@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 MODE = "full"  # "smoke": 200 pairs, 1 epoch, 5 questions, 1 rep
-BRANCH = "exp/memo-design-review"
+BRANCH = "main"
 REPO = "https://github.com/JaviMaligno/personal-website.git"
 WORK = "/kaggle/working"
 EXP = f"{WORK}/repo/experiments/memory-as-a-model"

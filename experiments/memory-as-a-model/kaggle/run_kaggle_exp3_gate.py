@@ -14,7 +14,7 @@ import os
 import subprocess
 import sys
 
-BRANCH = "exp/memo-design-review"
+BRANCH = "main"
 REPO = "https://github.com/JaviMaligno/personal-website.git"
 WORK = "/kaggle/working"
 EXP = f"{WORK}/repo/experiments/memory-as-a-model"
