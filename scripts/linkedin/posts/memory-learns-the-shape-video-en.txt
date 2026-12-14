@@ -1,0 +1,12 @@
+Imagine an AI that knew everything you know, so your usual AI could just ask it instead of searching.
+
+A recent paper proposed exactly that, so I tried it at home on my own blog. The small AI I could train remembered one fact in four: it knew a bug lasted "days", not how many. It made up answers to what I never wrote, and every change in my notes meant hours of training again. A search updated in two seconds.
+
+Keep your notes where your AI can search them.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/memory-learns-the-shape
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #LLMs #AIAgents

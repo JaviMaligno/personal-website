@@ -83,6 +83,14 @@
       "date": "2027-01-05"
     },
     {
+      "slug": "memory-learns-the-shape",
+      "branch": "blog/memory-learns-the-shape",
+      "article": "src/content/blog/en/memory-learns-the-shape.md",
+      "date": "2027-01-07",
+      "blockIfMatches": "TODO-REPLICA",
+      "blockReason": "Falta la réplica en corpus de trabajo (marcador [TODO-REPLICA] en el artículo)."
+    },
+    {
       "slug": "handwritten-search-holds-up",
       "branch": "blog/handwritten-search-holds-up",
       "article": "src/content/blog/en/handwritten-search-holds-up.md",
