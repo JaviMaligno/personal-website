@@ -92,7 +92,7 @@
       "slug": "memory-learns-the-shape",
       "branch": "blog/memory-learns-the-shape",
       "article": "src/content/blog/en/memory-learns-the-shape.md",
-      "date": "2027-01-08",
+      "date": "2027-01-07",
       "blockIfMatches": "TODO-REPLICA",
       "blockReason": "Falta la réplica en corpus de trabajo (marcador [TODO-REPLICA] en el artículo)."
     }

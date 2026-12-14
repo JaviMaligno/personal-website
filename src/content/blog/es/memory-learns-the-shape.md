@@ -1,7 +1,7 @@
 ---
 title: "La memoria aprendió la forma, no el dato"
 description: "Un paper reciente entrena un modelo pequeño para que sea la memoria de un agente. Lo rehíce sobre mi propio blog y probé el brazo que el paper deja fuera: el protocolo que rodea a la memoria hace casi todo el trabajo, una memoria en pesos recuerda un dato de cada cuatro e inventa el resto, y cuando un dato cambia, reentrenar no borra el viejo."
-pubDate: 2027-01-08
+pubDate: 2027-01-07
 tags: ["IA", "Agentes", "Memoria", "Fine-Tuning", "Evaluación"]
 lang: es
 translationKey: memory-learns-the-shape

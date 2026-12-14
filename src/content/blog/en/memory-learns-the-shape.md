@@ -1,7 +1,7 @@
 ---
 title: "The Memory Learned the Shape, Not the Fact"
 description: "A recent paper trains a small model to be an agent's memory. I rebuilt it on my own blog and tested the arm the paper leaves out: the protocol around the memory does most of the work, a memory in weights recalls one fact in four and invents the rest, and when a fact changes, retraining does not erase the old one."
-pubDate: 2027-01-08
+pubDate: 2027-01-07
 tags: ["AI", "Agents", "Memory", "Fine-Tuning", "Evaluation"]
 lang: en
 translationKey: memory-learns-the-shape
