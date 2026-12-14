@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "now-it-seems-to-mean-something",
-      "branch": "blog/now-it-seems-to-mean-something",
-      "article": "src/content/blog/en/now-it-seems-to-mean-something.md",
-      "date": "2026-12-14"
-    },
-    {
       "slug": "where-the-melody-gets-lost",
       "branch": "blog/where-the-melody-gets-lost",
       "article": "src/content/blog/en/where-the-melody-gets-lost.md",
@@ -92,9 +86,21 @@
       "slug": "memory-learns-the-shape",
       "branch": "blog/memory-learns-the-shape",
       "article": "src/content/blog/en/memory-learns-the-shape.md",
-      "date": "2027-01-08",
+      "date": "2027-01-07",
       "blockIfMatches": "TODO-REPLICA",
       "blockReason": "Falta la réplica en corpus de trabajo (marcador [TODO-REPLICA] en el artículo)."
+    },
+    {
+      "slug": "handwritten-search-holds-up",
+      "branch": "blog/handwritten-search-holds-up",
+      "article": "src/content/blog/en/handwritten-search-holds-up.md",
+      "date": "2027-01-08"
+    },
+    {
+      "slug": "patch-or-redesign-depends-on-the-ticket",
+      "branch": "blog/patch-or-redesign-depends-on-the-ticket",
+      "article": "src/content/blog/en/patch-or-redesign-depends-on-the-ticket.md",
+      "date": "2027-01-11"
     }
   ]
 }
