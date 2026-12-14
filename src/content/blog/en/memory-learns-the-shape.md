@@ -254,7 +254,7 @@ What does carry over from the paper is the protocol: letting the model ask sever
 
 Three limits. My memories are 1.5B, the size anyone can train on a free GPU, not the paper's 14B, and trained on far fewer pairs, so a bigger memory may recall more. But the paper reports 150 to 240 GPU hours to generate the pairs for one corpus and 90 to 180 more on H200s to train the 14B memory, and a change in the documents means training again. My questions all have one shape, a concrete fact the question identifies, which helps any arm that searches for the question's words. And Claude wrote both the questions and the training pairs, so the memory had every chance to have seen something close to the exam, which only makes its 23 % harder to excuse.
 
-[TODO-REPLICA: replica on a work corpus with human-answered questions, pending.]
+I then repeated the experiments on a second corpus: 106 working documents from a software project I worked on (specs, QA reports, runbooks, client feedback), with 80 questions, 63 of whose answers are a human decision recorded in the documents: a fix, a reply sent to the client, a QA result. Same recipe, same 1.5B memory. It recalled one fact in four again (22 %, against 82 to 94 % for the arms that read the text). On updates, real documents are harder for the index too: the old fact stays written in the documents that predate the fix, and the rebuilt index still gave it in 9 of 45 answers. But it gave the new value in 30, against 6 to 12 for the memories, which kept the old one in 19 to 27.
 
 ---
 
