@@ -1,0 +1,20 @@
+{
+ "executive": {
+  "model": "google/gemini-3-flash-preview",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "key_file": "~/.openrouter-key",
+  "max_tokens": 32768,
+  "params": {
+   "reasoning": {
+    "effort": "low"
+   }
+  }
+ },
+ "judge": {
+  "model": "google/gemini-3.1-flash-lite",
+  "endpoint": "https://openrouter.ai/api/v1/chat/completions",
+  "key_file": "~/.openrouter-key",
+  "max_tokens": 256,
+  "params": {}
+ }
+}

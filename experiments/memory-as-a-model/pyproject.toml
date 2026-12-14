@@ -1,0 +1,16 @@
+[project]
+name = "memo-exp1"
+version = "0.1.0"
+description = "MeMo experiment 1: the missing retrieval arm (harness)"
+requires-python = ">=3.11"
+dependencies = ["rank-bm25>=0.2.2"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,13 @@
+You have been answering a question with the help of a MEMORY: an assistant that has studied a collection of documents you cannot see. Below is your whole conversation with it. Memory answers that expressed doubt were discarded and appear as "[no usable answer]".
+
+Key entity: $entity ($entity_state)
+
+Conversation with the memory:
+$transcript
+
+Now answer the question. Use the memory's answers where they are relevant and consistent, and your own knowledge where they are not. Give the shortest answer that fully answers it (a name, a date, a number or a short phrase). If you are unsure, give your best guess anyway.
+
+Reply with a single line in the form:
+Answer: <your answer>
+
+QUESTION: $question

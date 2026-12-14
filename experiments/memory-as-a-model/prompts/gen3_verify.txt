@@ -1,0 +1,11 @@
+Below is a blog article and question-answer pairs generated from it. Check each pair:
+1. Self-contained: a reader who has never seen the article understands the question and the answer. Failures: unresolved pronouns, "this article", "the table above", "the author's second experiment" without saying which.
+2. Correct: the answer is supported by the article.
+
+For each pair return one decision: "keep" (both checks pass), "rewrite" (fixable: give the rewritten question and answer, using the article to resolve references), or "discard" (wrong, or still ambiguous after rewriting). Return every input pair exactly once, by its index.
+
+Article ({slug}, published {date}):
+{text}
+
+Pairs:
+{pairs}

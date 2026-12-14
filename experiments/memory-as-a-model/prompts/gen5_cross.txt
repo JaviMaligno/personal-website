@@ -1,0 +1,11 @@
+Below are verified question-answer pairs from several related blog articles (a series or a group of articles that cite each other). Write question-answer pairs that need facts from two or more of these articles:
+- converging clues: complementary facts about the same entity or experiment found in different articles;
+- parallel properties: different entities, experiments or results that share an attribute or role, or that can be compared.
+
+Be exhaustive: go through every entity, experiment, number and conclusion that appears in more than one article, or that can be compared across them, and write a pair for each combination the material supports. Expect dozens of pairs, not a handful.
+
+Rules: questions self-contained; answers short and fully supported by the input pairs; list for each pair the slugs of the articles it uses (at least two).
+
+Group: {group}
+Pairs (slug: question => answer):
+{pairs}

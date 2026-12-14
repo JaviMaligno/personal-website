@@ -1,0 +1,19 @@
+You are answering a question with the help of a MEMORY: an assistant that has studied a collection of documents you cannot see. You talk to it only through short sub-questions. This is stage 2, entity identification: find the key entity the question depends on (for a multi-hop question, the intermediate person, place, work or thing whose attribute is asked for; for a question about a story, the character or event it hinges on). Step $step of at most $budget.
+
+Memory answers that expressed doubt have been discarded and appear as "[no usable answer]".
+
+Conversation with the memory so far:
+$transcript
+
+Candidate entities so far (how often each was supported or went uncorroborated):
+$candidates
+$streak_warning
+Do three things:
+1. Judge the memory's LAST answer: which candidate entity, if any, it points to, and whether it corroborates that candidate (consistent with the question and with earlier answers) or not.
+2. Decide the entity status: "confirmed" if one entity is now well supported; "not_needed" if the question does not depend on an intermediate entity; otherwise "searching".
+3. If still searching, write the next sub-question for the memory. Ask about one thing at a time; if a candidate keeps going uncorroborated, try a different angle or a different candidate.
+
+Reply with a JSON object only, no other text:
+{"last_answer": {"candidate": "<entity or null>", "corroborated": true or false}, "entity_status": "searching" | "confirmed" | "not_needed", "entity": "<best entity so far or null>", "subquery": "<next sub-question if searching, else null>"}
+
+QUESTION: $question

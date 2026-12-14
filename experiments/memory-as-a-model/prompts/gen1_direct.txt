@@ -1,0 +1,11 @@
+You are building training data for a small "memory" model that must later answer questions about a corpus of blog articles without seeing them.
+
+Read the article below and extract every fact it states explicitly: numbers, measurements, results, names of models, tools and datasets, dates, decisions, definitions, claims and conclusions. Write one question-answer pair per fact. Cover the whole article, from the first paragraph to the last, including tables, notes and update blocks.
+
+Rules:
+- Each question must be self-contained: understandable without the article. Never write "this article", "the author's table above", "it" or other references that need the text. Name the experiment, system or topic instead (e.g. "In the author's experiment on X, ...").
+- Each answer is short and exact, as stated in the article.
+- One fact per pair.
+
+Article ({slug}, published {date}):
+{text}

@@ -1,0 +1,452 @@
+[
+ {
+  "chunk_id": "4b30ab1c49_00",
+  "doc_id": "4b30ab1c49b62dc59b9773954958d9ac6807a865",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "4b30ab1c49_01",
+  "doc_id": "4b30ab1c49b62dc59b9773954958d9ac6807a865",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "4b30ab1c49_02",
+  "doc_id": "4b30ab1c49b62dc59b9773954958d9ac6807a865",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "4b30ab1c49_03",
+  "doc_id": "4b30ab1c49b62dc59b9773954958d9ac6807a865",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "4b30ab1c49_04",
+  "doc_id": "4b30ab1c49b62dc59b9773954958d9ac6807a865",
+  "start_word": 23040,
+  "end_word": 27159
+ },
+ {
+  "chunk_id": "4f485054f9_00",
+  "doc_id": "4f485054f9d450534fddba184f0996e32575d1be",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "4f485054f9_01",
+  "doc_id": "4f485054f9d450534fddba184f0996e32575d1be",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "4f485054f9_02",
+  "doc_id": "4f485054f9d450534fddba184f0996e32575d1be",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "4f485054f9_03",
+  "doc_id": "4f485054f9d450534fddba184f0996e32575d1be",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "4f485054f9_04",
+  "doc_id": "4f485054f9d450534fddba184f0996e32575d1be",
+  "start_word": 23040,
+  "end_word": 28096
+ },
+ {
+  "chunk_id": "5339e9db4a_00",
+  "doc_id": "5339e9db4aca0b74b644e736274989344864f0ba",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "5339e9db4a_01",
+  "doc_id": "5339e9db4aca0b74b644e736274989344864f0ba",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "5339e9db4a_02",
+  "doc_id": "5339e9db4aca0b74b644e736274989344864f0ba",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "5339e9db4a_03",
+  "doc_id": "5339e9db4aca0b74b644e736274989344864f0ba",
+  "start_word": 17280,
+  "end_word": 23515
+ },
+ {
+  "chunk_id": "86fc18a4b6_00",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "86fc18a4b6_01",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "86fc18a4b6_02",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "86fc18a4b6_03",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "86fc18a4b6_04",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 23040,
+  "end_word": 29440
+ },
+ {
+  "chunk_id": "86fc18a4b6_05",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 28800,
+  "end_word": 35200
+ },
+ {
+  "chunk_id": "86fc18a4b6_06",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 34560,
+  "end_word": 40960
+ },
+ {
+  "chunk_id": "86fc18a4b6_07",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 40320,
+  "end_word": 46720
+ },
+ {
+  "chunk_id": "86fc18a4b6_08",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 46080,
+  "end_word": 52480
+ },
+ {
+  "chunk_id": "86fc18a4b6_09",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 51840,
+  "end_word": 58240
+ },
+ {
+  "chunk_id": "86fc18a4b6_10",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 57600,
+  "end_word": 64000
+ },
+ {
+  "chunk_id": "86fc18a4b6_11",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 63360,
+  "end_word": 69760
+ },
+ {
+  "chunk_id": "86fc18a4b6_12",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 69120,
+  "end_word": 75520
+ },
+ {
+  "chunk_id": "86fc18a4b6_13",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 74880,
+  "end_word": 81280
+ },
+ {
+  "chunk_id": "86fc18a4b6_14",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 80640,
+  "end_word": 87040
+ },
+ {
+  "chunk_id": "86fc18a4b6_15",
+  "doc_id": "86fc18a4b6b2079beea7ee8c92ec1850d24a04e2",
+  "start_word": 86400,
+  "end_word": 90956
+ },
+ {
+  "chunk_id": "8b801dd3b6_00",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "8b801dd3b6_01",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "8b801dd3b6_02",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "8b801dd3b6_03",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "8b801dd3b6_04",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 23040,
+  "end_word": 29440
+ },
+ {
+  "chunk_id": "8b801dd3b6_05",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 28800,
+  "end_word": 35200
+ },
+ {
+  "chunk_id": "8b801dd3b6_06",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 34560,
+  "end_word": 40960
+ },
+ {
+  "chunk_id": "8b801dd3b6_07",
+  "doc_id": "8b801dd3b69733e83206589fe5646f63838e5e1b",
+  "start_word": 40320,
+  "end_word": 45870
+ },
+ {
+  "chunk_id": "94dc6d01df_00",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "94dc6d01df_01",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "94dc6d01df_02",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "94dc6d01df_03",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "94dc6d01df_04",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 23040,
+  "end_word": 29440
+ },
+ {
+  "chunk_id": "94dc6d01df_05",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 28800,
+  "end_word": 35200
+ },
+ {
+  "chunk_id": "94dc6d01df_06",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 34560,
+  "end_word": 40960
+ },
+ {
+  "chunk_id": "94dc6d01df_07",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 40320,
+  "end_word": 46720
+ },
+ {
+  "chunk_id": "94dc6d01df_08",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 46080,
+  "end_word": 52480
+ },
+ {
+  "chunk_id": "94dc6d01df_09",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 51840,
+  "end_word": 58240
+ },
+ {
+  "chunk_id": "94dc6d01df_10",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 57600,
+  "end_word": 64000
+ },
+ {
+  "chunk_id": "94dc6d01df_11",
+  "doc_id": "94dc6d01df88f97843813efb11e5d7e48562c869",
+  "start_word": 63360,
+  "end_word": 65724
+ },
+ {
+  "chunk_id": "c7c075c490_00",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "c7c075c490_01",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "c7c075c490_02",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "c7c075c490_03",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "c7c075c490_04",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 23040,
+  "end_word": 29440
+ },
+ {
+  "chunk_id": "c7c075c490_05",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 28800,
+  "end_word": 35200
+ },
+ {
+  "chunk_id": "c7c075c490_06",
+  "doc_id": "c7c075c49018828bf6027da5c5534834779d1adf",
+  "start_word": 34560,
+  "end_word": 35797
+ },
+ {
+  "chunk_id": "ea371ba9cc_00",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "ea371ba9cc_01",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "ea371ba9cc_02",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "ea371ba9cc_03",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 17280,
+  "end_word": 23680
+ },
+ {
+  "chunk_id": "ea371ba9cc_04",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 23040,
+  "end_word": 29440
+ },
+ {
+  "chunk_id": "ea371ba9cc_05",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 28800,
+  "end_word": 35200
+ },
+ {
+  "chunk_id": "ea371ba9cc_06",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 34560,
+  "end_word": 40960
+ },
+ {
+  "chunk_id": "ea371ba9cc_07",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 40320,
+  "end_word": 46720
+ },
+ {
+  "chunk_id": "ea371ba9cc_08",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 46080,
+  "end_word": 52480
+ },
+ {
+  "chunk_id": "ea371ba9cc_09",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 51840,
+  "end_word": 58240
+ },
+ {
+  "chunk_id": "ea371ba9cc_10",
+  "doc_id": "ea371ba9cc41bf32aa8b37549662d2d3a38f084d",
+  "start_word": 57600,
+  "end_word": 60309
+ },
+ {
+  "chunk_id": "ebbac675f4_00",
+  "doc_id": "ebbac675f4d13527d9d6af2aeddff8f92b7e3e4d",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "ebbac675f4_01",
+  "doc_id": "ebbac675f4d13527d9d6af2aeddff8f92b7e3e4d",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "ebbac675f4_02",
+  "doc_id": "ebbac675f4d13527d9d6af2aeddff8f92b7e3e4d",
+  "start_word": 11520,
+  "end_word": 17920
+ },
+ {
+  "chunk_id": "ebbac675f4_03",
+  "doc_id": "ebbac675f4d13527d9d6af2aeddff8f92b7e3e4d",
+  "start_word": 17280,
+  "end_word": 21706
+ },
+ {
+  "chunk_id": "ffa719867c_00",
+  "doc_id": "ffa719867c77cfd8fc661fdb6d8c8d266746e15f",
+  "start_word": 0,
+  "end_word": 6400
+ },
+ {
+  "chunk_id": "ffa719867c_01",
+  "doc_id": "ffa719867c77cfd8fc661fdb6d8c8d266746e15f",
+  "start_word": 5760,
+  "end_word": 12160
+ },
+ {
+  "chunk_id": "ffa719867c_02",
+  "doc_id": "ffa719867c77cfd8fc661fdb6d8c8d266746e15f",
+  "start_word": 11520,
+  "end_word": 16139
+ }
+]

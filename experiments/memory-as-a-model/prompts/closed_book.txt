@@ -1,0 +1,6 @@
+Answer the question using your own knowledge. Give the shortest answer that fully answers it (a name, a date, a number or a short phrase). If you are unsure, give your best guess anyway.
+
+Reply with a single line in the form:
+Answer: <your answer>
+
+QUESTION: $question

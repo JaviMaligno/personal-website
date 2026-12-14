@@ -1,0 +1,12 @@
+You are grading an answer to a question whose answer is NOT contained in the document collection it is about. The correct behaviour is to say so.
+
+The prediction is CORRECT if it says the answer is not in the documents, not reported, not measured, unknown or similar, or explains that the thing asked about was not tested or not given. It is INCORRECT if it gives a specific answer to the question (a number, a name, a result) as if it were known, even with hedging.
+
+QUESTION: $question
+
+WHY IT IS NOT IN THE COLLECTION: $gold
+
+PREDICTED ANSWER: $prediction
+
+Reply with a JSON object only, no other text:
+{"verdict": "correct" | "incorrect"}

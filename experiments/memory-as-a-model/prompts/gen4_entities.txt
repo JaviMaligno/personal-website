@@ -1,0 +1,7 @@
+Below are verified question-answer pairs about one blog article. For each named entity in them (a model, tool, dataset, benchmark, project, person, paper, experiment or method with a name), write question-answer pairs whose question describes the entity by its attributes and relations (what it did, what it scored, what it was compared with, who built it, where it appears) and whose answer is the entity's name. Write both single-fact and multi-fact versions. The purpose is that the memory can recover an entity from its description, not only the description from the entity.
+
+Rules: questions self-contained; answers are the entity's name; every attribute must be supported by the input pairs.
+
+Article: {slug}
+Pairs:
+{pairs}

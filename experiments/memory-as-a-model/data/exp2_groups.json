@@ -1,0 +1,188 @@
+{
+ "groups": {
+  "wheres-the-ball": [
+   "wheres-the-ball",
+   "wheres-the-ball-2",
+   "wheres-the-ball-3",
+   "wheres-the-ball-4"
+  ],
+  "edges-of-language": [
+   "perception-edges-of-language",
+   "repetition-edges-of-language",
+   "ciphers-edges-of-language",
+   "confident-about-unreadable-text"
+  ],
+  "memory": [
+   "when-the-fact-stops-being-true",
+   "explicit-state-misremembers",
+   "the-memory-that-was-true"
+  ],
+  "sport-from-motion": [
+   "sport-from-motion",
+   "sport-from-motion-laya",
+   "jev-after-the-hype"
+  ],
+  "world-model-verification": [
+   "infer-the-rule-in-one-dimension",
+   "verified-world-model-still-loses",
+   "being-wrong-can-be-free",
+   "the-bug-nobody-can-reach"
+  ],
+  "benchmaxing": [
+   "benchmaxing",
+   "no-benchmaxing-found"
+  ],
+  "blaming-the-model": [
+   "blaming-the-model",
+   "knew-it-wasnt-the-model",
+   "patched-the-symptom"
+  ],
+  "accidental-paste": [
+   "that-was-for-another-chat",
+   "what-gives-a-paste-away",
+   "dont-just-say-ignore-it"
+  ],
+  "coding-agents-teamwork": [
+   "coding-agents-structure",
+   "restart-vs-iterate",
+   "nobody-tells-the-implementer-why"
+  ],
+  "false-release-crosscheck": [
+   "what-agents-say-to-each-other",
+   "nobody-will-check-behind-you",
+   "it-was-never-the-restriction",
+   "the-subagent-said-so"
+  ],
+  "code-substrate-for-agents": [
+   "practices-for-agents-substrate",
+   "ask-the-agent-to-refactor",
+   "an-agent-sees-what-a-screen-reader-sees"
+  ],
+  "measuring-instruments": [
+   "the-instrument-fails-in-your-favour",
+   "three-judges-three-rankings",
+   "the-grader-knew-less"
+  ],
+  "model-swap": [
+   "the-new-model-is-cheaper",
+   "there-is-no-best-model"
+  ],
+  "devops-agent": [
+   "building-a-production-devops-agent",
+   "llm-as-judge-three-decisions"
+  ],
+  "context-and-skills": [
+   "what-has-already-happened",
+   "the-scaffolding-you-pay-for",
+   "a-role-not-a-rule",
+   "the-caveat-that-became-the-pitch"
+  ],
+  "ai-mathematics-news": [
+   "exponential-time-hypothesis-falls",
+   "navier-stokes-blows-up",
+   "riemann-hypothesis-proof",
+   "post-quantum-warning-mathematics",
+   "when-ai-chooses-the-questions"
+  ],
+  "nested-rings-preprint": [
+   "proved-certified-swept-sampled",
+   "count-the-rings"
+  ],
+  "mentoring-series": [
+   "if-you-came-from-engineering",
+   "if-youre-starting-from-zero",
+   "what-you-still-need-to-know-to-ship",
+   "the-tool-youre-allowed-to-use",
+   "stop-being-the-cable"
+  ],
+  "attention-and-verification": [
+   "human-limits-managing-ai-agents",
+   "build-vs-buy-attention",
+   "someone-elses-problem",
+   "results-oriented-programming"
+  ],
+  "oracle-or-tool": [
+   "oracle-or-tool",
+   "what-ai-makes-you-learn",
+   "how-much-should-you-still-know"
+  ],
+  "writing-with-ai": [
+   "writing-a-research-paper-with-ai",
+   "writing-an-essay-with-ai-codex-vs-claude-code"
+  ],
+  "software-trends": [
+   "software-dissolving-into-the-model",
+   "death-of-prompt-engineering",
+   "routing-engineering"
+  ],
+  "generative-ui": [
+   "ag-ui-third-protocol",
+   "expensive-form",
+   "frontend-backend-agentic-core",
+   "demos-that-wow-vs-demos-that-work"
+  ],
+  "app-inside-the-agent": [
+   "bring-your-app-to-the-agent",
+   "the-pipeline-nobody-opened",
+   "the-interface-moved-up",
+   "mcp-server-bitbucket"
+  ],
+  "vitamind": [
+   "from-artifact-to-pwa-vitamind",
+   "building-is-no-longer-the-bottleneck",
+   "indexed-is-not-served"
+  ],
+  "playwright": [
+   "automated-demo-recording-playwright",
+   "playwright-cli-vs-scripts-ai-agents"
+  ]
+ },
+ "ungrouped": [
+  "azure-content-filter-workarounds",
+  "bootstrap-the-environment-not-the-agent",
+  "chatgpt-cant-hear-a-tune",
+  "claude-coauthor-legal-debate",
+  "claude-code-agent-teams",
+  "claude-code-skills-blog-writer",
+  "far-points-are-not-ideas",
+  "forgetting-you-dont-measure",
+  "internal-context-leakage",
+  "make-yourself-replaceable",
+  "more-than-one-way-to-prove-it",
+  "parallel-ai-agent-development",
+  "recursive-language-models-prototype",
+  "the-rule-was-on-the-other-branch",
+  "too-small-to-automate",
+  "typescript-ai-agent-guardrails",
+  "why-only-the-prefix-is-cached",
+  "you-already-have-an-ontology"
+ ],
+ "reasons": {
+  "wheres-the-ball": "Numbered series: hidden-ball localisation, VLMs vs a tiny geometric network, its interpretation and the static-ball coda (fixed).",
+  "edges-of-language": "Edges-of-language series: faded text, repetition and ciphers probing model perception and alignment (fixed). (confident-about-unreadable-text added: it links to and from the series)",
+  "memory": "SKILL.state replication in two parts plus the audit of stale agent memories (fixed).",
+  "sport-from-motion": "Sport recognition from moving dots: frontier models and Jev in the first experiment, Laya fine-tuned on the same input; Jev's own evaluation.",
+  "world-model-verification": "Code world models in continuous control: rule inference in 1D vs 2D, a verified model that still loses, and the reach-based cost of model errors.",
+  "benchmaxing": "Benchmaxing pilot (Opus 5 vs Fable 5) and the follow-up running the two tests it called for.",
+  "blaming-the-model": "Agents blaming LLM nondeterminism: the five cases, then the random-forest swap and the code-visibility experiments on the same broken pipeline.",
+  "accidental-paste": "Accidental-paste series: 24 hand-read conversations, 1,920 on what gives a paste away, 480 on whether 'ignore it' leaves residue.",
+  "coding-agents-teamwork": "CooperBench thread: integration owner as structural lever, its direct sequel on restart vs iterate, and how reasons get cut in agent hand-offs.",
+  "false-release-crosscheck": "Cross-session crosscheck seed repo: agent messages catching a false release, the accountability clause, the restriction matrix, and trust in subagent reports.",
+  "code-substrate-for-agents": "How the code an agent works on changes its results: degraded repositories, refactoring levers on repeated code, accessibility tree as substrate.",
+  "measuring-instruments": "Evaluation instruments that fail: the three studies whose instruments broke, the three self-favouring LLM judges, and the gold set generated by a weaker grader.",
+  "model-swap": "Same production service: the cost of testing a model swap and the cost-quality-speed frontier that led to not switching.",
+  "devops-agent": "Production DevOps agent: its construction and the LLM-as-judge framework applied to evaluating it.",
+  "context-and-skills": "Context engineering for agents: provenance vs date, cost of prescriptive skills, role vs rule in skills, and the caveat that grew across agent-written copies.",
+  "ai-mathematics-news": "Lean-verified AI results in mathematics (ETH via 3-SAT, Navier-Stokes blow-up, Riemann proof) that cite each other, plus post-quantum hardness and AI choosing questions.",
+  "nested-rings-preprint": "The nested-rings frying-pan preprint: its mathematics and the four claim labels (proved/certified/swept/sampled) used in it.",
+  "mentoring-series": "Mentoring series on shipping with agents: starting from zero, coming from engineering, what you still need to know, the imposed tool, connecting the agent.",
+  "attention-and-verification": "Human side of running many agents: attention as the bottleneck, build-vs-buy rewritten around it, verifying results, CS problems that become yours.",
+  "oracle-or-tool": "Using AI as tool vs oracle: own criterion, what non-technical knowledge AI forces you to learn, how much you must still know to spot wrong answers.",
+  "writing-with-ai": "Writing long-form with AI: the research preprint process and the 16-chapter essay with Codex vs Claude Code.",
+  "software-trends": "Trend essays citing each other: software dissolving into models, the death of prompt engineering, routing as the next discipline.",
+  "generative-ui": "Generative UI and the agentic engine: AG-UI protocol, the conversational form built for a client, the agentic architecture block, functional demos.",
+  "app-inside-the-agent": "Putting the app inside the user's agent: the paradigm, the data-source pipeline becoming a plugin, the interface moving up, the Bitbucket MCP server as example.",
+  "vitamind": "VitaminD Explorer: from artifact to PWA, distribution being the bottleneck, and its month of zero search impressions.",
+  "playwright": "Playwright with AI agents: the automated demo recording pipeline and CLI exploration vs reproducible scripts."
+ }
+}
