@@ -1,0 +1,14 @@
+Nobody built this page. An AI drew it, cathedral and all, the moment you clicked.
+
+That's Flipbook, an experiment by ex-OpenAI researchers: every page is an image the model draws on demand. Even the booking form is pixels. Press Confirm and it draws a page saying you're booked, but nobody booked anything. Its makers say the text, and even the facts, can come out wrong.
+
+So can a page made by an AI really work today? Yes, if it picks real pieces instead of drawing them. In a demo I built, the AI pulls up a real loan calculator and a real application form through AG-UI, the protocol that lets it ask your app for a real component.
+
+Still, I think pages are heading toward drawn, not built.
+
+📖 Read more: https://www.javieraguilar.ai/en/blog/software-dissolving-into-the-model
+🎬 Video made with my open-source Claude Code plugin: https://github.com/JaviMaligno/agilabs-video-studio
+
+Follow AGILabs on Instagram for more AI videos: https://www.instagram.com/agilabs_ai/
+
+#AI #GenerativeAI #AGUI
