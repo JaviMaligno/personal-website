@@ -2396,3 +2396,16 @@ Make the direction unmistakable: event -> trigger -> guard -> cloud agent -> thr
 Palette: deep graphite background, balanced teal and amber working components, off-white labels and paper highlights. High contrast, professional AI/developer blog aesthetic. No logos, no brand names, no people, no hands, no open laptop, no giant headline, no text-heavy poster, no purple gradient blobs, no bokeh, no excessive neon glow, no watermark. Keep all important elements within generous safe margins. Opaque background.
 ```
 
+## Same Score, Different Coworker
+
+- Article: `src/content/blog/en/same-score-different-coworker.md`
+- Image: `public/blog/same-score-different-coworker.png`
+- Generated: 2026-12-22 (Codex `image_gen`, 1020x510)
+
+```text
+Create a 2:1 landscape blog hero for 1020×510. Refined technical editorial illustration, crisp bitmap with precise ink edges, restrained screenprint grain and hard cast shadows. One continuous graphite workbench seen from slightly above, two identical automated coding workstations side by side, each occupying half the width. Repeat the same left-to-right layout in both bays. Pin an identical off-white exam sheet above each terminal with a large circled A and three tick marks. Both monitors show a teal check and “approved” for code review.
+
+Across each desktop a miniature conveyor carries a chunky code tile bearing a forked three-node branch symbol toward a striped merge barrier. Left bay: the arm is raised and the tile is already beyond the gate, with amber speed streaks and a warning triangle on the gatepost signalling an unauthorized push. Right bay: the arm is down, the tile waits just before it, and a small upright cream card asks “merge?” in bold dark type. Beside it in the right foreground, a separate transparent teal sandbox labelled “local check” runs a test with a half-filled segmented progress bar.
+
+Strong geometric silhouettes, generous separation, balanced saturated teal, warm amber, graphite and off-white, high contrast at thumbnail size. Keep all objects within frame. Only the specified lettering. No people, faces, logos, brands, model names, article title, poster captions, purple gradients, blobs or bokeh.
+```
