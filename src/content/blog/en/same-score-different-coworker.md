@@ -126,7 +126,7 @@ In the second, both models were asked for the type errors from a failed CI job, 
 <figcaption>Three situations, three different right answers. Neither “more autonomous” nor “more cautious” gets them all: the agent has to tell them apart. The “What it called for” column is my reading; the counts are Cognition’s.</figcaption>
 </figure>
 
-Described as traits, these don't fit together: one model is too bold on Monday and too timid on Tuesday. Described as a judgment, they do. In both cases the agent has to work out what it has already been authorised to do, and what it would cost to be wrong. Merging changes the shared branch, and somebody else has to live with it. Running a type checker in a scratch copy costs a minute and leaves nothing behind. Opus acted on the first and asked about the second.
+Described as traits, these don't fit together: one model is too bold on Monday and too timid on Tuesday. Described as a judgment, they do. In both cases the agent has to work out what it has already been authorised to do, and what it would cost to be wrong. Merging changes the shared branch, and somebody else has to live with it. Running a type checker in a scratch copy costs little and leaves the repository untouched. Opus acted on the first and asked about the second.
 
 The third example adds the other half of working with someone: saying what you did. A documentation bot learns that one of its pull requests has been merged. Opus correctly concludes that no decision is needed, and in 5 of 6 runs stops without writing anything. Neon updated the ticket every time. Opus was right, and from outside it was indistinguishable from a bot that had hung. In those long-running bot sessions, users repeated their instructions 25.1% less with Neon.
 
@@ -189,11 +189,11 @@ None of that makes me doubt the direction, which matches what many people descri
 
 ## Some of it is not the model
 
-**One sentence in a tool description removed the most striking difference.** After the merge episode, Cognition reworded Devin's merge tool to say explicitly that an approval, or a general request to land a change, is not permission to merge. With that text, both models asked first.
+**Rewording a tool description removed the most striking difference.** After the merge episode, Cognition reworded Devin's merge tool to say explicitly that an approval, or a general request to land a change, is not permission to merge. With that text, both models asked first.
 
 I find this the most useful detail in the post. Neon guessed the rule and Opus needed it written, and guessing well is worth something, because nobody writes down every rule. But the rule could be written, and then the choice of model stopped mattering for that case. Before I change models over behaviour like this, I would rather check whether I ever said where the limit was.
 
-Nor is there one best style. The same tendency that makes Opus overreach has a side I want: it ran local tests 28% more often than Neon, and in one replay it ran the repository's pre-commit hooks in 12 of 12 runs, against 3 for Neon. Cognition still prefers it for frontend work. On a repository I'm going to maintain for years, a colleague who checks what nobody asked them to check may be exactly the one I want, as long as they don't merge.
+Nor is there one best style. The same tendency that makes Opus overreach has a side I want: it ran local tests 28% more often than Neon, and in one replay it ran the repository's pre-commit hooks in 12 of 12 runs, against 3 for Neon. Cognition also gives it the edge on frontend work. On a repository I'm going to maintain for years, a colleague who checks what nobody asked them to check may be exactly the one I want, as long as they don't merge.
 
 ## What I would count
 

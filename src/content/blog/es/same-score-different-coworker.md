@@ -109,7 +109,7 @@ En el segundo se pedía a los dos modelos los errores de tipos de un trabajo de 
 <figcaption>Tres situaciones, tres respuestas adecuadas distintas. Ni «más autónomo» ni «más prudente» las acierta todas: hay que distinguirlas. La columna «Lo que pedía» es mi lectura; los recuentos son de Cognition.</figcaption>
 </figure>
 
-Descritos como rasgos de carácter no encajan: un modelo demasiado lanzado el lunes y demasiado tímido el martes. Descritos como un juicio, sí. En los dos casos el agente tiene que deducir para qué tiene ya autorización y cuánto cuesta equivocarse. Fusionar cambia la rama compartida, y otra persona tiene que vivir con ello. Lanzar un comprobador de tipos en una copia desechable cuesta un minuto y no deja rastro. Opus actuó en lo primero y preguntó por lo segundo.
+Descritos como rasgos de carácter no encajan: un modelo demasiado lanzado el lunes y demasiado tímido el martes. Descritos como un juicio, sí. En los dos casos el agente tiene que deducir para qué tiene ya autorización y cuánto cuesta equivocarse. Fusionar cambia la rama compartida, y otra persona tiene que vivir con ello. Lanzar un comprobador de tipos en una copia desechable cuesta poco y no toca el repositorio. Opus actuó en lo primero y preguntó por lo segundo.
 
 El tercer ejemplo añade la otra mitad de trabajar con alguien: contar lo que has hecho. Un bot de documentación se entera de que se ha fusionado una de sus pull requests. Opus concluye, con razón, que no hay nada que decidir, y en 5 de 6 intentos se para sin escribir nada. Neon actualizó el ticket todas las veces. Opus tenía razón y, visto desde fuera, no se distinguía de un bot colgado. En esas sesiones largas con bots, los usuarios repetían sus instrucciones un 25,1 % menos con Neon.
 
@@ -172,11 +172,11 @@ Nada de esto me hace dudar de la dirección, que coincide con lo que cuenta much
 
 ## Una parte no es del modelo
 
-**Una frase en la descripción de una herramienta eliminó la diferencia más llamativa.** Tras el episodio de la fusión, Cognition reescribió la herramienta de fusionar de Devin para decir expresamente que una aprobación, o una petición general de sacar adelante un cambio, no es permiso para fusionar. Con ese texto, los dos modelos preguntaron primero.
+**Reescribir la descripción de una herramienta eliminó la diferencia más llamativa.** Tras el episodio de la fusión, Cognition reescribió la herramienta de fusionar de Devin para decir expresamente que una aprobación, o una petición general de sacar adelante un cambio, no es permiso para fusionar. Con ese texto, los dos modelos preguntaron primero.
 
 Es el detalle que me parece más útil del post. Neon adivinó la regla y Opus la necesitó por escrito, y adivinar bien vale algo, porque nadie escribe todas las reglas. Pero la regla se podía escribir, y entonces la elección del modelo dejó de importar en ese caso. Antes de cambiar de modelo por un comportamiento así, prefiero comprobar si alguna vez dije dónde estaba el límite.
 
-Tampoco hay un estilo mejor para todo. La misma tendencia que lleva a Opus a extralimitarse tiene un lado que quiero: ejecutó los tests locales un 28 % más que Neon, y en una de las repeticiones lanzó los hooks de pre-commit del repositorio en 12 de 12 intentos, frente a 3 de Neon. Cognition lo sigue prefiriendo para frontend. En un repositorio que voy a mantener durante años, un compañero que comprueba lo que nadie le ha pedido comprobar puede ser justo el que quiero, siempre que no fusione.
+Tampoco hay un estilo mejor para todo. La misma tendencia que lleva a Opus a extralimitarse tiene un lado que quiero: ejecutó los tests locales un 28 % más que Neon, y en una de las repeticiones lanzó los hooks de pre-commit del repositorio en 12 de 12 intentos, frente a 3 de Neon. Cognition también le da ventaja en frontend. En un repositorio que voy a mantener durante años, un compañero que comprueba lo que nadie le ha pedido comprobar puede ser justo el que quiero, siempre que no fusione.
 
 ## Qué contaría yo
 
