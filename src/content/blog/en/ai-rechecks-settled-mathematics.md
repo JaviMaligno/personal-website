@@ -44,7 +44,7 @@ I wanted an example I could judge from the inside, so I used the one I know best
 
 The paper studies algebraic structures in which the usual laws, such as associativity, hold only up to a correction, and the correction has its own correction, and so on. Those corrections come with signs. Swapping two objects can cost a minus sign, and in a long formula each term carries an exponent that adds up all the swaps. A good part of the work is keeping that account straight.
 
-I gave the source to GPT-6.3 Astra, running in Codex, and asked it to act as a referee: go statement by statement, and don't call anything an error without a counterexample. It took about 20 minutes and marked 48 places as errors. Three reviewers, run with Claude, then split those 48 and redid each one: 17 were real errors, 30 were typos and one was a matter of convention.
+I gave the source to GPT-6.3 Astra, running in Codex, and asked it to act as a referee: go statement by statement, and don't call anything an error without a counterexample. It took about 20 minutes and marked 48 places as errors. Three Claude agents then split those 48 and redid each one: 17 were real errors, 30 were typos and one was a matter of convention.
 
 ## Two equals zero
 
@@ -89,7 +89,7 @@ The origin is almost disappointing. In my thesis, one expression appears in seve
 
 I don't think the reviewers did a bad job. **Checking signs costs a lot and seems to contribute little**, so almost nobody does it, and it is assumed that the authors did. I would probably have assumed the same about someone else's paper.
 
-There is also a question of taste. In a private conversation, one of the leading people in the field dismissed the idea of sitting down to work out the signs: what mattered to him was the conceptual part. I think the conceptual part is arguably the more important one, and I have no problem with that preference. But without the signs you don't have the final truth, and the final truth can break the concept.
+There is also a question of taste. In a private conversation, one of the leading people in the field dismissed the idea of sitting down to work out the signs: what mattered was the conceptual part. I think the conceptual part is arguably the more important one, and I have no problem with that preference. But without the signs you don't have the final truth, and the final truth can break the concept.
 
 It happens at the top too. In October, OpenAI published 719 manuscripts written by an internal model, and [the next day it withdrew three of them over a sign error](/en/blog/when-ai-chooses-the-questions/).
 

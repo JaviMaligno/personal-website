@@ -27,7 +27,7 @@ Quería un ejemplo que pudiera juzgar desde dentro, así que usé el que mejor c
 
 El paper estudia estructuras algebraicas en las que las leyes de siempre, como la asociativa, solo se cumplen salvo una corrección, y esa corrección tiene su propia corrección, y así sucesivamente. Todas llevan signos. Intercambiar dos objetos puede costar un signo menos, y en una fórmula larga cada término lleva un exponente que suma todos los intercambios. Buena parte del trabajo consiste en llevar bien esa cuenta.
 
-Le di la fuente a GPT-6.3 Astra, en Codex, y le pedí que hiciera de revisor: enunciado por enunciado, y sin llamar error a nada que no viniera con un contraejemplo. Tardó unos 20 minutos y marcó 48 puntos como errores. Después, tres revisores, hechos con Claude, se repartieron esos 48 y los rehicieron uno a uno: 17 eran errores reales, 30 eran erratas y uno era una cuestión de convención.
+Le di la fuente a GPT-6.3 Astra, en Codex, y le pedí que hiciera de revisor: enunciado por enunciado, y sin llamar error a nada que no viniera con un contraejemplo. Tardó unos 20 minutos y marcó 48 puntos como errores. Después, tres agentes de Claude se repartieron esos 48 y los rehicieron uno a uno: 17 eran errores reales, 30 eran erratas y uno era una cuestión de convención.
 
 ## Dos igual a cero
 
@@ -129,7 +129,7 @@ Hace unos meses me preguntaba [qué pasa si la IA también aprende a elegir las 
   <rect x="384" y="160" width="200" height="44" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 5"/>
   <g font-size="13" fill="#f8fafc" text-anchor="middle">
     <text x="110" y="63">una pregunta abierta</text><text x="110" y="125">un resultado aceptado</text>
-    <text x="484" y="63">una respuesta</text><text x="484" y="125">verificado, corregido o refutado</text>
+    <text x="484" y="63">una respuesta</text><text x="484" y="125" font-size="11.5">verificado, corregido o refutado</text>
   </g>
   <text x="484" y="187" text-anchor="middle" font-size="13" fill="#fbbf24">una pregunta nueva: aún no</text>
   <g stroke="#64748b" stroke-width="2" marker-end="url(#arm-a)"><path d="M204,58 H378"/><path d="M204,120 H378"/></g>
