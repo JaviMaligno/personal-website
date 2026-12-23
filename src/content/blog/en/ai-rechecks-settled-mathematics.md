@@ -17,7 +17,7 @@ linkedinSummary: |
 
   We talk a lot about AI solving open problems. It is also doing something quieter: going back over mathematics we considered settled, line by line.
 
-  I tried it on my own PhD paper. My supervisor and I had reviewed it many times, and so had external reviewers. The audit ended in 98 corrections. Most are typos, but 19 touch a definition or a statement, and one sign made an identity read 2 = 0.
+  I tried it on my own PhD paper. My supervisor and I had reviewed it many times, and so had external reviewers. The audit ended in 98 corrections. Many are typos, but 19 touch a definition or a statement, and one sign made an identity read 2 = 0.
 
   The theorems hold once the signs are fixed. But no reviewer had told us, and I understand why: checking signs is tedious, and you assume the authors did it. For a machine, tedious is not a reason to skip it.
 
