@@ -2396,3 +2396,20 @@ Make the direction unmistakable: event -> trigger -> guard -> cloud agent -> thr
 Palette: deep graphite background, balanced teal and amber working components, off-white labels and paper highlights. High contrast, professional AI/developer blog aesthetic. No logos, no brand names, no people, no hands, no open laptop, no giant headline, no text-heavy poster, no purple gradient blobs, no bokeh, no excessive neon glow, no watermark. Keep all important elements within generous safe margins. Opaque background.
 ```
 
+## AI Is Also Rechecking the Mathematics We Took for Settled
+
+- Article: `src/content/blog/en/ai-rechecks-settled-mathematics.md`
+- Image: `public/blog/ai-rechecks-settled-mathematics.png`
+- Generated: 2026-12-23 (built-in `image_gen`; resized to 1020x510)
+
+```text
+Create a 1020×510 px, 2:1 landscape blog hero. Opaque, full bleed. A refined technical editorial illustration of a verification machine catching one wrong sign in an old mathematical proof.
+
+Close, slightly oblique overhead view of a mathematician’s graphite desk. Compose one continuous scene in three interlocking zones. On the left and into the center, an old cloth-bound research paper lies open, its warm off-white pages curved at the stitching. Fill the main page with distinct rows of handwritten black-ink algebra, sums, subscripts and composition symbols. Small, crisp teal check marks line the margin beside most rows. Leave one row unchecked. Give this row extra breathing room and write exactly “2 = 1 − 1” in larger, confident ink. Highlight just the single minus sign between the ones with a vivid amber square of translucent highlighter. Keep the dark horizontal minus unmistakable.
+
+Above the page, a compact optical reader on a precision metal rail casts a thin teal stripe of light just beneath that row, visibly scanning the proof line by line. Keep the equation unobstructed. A cable curves from the reader to a small angled desktop monitor on the right. Its dark terminal window shows exactly two short lines in clear, generously sized lowercase monospace, the first in teal and the second in amber:
+checking line 412
+counterexample: 2 = 0
+
+Align the terminal result visually with the amber mark on the paper. Keep both legible at thumbnail size. Use a cropped pencil, layered paper edges, mechanical fasteners and fine cast shadows for peripheral detail. Dense but clear composition with strong silhouettes, precise ink contours, subtle print grain and crisp bitmap rendering. Dark, richly colored, high contrast, balanced teal, amber, graphite and off-white. Keep the important details within the central 75% of the image height. No people or hands, logos, brand names, article title, captions, extra screen text, text-heavy poster, watermark, purple gradient blobs or bokeh.
+```
