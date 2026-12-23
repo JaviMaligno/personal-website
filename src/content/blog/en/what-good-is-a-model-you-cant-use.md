@@ -26,7 +26,7 @@ On 21 December Anthropic released Claude Opus 5.6, its new top Opus model. I swi
 
 It was stopped. I tried again and it was stopped again. The next morning I sent the same words a third time, and got this:
 
-![Claude Code notice: Opus 5.6's safeguards flagged this session. Opus 5.5 is answering instead. Details: frontier_llm](https://www.javieraguilar.ai/blog/what-good-is-a-model-you-cant-use-notice.png)
+![Claude Code notice: Opus 5.6's safeguards flagged this session. Opus 5.5 is answering instead. Details: frontier_llm](/blog/what-good-is-a-model-you-cant-use-notice.png)
 
 The category was `frontier_llm`. The explanation stored in my session log says the request "may involve work that could speed up frontier AI development".
 

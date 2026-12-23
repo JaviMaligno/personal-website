@@ -12,7 +12,7 @@ El 21 de diciembre Anthropic publicó Claude Opus 5.6, su nuevo modelo Opus más
 
 Lo paró. Lo intenté otra vez y lo volvió a parar. A la mañana siguiente mandé las mismas palabras por tercera vez y me salió esto:
 
-![Aviso de Claude Code: las protecciones de Opus 5.6 han marcado esta sesión. Responde Opus 5.5 en su lugar. Detalles: frontier_llm](https://www.javieraguilar.ai/blog/what-good-is-a-model-you-cant-use-notice.png)
+![Aviso de Claude Code: las protecciones de Opus 5.6 han marcado esta sesión. Responde Opus 5.5 en su lugar. Detalles: frontier_llm](/blog/what-good-is-a-model-you-cant-use-notice.png)
 
 La categoría era `frontier_llm`. La explicación que quedó en el registro de mi sesión dice que la petición puede implicar trabajo que acelere el desarrollo de la IA de frontera.
 
@@ -62,10 +62,10 @@ Y está la cuestión de quién habla. Anthropic descargó millones de libros de 
 
 **Lo que me bloqueó a mí no es la «overcaution» de la que se habla esta semana.** Llegué a este tema por [un post de Julián Isla](https://www.linkedin.com/posts/julianig_burocracia-artificial-overcaution-exceso-share-7541062945296912384-v4Ce/) sobre la burocracia artificial que aparece en la system card de Opus 5.6. Hay tres frenos y cada uno falla de una manera:
 
-| Freno | ¿Lo buscaba Anthropic? | ¿Te enteras? |
+| Freno | ¿Es a propósito? | ¿Te enteras? |
 |---|---|---|
-| Un clasificador que bloquea la petición | Sí | Sí, recibes un aviso y, en las aplicaciones de Claude, el modelo anterior |
-| Un entrenamiento que limita lo que el modelo sabe sobre construir modelos de lenguaje | Sí | No caso por caso: está siempre ahí |
+| Un clasificador que bloquea la petición | Sí | Sí: te avisa y, en las apps de Claude, pasa al modelo anterior |
+| Un entrenamiento que limita lo que sabe de construir modelos de lenguaje | Sí | No caso por caso: está siempre ahí |
 | Overcaution, o exceso de prudencia: el modelo retrasa, recorta o rechaza trabajo seguro | No, dicen que no pretendían producirlo | No siempre |
 
 El primero es el más irritante y el más honesto. El tercero me preocupa más, porque puede que no te enteres nunca.
