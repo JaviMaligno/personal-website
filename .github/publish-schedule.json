@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "the-ticket-nobody-asked-for",
-      "branch": "blog/the-ticket-nobody-asked-for",
-      "article": "src/content/blog/en/the-ticket-nobody-asked-for.md",
-      "date": "2026-12-23"
-    },
-    {
       "slug": "what-good-is-a-model-you-cant-use",
       "branch": "blog/what-good-is-a-model-you-cant-use",
       "article": "src/content/blog/en/what-good-is-a-model-you-cant-use.md",

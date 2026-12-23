@@ -1,0 +1,11 @@
+pendientes: 8
+RAM < 2 GB, espero 30 s
+RAM < 2 GB, espero 30 s
+ok ('B', 'R2', 'O1', 0) 101s
+ok ('B', 'R2', 'O0', 0) 109s
+ok ('B', 'R0', 'O0', 0) 67s
+ok ('B', 'R1', 'O0', 0) 86s
+ok ('A', '-', 'O0', 0) 40s
+ok ('B', 'R0', 'O1', 0) 50s
+ok ('A', '-', 'O1', 0) 42s
+ok ('B', 'R1', 'O1', 0) 83s

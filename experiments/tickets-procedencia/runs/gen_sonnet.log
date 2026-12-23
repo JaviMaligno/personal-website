@@ -1,0 +1,23 @@
+pendientes: 10
+ok ('A', '-', 'O0', 'D1', 3) 20s
+ok ('A', '-', 'O1', 'D1', 3) 42s
+ok ('A', '-', 'O0', 'D1', 1) 32s
+ok ('A', '-', 'O0', 'D1', 4) 28s
+RAM < 2 GB, espero 30 s
+ok ('A', '-', 'O1', 'D1', 2) 63s
+ok ('A', '-', 'O0', 'D1', 0) 63s
+ok ('A', '-', 'O1', 'D1', 4) 47s
+ok ('A', '-', 'O1', 'D1', 1) 48s
+ok ('A', '-', 'O0', 'D1', 2) 27s
+ok ('A', '-', 'O1', 'D1', 0) 56s
+por juzgar: 10
+juzgado A - O1 3
+juzgado A - O0 3
+juzgado A - O0 1
+juzgado A - O0 4
+juzgado A - O1 2
+juzgado A - O0 0
+juzgado A - O1 4
+juzgado A - O1 1
+juzgado A - O0 2
+juzgado A - O1 0
