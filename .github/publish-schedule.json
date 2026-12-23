@@ -35,6 +35,12 @@
       "date": "2026-12-23"
     },
     {
+      "slug": "same-score-different-coworker",
+      "branch": "blog/same-score-different-coworker",
+      "article": "src/content/blog/en/same-score-different-coworker.md",
+      "date": "2026-12-25"
+    },
+    {
       "slug": "the-bigger-model-can-be-cheaper",
       "branch": "blog/the-bigger-model-can-be-cheaper",
       "article": "src/content/blog/en/the-bigger-model-can-be-cheaper.md",
