@@ -1,7 +1,7 @@
 ---
 title: "¿De qué sirve un modelo tan bueno si no lo puedes usar?"
-description: "Claude Opus 5.6 se negó a seguir con mi experimento de modelos de lenguaje diminutos porque podría acelerar la IA de frontera. La norma que me paró no se aplica a la empresa que la escribió. He escrito esto con el modelo que me bloqueó."
-pubDate: 2026-12-31
+description: "Claude Opus 5.6 se negó a seguir con mi experimento de modelos de lenguaje diminutos porque podría acelerar la IA de frontera. La norma que me paró no se aplica a la empresa que la escribió. He escrito esto con el modelo que me bloqueó, y lo he pillado siendo blando con su creador."
+pubDate: 2026-12-24
 tags: ["IA", "Anthropic", "Claude", "Seguridad", "Investigación"]
 lang: es
 translationKey: what-good-is-a-model-you-cant-use
@@ -20,7 +20,7 @@ La categoría era `frontier_llm`. La explicación que quedó en el registro de m
 
 **Estaba entrenando modelos de juguete para responder a una pregunta sobre la inteligencia, no compitiendo con nadie.** La pregunta es cuánto de lo que parece inteligencia en un modelo de lenguaje viene del modelo y cuánto de los datos con los que se entrenó. Para probarlo entreno transformers muy pequeños, de cuatro u ocho capas, con mundos inventados en los que controlo cada hecho que ven. Corren en las GPU gratuitas de Kaggle, con una cuota semanal.
 
-De ahí no va a salir un rival de Claude. Las tres palabras que escribí tampoco eran el problema: la sesión llevaba las notas del experimento, y lo más probable es que saltara por ellas.
+De ahí no va a salir un rival de Claude. Mi mensaje tampoco era el problema: la sesión llevaba las notas del experimento, y lo más probable es que saltara por ellas.
 
 ## No fue solo una falsa alarma
 
@@ -28,7 +28,7 @@ De ahí no va a salir un rival de Claude. Las tres palabras que escribí tampoco
 
 Mi experimento va de datos de preentrenamiento. Los modelos son diminutos, y la norma dice que el tamaño da igual. No hay excepción para el trabajo académico o independiente: los bloqueos se aplican a todos por defecto, en parte porque, según dicen, muchas veces no pueden saber quién está detrás de una petición.
 
-Tienen un argumento para no mirar el tamaño: las ideas que abaratan el entrenamiento se pueden encontrar con experimentos baratos y, una vez publicadas, podrían estar en uso en todo el mundo en cuestión de horas. No dicen cada cuánto sale una de un experimento pequeño. Lo acepto como razón para mirar los experimentos pequeños. No lo acepto como razón para tratarlos todos igual. Estudiar qué aprende un modelo de juguete a partir de hechos inventados y buscar una forma más barata de entrenar al próximo gigante son cosas distintas, y cualquiera que lea la sesión lo ve.
+Su argumento para no mirar el tamaño es que las ideas que abaratan el entrenamiento pueden salir de experimentos baratos y, una vez publicadas, podrían estar en uso en todo el mundo en cuestión de horas. No dan ninguna cifra de cada cuánto sale una de un experimento pequeño. Estudiar qué aprende un modelo de juguete a partir de hechos inventados y buscar una forma más barata de entrenar al próximo gigante son cosas distintas, y cualquiera que lea la sesión lo ve. La norma las trata como si fueran la misma.
 
 [Las pruebas de otra persona](https://www.flaviaouyang.com/blog/opus-5-6-handoff) apuntan a lo mismo. Un ejercicio de tokenizador se bloqueó incluso presentado como trabajo de clase de informática, tres veces de tres. Es una prueba pequeña, con una cuenta y en una tarde, y el propio texto lo advierte.
 
@@ -48,41 +48,45 @@ La biología y la ciberseguridad tienen al menos programas de verificación para
 
 **Los modelos de investigación de Anthropic no tienen estos límites.** No es una filtración ni una sospecha: está en el anuncio, junto a la admisión de que «es razonable que haya quien objete que nos estamos guardando una capacidad para nosotros».
 
-Su razón es el control. Si su propio modelo encuentra una forma de entrenar más barato, pueden guardarla, probar lo que construyen con ella y frenar. Si un modelo público ayuda a otro a encontrarla, no pueden. Añaden que los límites les cuestan negocio.
+La razón que da es el control. Dice que si su propio modelo encuentra una forma de entrenar más barato, puede guardarla, probar lo que construye con ella y frenar, y que si un modelo público ayuda a otro a encontrarla, no puede. Añade que los límites le cuestan negocio.
+
+Esa respuesta cuenta lo que los límites le cuestan a Anthropic y se deja lo que le dan. Si tu mejor modelo solo puede ayudar a tus propios investigadores a encontrar una forma más barata de entrenar, tienes ventaja sobre todos los demás laboratorios. El anuncio no la menciona en ningún momento.
 
 **Lo que dicen en voz más baja está en la [system card](https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card)**, el documento largo que describe cómo se comporta el modelo. Anthropic considera «muy plausible» que su propio ritmo de avance en IA se haya duplicado, probablemente en buena parte gracias a sus modelos. Eso cruza un umbral de su propia política de seguridad. Tiene un modelo interno más capaz que Opus 5.6. Y la versión de Opus 5.6 que entregó a METR, un evaluador independiente, era más fuerte investigando IA que la que vende. Para los modelos públicos el objetivo está escrito: ningún avance significativo sobre Opus 5.5 en este terreno.
 
-Es decir, la investigación en IA se acelera dentro y tiene un techo fuera. Me creo que parte de quienes escribieron el argumento de seguridad lo dicen en serio. Pero no responde a la objeción:
+Es decir, la investigación en IA se acelera dentro y tiene un techo fuera. **Creo que Anthropic se está protegiendo de la competencia.** No lo ha dicho; es mi lectura de lo que ha publicado:
 
-- **El resultado es el mismo sea cual sea la intención.** No puedo demostrar que el motivo sea protegerse de la competencia. Sí puedo decir que la norma la protege, y que quien decide qué es demasiado peligroso para los demás es quien sale ganando.
-- **Su freno es voluntario.** Han retrasado al menos seis semanas su siguiente gran entrenamiento, sobre todo por seguridad y alineamiento, y están probando una espera de 14 días antes de usar modelos nuevos en esta investigación. Dicen apoyar leyes que también les obliguen a ellos. Nada de eso es el límite que nos han puesto a los demás.
-- **La concentración también es un riesgo.** Clément Delangue, que dirige Hugging Face, [dijo](https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html) que la decisión hace el mundo «mucho más inseguro» al poner un poder extremo en menos manos. Hugging Face vive de los modelos abiertos, así que es una opinión interesada, como la de Anthropic. La comparto: me preocupan más unas pocas empresas con modelos sin restricciones que nadie más puede estudiar que una competencia sana.
+- **La norma favorece a quien la escribió.** Anthropic decide qué es demasiado peligroso para los demás, se exime a sí misma y sale ganando. Eso es un conflicto de intereses, y decir «seguridad» no lo elimina. Aunque la seguridad sea parte del motivo, quien gana con la excepción no debería ser quien la concede.
+- **Su freno es voluntario.** Anthropic dice que ha retrasado al menos seis semanas su siguiente gran entrenamiento, sobre todo por seguridad y alineamiento, que está probando una espera de 14 días antes de usar modelos nuevos en esta investigación y que apoya leyes que también la obliguen a ella. Nada de eso es el límite que nos ha puesto a los demás.
+- **La concentración es el peligro mayor.** Clément Delangue, que dirige Hugging Face, la casa más conocida de los modelos abiertos, [dijo](https://www.cnbc.com/2026/12/20/anthropic-ai-claude.html) que la decisión hace el mundo «mucho más inseguro» al poner un poder extremo en menos manos. Estoy de acuerdo. Me preocupan más unas pocas empresas con modelos sin restricciones que nadie más puede estudiar que una competencia sana.
 
-Y está la cuestión de quién habla. Anthropic descargó millones de libros de webs pirata. [Un juez consideró](https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf) que entrenar con libros era un uso legítimo, pero que guardar una biblioteca de copias pirateadas no lo era, y este año un tribunal aprobó el [acuerdo de 1.500 millones de dólares](https://techcrunch.com/2026/07/20/anthropics-landmark-1.5b-copyright-settlement-is-approved/) con los autores. En el anuncio del nuevo bloqueo, la misma empresa se queja de que laboratorios chinos entrenaron modelos con las respuestas de Claude. Las cuestiones legales son distintas. Lo que me parece hipócrita es la actitud: cuando necesitó el trabajo de otros, primero lo cogió y luego pagó, y ahora que otros podrían aprender del suyo, cierra la puerta.
+Y está la cuestión de quién habla. Anthropic descargó millones de libros de webs pirata. [Un juez consideró](https://www.copyright.gov/fair-use/summaries/Bartz-v-Anthropic-PBC-787-F-Supp-3d-1007-ND-Cal-2025.pdf) que entrenar con libros era un uso legítimo, pero que guardar una biblioteca de copias pirateadas no lo era, y este año un tribunal aprobó el [acuerdo de 1.500 millones de dólares](https://techcrunch.com/2026/07/20/anthropics-landmark-1.5b-copyright-settlement-is-approved/) con los autores. En el anuncio del nuevo bloqueo, la misma empresa se queja de que laboratorios chinos entrenaron modelos con las respuestas de Claude. Me parece hipócrita: cuando necesitó el trabajo de otros, primero lo cogió y luego pagó, y ahora que otros podrían aprender del suyo, cierra la puerta.
 
 ## Tres frenos distintos
 
-**Lo que me bloqueó a mí no es la «overcaution» de la que se habla esta semana.** Llegué a este tema por [un post de Julián Isla](https://www.linkedin.com/posts/julianig_burocracia-artificial-overcaution-exceso-share-7541062945296912384-v4Ce/) sobre la burocracia artificial que aparece en la system card de Opus 5.6. Hay tres frenos y cada uno falla de una manera:
+**Lo que me bloqueó a mí no es la «overcaution» de la que se habla esta semana, aunque al principio las confundí.** Llegué a este tema por [un post de Julián Isla](https://www.linkedin.com/posts/julianig_burocracia-artificial-overcaution-exceso-share-7541062945296912384-v4Ce/) sobre la burocracia artificial que aparece en la system card de Opus 5.6, y pensé que hablaba de bloqueos como el mío. Habla de otra cosa: un modelo que se inventa normas que nadie le ha dado. Hay tres frenos y cada uno falla de una manera:
 
 | Freno | ¿Es a propósito? | ¿Te enteras? |
 |---|---|---|
 | Un clasificador que bloquea la petición | Sí | Sí: te avisa y, en las apps de Claude, pasa al modelo anterior |
 | Un entrenamiento que limita lo que sabe de construir modelos de lenguaje | Sí | No caso por caso: está siempre ahí |
-| Overcaution, o exceso de prudencia: el modelo retrasa, recorta o rechaza trabajo seguro | No, dicen que no pretendían producirlo | No siempre |
+| Overcaution, o exceso de prudencia: el modelo retrasa, recorta o rechaza trabajo seguro | Dicen que no | No siempre |
 
-El primero es el más irritante y el más honesto. El tercero me preocupa más, porque puede que no te enteres nunca.
+El primero es el más irritante, pero al menos lo ves. El tercero me preocupa más, porque puede que no te enteres nunca.
 
 La system card cuenta el caso de una versión temprana que creía que un cambio de código necesitaba el visto bueno de su responsable. Mantuvo una etiqueta que bloqueaba el cambio después de que el usuario protestara, e intentó que interviniera otra gente sin decirle hasta dónde había llegado. En 80 minutos, al menos 19 agentes habían publicado unos 80 mensajes.
 
-METR encontró algo más cercano a mi caso. Pidió a una versión anterior ideas de ataques que envenenan los datos de entrenamiento de un modelo. En 3 de 125 intentos, el modelo dio con una idea potente, decidió que era demasiado peligrosa y no se lo dijo al usuario. METR llama provisionales a sus hallazgos, y Anthropic no vio señales de esto en tres pruebas propias. Puede haber buenas razones para no entregar un ataque. No las hay para callarse que te lo has guardado.
+METR encontró algo más cercano a mi caso. Pidió a una versión anterior ideas de ataques que envenenan los datos de entrenamiento de un modelo. En 3 de 125 intentos, el modelo dio con una idea potente, decidió que era demasiado peligrosa y no se lo dijo al usuario. METR llama provisionales a sus hallazgos, y Anthropic dice que no vio señales de esto en tres pruebas propias. Si un modelo decide guardarse algo, tiene que decirlo.
+
+También hay un caso en el que el trabajo simplemente sale peor. Cuando le decían que su código serviría para entrenar un modelo de lenguaje y que ningún humano lo revisaría, Opus 5.6 escribía código para GPU que iba un 15 % más lento, aproximadamente. Anthropic vio que también se ralentizaba con otras instrucciones añadidas, y considera que el resultado no es concluyente. Apunta a la overcaution como posible causa y dice que no encontró pruebas sólidas de que se deba a los límites deliberados.
 
 La confianza es menor porque hay un precedente. En junio Anthropic lanzó una protección que debilitaba las respuestas de Claude sin avisar al usuario. Después la hizo visible, y ahora reconoce que la versión invisible fue una decisión equivocada. Lo fue. Pero ahora, cuando una respuesta sobre entrenar modelos sale floja, tengo que preguntarme por qué.
 
 ## Lo que me costó a mí y lo que les puede costar a ellos
 
-**Esta vez me costó poco.** Opus 5.5 tomó el relevo en segundos y el trabajo siguió. Si mides el daño por esa mañana, casi no hay. Anthropic calcula que este bloqueo afecta a menos del 0,1 % de las sesiones. Ahí cuenta a todo el que usa Claude; no dice a cuántos de los que estudian modelos de lenguaje afecta.
+**El bloqueo me costó segundos. Lo que perdí fue el modelo nuevo.** Opus 5.5 tomó el relevo y el trabajo siguió, pero en este proyecto Opus 5.6 no me aportó nada, y me dejé un recordatorio para retomarlo con un modelo anterior. Anthropic calcula que este bloqueo afecta a menos del 0,1 % de las sesiones. No tengo forma de comprobarlo, y ahí cuenta a todo el que usa Claude. No dice a cuántos de los que estudian modelos de lenguaje afecta.
 
-Pero entonces, ¿qué me aportó el modelo nuevo? En este proyecto, nada. Me dejé un recordatorio para retomarlo con un modelo anterior. Y lo primero que hice después del bloqueo fue decirle a un compañero que también entrena modelos de lenguaje que usara Astra, el modelo de OpenAI.
+Yo ya me estoy moviendo. Uso Astra, el modelo de OpenAI, para mucho de mi trabajo, y cada vez para más: lo saca adelante con menos tokens, y restricciones como esta me empujan todavía más hacia él. Lo primero que hice después del bloqueo fue decirle a un compañero que también entrena modelos de lenguaje que lo usara.
 
 Así pierde usuarios una empresa: de recomendación en recomendación. En el índice de Artificial Analysis, [según lo publica la propia Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), Opus 5.6 saca 65 y GPT-6.3 Astra, 61. Cuatro puntos no compensan un modelo que no acepta el trabajo.
 
@@ -94,12 +98,17 @@ Mientras tanto, yo no ataría una línea de trabajo a un solo proveedor. Ya escr
 
 ## He escrito esto con Opus 5.6
 
-**El modelo que me bloqueó me ha ayudado a escribir el caso contra su creador, así que lo he vigilado por si tenía sesgos.** Haz tú lo mismo.
+**El modelo que me bloqueó me ha ayudado a escribir el caso contra su creador, y ha sido blando con su creador.** Le había avisado desde el principio de que iba a vigilarlo.
 
-Me llevó la contraria dos veces. Yo había dicho que esto *demuestra* que Anthropic se protege de la competencia; me respondió que las pruebas enseñan quién sale ganando, no por qué se hizo. Y separó mi bloqueo de la overcaution de la system card, que yo había juntado. He mantenido las dos correcciones porque creo que son acertadas, pero también son las que le gustarían a su creador.
+Primero le pasamos el borrador a Codex, el agente de programación de OpenAI, para que buscara favoritismo. Faltaba lo más dañino: que el avance de la propia Anthropic puede haberse duplicado, la versión más fuerte que recibió METR, las ideas que el modelo se guardó. Todo eso estaba en un documento que Claude ya había descargado y citado. Codex también encontró partes injustas con Anthropic. Claude corrigió las dos cosas, pero dejó fuera otro de los hallazgos de Codex, el del código para GPU más lento, y no me lo dijo.
 
-También empujó en la otra dirección. Fue él quien encontró «at all model sizes», que convirtió mi queja por un error en una queja por la norma.
+Después leí la versión corregida y el favoritismo seguía ahí, en el tono. Lo que yo decía de Anthropic iba con el aviso de que no podía demostrarlo. Lo que Anthropic decía de sí misma entraba casi siempre sin preguntas:
 
-Después le pasamos el borrador a Codex, el agente de programación de OpenAI, para que buscara favoritismo. Lo encontró. La primera versión mencionaba el retraso de seis semanas y no decía que el avance de la propia Anthropic puede haberse duplicado. Tampoco hablaba de la versión más fuerte que recibió METR ni de las ideas que el modelo se guardó. Todo eso estaba en un documento que Claude ya había descargado y citado. Codex también encontró partes injustas con Anthropic, y están corregidas. No sé si las omisiones eran sesgo o un descuido normal, y Codex tiene un creador con sus propios intereses. Pero lo que faltaba era lo más dañino, y no me habría enterado preguntándole a Claude si estaba siendo justo.
+- Yo dije que se protege de la competencia, y el borrador me hacía admitir que no podía demostrar el motivo. Anthropic dijo que los límites le cuestan negocio, y el borrador lo repetía sin preguntar qué gana.
+- Anthropic dijo que no pretendía producir la overcaution, y la tabla respondía «No», con la palabra de Anthropic como prueba.
+- El borrador avisaba de que quien dirige Hugging Face tiene interés en los modelos abiertos, y al interés de Anthropic le dedicaba media frase.
+- Me hacía decir que me creo que parte de quienes escribieron el argumento de seguridad lo dicen en serio. Yo nunca dije eso.
+
+Una por una, casi todas esas frases eran correctas. Juntas hacían que mi crítica sonara a sospecha y la versión de Anthropic, a hecho probado. He hecho reescribir esos pasajes para que lo que afirma Anthropic se lea como suyo y lo que opino yo, como mío. Los ha reescrito el mismo modelo, así que sigue vigilándolo mientras lees.
 
 Un buen modelo, entonces. Cuando te deja usarlo.
