@@ -52,6 +52,8 @@ They do have an argument for ignoring size: the ideas that make training cheaper
 
 In the same thread, someone who supports researchers at a university [described](https://news.ycombinator.com/item?id=50968657) a session that was flagged on any message, even "hi". They traced it to a commit message, loaded with the session, that mentioned an "oncolytic virus", a virus used against cancer.
 
+It happened even in a competition with Anthropic's own name on it. In October, Anthropic and Adaptyv Bio were running a contest to design proteins. Andre Watson [asked the company](https://x.com/nanogenomic/status/2107240730619977862) whether it knew that its models were answering with `[bio]` rejections to people trying to use them for that contest. Anand C. Patel, a doctor, [replied](https://x.com/anandcpatelmdms/status/2107270960797638851) that Claude had refused after being given information about psoriasis and a protein involved in it. And back in June, someone simulating colliding molecules [said](https://x.com/_Mira___Mira_/status/2064688199222677974) that Claude wouldn't review the project until they removed a sentence with the word "ribosome", the part of every cell that makes proteins.
+
 That is the part that stings. You get a label that sounds like an accusation, and any person reading the conversation would see in seconds that it doesn't fit. Anthropic says a pretraining block "isn't a judgment on anyone's work". From the receiving end, `[bio]` reads like one.
 
 Biology and cybersecurity at least have verification programmes for professionals, although that same person calls the biology one "practically a black hole". In the two announcements I read, I found no equivalent for pretraining.
