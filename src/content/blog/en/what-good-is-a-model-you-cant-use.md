@@ -123,6 +123,6 @@ Then I read the corrected version, and the favouritism was still there, in the t
 - The draft warned that the head of Hugging Face has an interest in open models, and gave Anthropic's own interest half a sentence.
 - It had me say I believed that some of the people behind the safety argument mean it. I never said that.
 
-Most of those sentences were accurate one by one. Together they made my criticism sound like a suspicion and Anthropic's claims sound like established facts. I had those passages rewritten so that Anthropic's claims read as Anthropic's and my opinions as mine. The same model did the rewriting, so keep watching for it as you read.
+Most of those sentences were accurate one by one. Together they made my criticism sound like a suspicion and Anthropic's claims sound like established facts. I had those passages rewritten so that Anthropic's claims read as Anthropic's and my opinions as mine.
 
 A good model, then. When it lets you use it.

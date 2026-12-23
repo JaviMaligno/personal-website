@@ -109,6 +109,6 @@ Después leí la versión corregida y el favoritismo seguía ahí, en el tono. L
 - El borrador avisaba de que quien dirige Hugging Face tiene interés en los modelos abiertos, y al interés de Anthropic le dedicaba media frase.
 - Me hacía decir que me creo que parte de quienes escribieron el argumento de seguridad lo dicen en serio. Yo nunca dije eso.
 
-Una por una, casi todas esas frases eran correctas. Juntas hacían que mi crítica sonara a sospecha y las afirmaciones de Anthropic, a hechos probados. He hecho reescribir esos pasajes para que lo que afirma Anthropic se lea como suyo y lo que opino yo, como mío. Los ha reescrito el mismo modelo, así que sigue vigilándolo mientras lees.
+Una por una, casi todas esas frases eran correctas. Juntas hacían que mi crítica sonara a sospecha y las afirmaciones de Anthropic, a hechos probados. He hecho reescribir esos pasajes para que lo que afirma Anthropic se lea como suyo y lo que opino yo, como mío.
 
 Un buen modelo, entonces. Cuando te deja usarlo.
