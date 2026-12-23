@@ -173,10 +173,6 @@
     "file": "scripts/linkedin/posts/the-ticket-nobody-asked-for-video-en.txt"
   },
   {
-    "date": "2026-12-31",
-    "file": "scripts/linkedin/posts/software-dissolving-into-the-model-video-en.txt"
-  },
-  {
     "date": "2027-01-01",
     "file": "scripts/linkedin/posts/new-year-ai-habits-video-en.txt"
   },
@@ -187,5 +183,9 @@
   {
     "date": "2027-01-10",
     "file": "scripts/linkedin/posts/memory-learns-the-shape-video-en.txt"
+  },
+  {
+    "date": "2027-01-15",
+    "file": "scripts/linkedin/posts/software-dissolving-into-the-model-video-en.txt"
   }
 ]
