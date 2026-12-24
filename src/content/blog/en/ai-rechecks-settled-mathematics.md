@@ -1,7 +1,7 @@
 ---
 title: "AI Is Also Rechecking the Mathematics We Took for Settled"
 description: "AI doesn't only do more mathematics by solving open problems. It also redoes, verifies and refutes results we considered established. I tried it on my own PhD paper: 98 corrections, a sign that turns an identity into 2 = 0, and theorems that hold once it is fixed."
-pubDate: 2027-01-14
+pubDate: 2027-01-13
 tags: ["AI", "Mathematics", "Lean", "Research", "Verification"]
 lang: en
 translationKey: ai-rechecks-settled-mathematics

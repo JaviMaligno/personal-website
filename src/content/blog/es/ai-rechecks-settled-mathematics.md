@@ -1,7 +1,7 @@
 ---
 title: "La IA también está revisando las matemáticas que dábamos por establecidas"
 description: "La IA no solo hace más matemáticas resolviendo problemas abiertos. También rehace, verifica y refuta resultados que dábamos por establecidos. Lo he probado con el paper de mi doctorado: 98 correcciones, un signo que convierte una identidad en 2 = 0 y unos teoremas que se sostienen al arreglarlo."
-pubDate: 2027-01-14
+pubDate: 2027-01-13
 tags: ["IA", "Matemáticas", "Lean", "Investigación", "Verificación"]
 lang: es
 translationKey: ai-rechecks-settled-mathematics
