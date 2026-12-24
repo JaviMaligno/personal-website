@@ -95,6 +95,12 @@
       "branch": "blog/patch-or-redesign-depends-on-the-ticket",
       "article": "src/content/blog/en/patch-or-redesign-depends-on-the-ticket.md",
       "date": "2027-01-11"
+    },
+    {
+      "slug": "ai-rechecks-settled-mathematics",
+      "branch": "blog/ai-rechecks-settled-mathematics",
+      "article": "src/content/blog/en/ai-rechecks-settled-mathematics.md",
+      "date": "2027-01-13"
     }
   ]
 }
