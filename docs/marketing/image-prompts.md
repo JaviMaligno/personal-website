@@ -2410,4 +2410,19 @@ Follow one off-white ticket along a thin teal rail from intake through review to
 At implementation, a compact code editor shows one test comment, “// hide overdue on notices”. Beside it lies a teal blueprint of the invoice incidents table. Its rightmost column is headed “Deadline”. The upper rows are intact. In the bottom two notice rows, an eraser has just rubbed through the deadline cells; a faint remnant of “71 days overdue” and a few crumbs sit at the edge of the erased ink. Keep the neighboring cells sharply ruled so the loss is visible.
 
 Use crisp bitmap illustration, precise geometric spacing, subtle paper and ink texture, and short cast shadows. Balance saturated teal, amber, graphite and warm off-white. Compose for high contrast and legibility at thumbnail size, with breathing room around the ticket and blueprint. No people, logos, brand names, decorative captions, text-heavy poster, purple gradient blobs or bokeh.
+
+## What Good Is a Model You Can't Use?
+
+- Article: `src/content/blog/en/what-good-is-a-model-you-cant-use.md`
+- Image: `public/blog/what-good-is-a-model-you-cant-use.png`
+- Generated: 2026-12-23 (Codex `image_gen`)
+
+```text
+Create a 1020 × 510 blog hero, wide 2:1 full bleed. A refined technical editorial bitmap illustration for a computing magazine. One continuous scene viewed from slightly above desk height. The visual irony is that a tiny research experiment hits a hard stop while the enormous lab that controls the gate keeps running.
+
+At left, on a dark workbench, a compact ivory terminal with a chunky keyboard faces the reader almost squarely. Its black screen carries the only lettering in the image, two clean, large, perfectly legible lowercase monospace lines. First line in amber reads “request blocked”. Second line in off-white reads “previous model” with a small teal return arrow before it. Beside the keyboard sits a palm-sized physical neural network on a breadboard, three neat ranks of luminous teal beads linked by fine copper wires. A bright amber signal trace leads from the experiment and ends abruptly against a lowered amber-and-graphite striped boom gate at center, with one glowing amber stop lamp.
+
+Beyond the gate on the right, a towering bank of computing cabinets recedes into the lab. Behind its glass front, the same bead-and-wire pattern repeats at enormous scale, alive with uninterrupted teal pulses and orderly rows of lit indicators. Make this visual rhyme unmistakable. Leave breathing room around the silhouettes. Keep all key details inside the central 80 percent of the height.
+
+Crisp drawn edges, precise industrial detailing, bold planes of light and shadow, subtle screen-printed grain. Dark, richly colored, high contrast, balanced deep graphite, luminous teal, warm amber and off-white enamel. No other words, no title, no poster typography, no logos, brand names, watermarks, people, robots, purple gradient blobs, bokeh or blur.
 ```

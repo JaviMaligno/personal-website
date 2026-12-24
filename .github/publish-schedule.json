@@ -29,12 +29,6 @@
   ],
   "articles": [
     {
-      "slug": "what-good-is-a-model-you-cant-use",
-      "branch": "blog/what-good-is-a-model-you-cant-use",
-      "article": "src/content/blog/en/what-good-is-a-model-you-cant-use.md",
-      "date": "2026-12-24"
-    },
-    {
       "slug": "same-score-different-coworker",
       "branch": "blog/same-score-different-coworker",
       "article": "src/content/blog/en/same-score-different-coworker.md",
