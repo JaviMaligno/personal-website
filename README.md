@@ -64,12 +64,7 @@ src/
 ## Configuration
 
 ### Environment Variables
-Copy `.env.example` to `.env` (if needed for local testing):
-```
-VERCEL_TOKEN=<your-token>
-VERCEL_ORG_ID=<from .vercel/project.json>
-VERCEL_PROJECT_ID=<from .vercel/project.json>
-```
+Copy `.env.example` to `.env` (if needed for local testing).
 
 ### Formspree
 Contact form configured in `src/components/Contact.astro`.
@@ -83,13 +78,9 @@ site: 'https://javieraguilar.ai',
 ## Deployment
 
 ### Automatic (CI/CD)
-Push to `main` triggers automatic deployment via GitHub Actions.
+Push to `main` triggers automatic deployment via Vercel's Git integration.
 Pull requests create preview deployments.
-
-**Required GitHub Secrets:**
-- `VERCEL_TOKEN`
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
+GitHub Actions runs the tests and build; it does not deploy.
 
 ### Manual
 ```bash

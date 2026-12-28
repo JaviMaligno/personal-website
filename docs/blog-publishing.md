@@ -8,11 +8,11 @@ scheduling or publishing an article.
 
 Each article lives on its own branch, **created from an up-to-date `main`**.
 Merging that branch into `main` is the publish action: the push to `main`
-triggers, in parallel, three independent workflows:
+triggers, in parallel, the Vercel deploy and two independent workflows:
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| `.github/workflows/deploy.yml` | push to `main` | Production deploy to Vercel |
+| Vercel's Git integration (no workflow) | push to `main` | Production deploy to Vercel |
 | `.github/workflows/devto-post.yml` | push to `main`, path `src/content/blog/en/**/*.md` | Cross-posts the new EN article to Dev.to |
 | `.github/workflows/linkedin-post.yml` | push to `main`, path `src/content/blog/en/**/*.md` | Auto-generates and publishes a LinkedIn post |
 

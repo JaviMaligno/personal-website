@@ -18,7 +18,7 @@ Source: deploy.yml and CLAUDE.md · checked 2026-10-22
 
 ## deploy
 - kind: Vercel
-- via: GitHub Actions
+- via: Vercel Git integration
 Rules:
 - [invariant no-live-publishing] This maintenance task prepares the PR only. Do not merge to main, dispatch social/publishing workflows, publish content or launch experiments without explicit approval.
 Source: deployment/publishing behavior verified in current workflows; user requested dependency security maintenance · checked 2026-10-22
