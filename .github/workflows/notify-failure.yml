@@ -12,7 +12,7 @@ name: Notify workflow failures on Telegram
 on:
   workflow_run:
     workflows:
-      - Deploy to Vercel
+      - Build and checks
       - Publish to LinkedIn
       - Edit a published LinkedIn post
       - LinkedIn Scheduled Posts

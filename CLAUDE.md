@@ -174,14 +174,13 @@ look at the logo before adding a client (Javier's correction, 2026-09-07).
 
 ### CI/CD Pipeline
 
-GitHub Actions workflow (`.github/workflows/deploy.yml`) handles automatic deployments:
+Vercel's Git integration handles automatic deployments (no token or GitHub secret involved):
 - **Push to `main`** → Production deployment to Vercel
 - **Pull requests** → Preview deployment
 
-Required GitHub Secrets:
-- `VERCEL_TOKEN` - API token from vercel.com/account/tokens
-- `VERCEL_ORG_ID` - From `.vercel/project.json`
-- `VERCEL_PROJECT_ID` - From `.vercel/project.json`
+`.github/workflows/deploy.yml` ("Build and checks") only runs the tests, build and
+rendered-page checks. A red run there does not stop the Vercel deploy: check the
+`Vercel` commit status to know whether a commit is live.
 
 ### Manual Deployment
 
@@ -200,7 +199,7 @@ vercel --prod   # Production deployment
 before scheduling, moving or fixing an article. Key rules:
 
 - **Merging an article branch into `main` is the (irreversible) publish action.** The
-  push triggers in parallel the Vercel deploy (`deploy.yml`), the Dev.to cross-post
+  push triggers in parallel the Vercel deploy (Git integration), the Dev.to cross-post
   (`devto-post.yml`) and the LinkedIn auto-post (`linkedin-post.yml`).
 - **Always branch a new article from an up-to-date `main`**
   (`git checkout main && git pull && git checkout -b blog/<slug>`), never from another
