@@ -43,7 +43,7 @@ A year is a long time in this field, though, and the best models haven't been wa
 
 To compare them I used the [Epoch Capabilities Index](https://epoch.ai/eci), or ECI, which turns the results of many tests into one score. Epoch AI, a research organisation, publishes the data. For a sense of scale, Claude 3.5 Sonnet, from 2024, has 130 points and GPT-5, from 2025, has 150.
 
-For the laptop I followed [Epoch's analysis of 22 December](https://epoch.ai/data-insights/laptop-open-models-eci-gap): models under 40 billion parameters, run on a MacBook Pro with 48 GB of memory. That machine costs \$3,299, so this is a good laptop, not everybody's.
+For the laptop I followed [Epoch's analysis of 22 December](https://epoch.ai/data-insights/laptop-open-models-eci-gap): models under 40 billion parameters. Epoch tested three of the latest on a MacBook Pro with 48 GB of memory. That machine costs \$3,299, so this is a good laptop, not everybody's.
 
 <figure class="fpa-fig">
 <svg viewBox="0 0 600 336" role="img" aria-label="Capability of the best closed, best open and best laptop-sized model from 2024 to 2026. All three lines rise. The closed line ends at 174.7, the open line at 161.1 and the laptop line at 156.8.">
@@ -70,7 +70,7 @@ For the laptop I followed [Epoch's analysis of 22 December](https://epoch.ai/dat
 <figcaption>Every step is a new record. All three lines climb, and in points the closed one has pulled further ahead. The last jump of the laptop line is Muse Glimmer 1.5, released by Meta on 18 December.</figcaption>
 </figure>
 
-The best laptop model today is Meta's Muse Glimmer 1.5. The compressed version, the one you would actually run, scores 154.8. A year ago the best model you could rent was OpenAI's GPT-5.2 Pro, with 157.2, and the standard GPT-5.2 had 154.4. **A laptop now comes close to what the best cloud models did a year ago.**
+As of 21 December, the best laptop model is Meta's Muse Glimmer 1.5. The compressed version, the one you would actually run, scores 154.8. A year ago the best model you could rent was OpenAI's GPT-5.2 Pro, with 157.2, and the standard GPT-5.2 had 154.4. **A laptop now comes close to what the best cloud models did a year ago.**
 
 ## The average gap grew in 2026
 
@@ -95,10 +95,10 @@ The best laptop model today is Meta's Muse Glimmer 1.5. The compressed version, 
 
 Not every way of looking at it agrees, and it's worth knowing where:
 
-- **The laptop ended 2026 a little closer than it ended 2025:** 17.9 points against 19.1. On 17 December it was 23.7 points behind. The next day Meta released its model and closed almost six points at once.
+- **On 21 December the laptop was a little closer than a year earlier:** 17.9 points against 19.1. Four days before, it was 23.7 points behind. The next day Meta released its model and closed almost six points at once.
 - **In months, 2024 was worse.** Today's best open model scores about what the best closed ones did eight months ago. For the laptop it is about twelve. In 2024 both averages were longer.
 
-The scores are estimates with a margin of error. I repeated the calculation 300 times, moving the scores around according to that margin, and 2026 still had the widest average gap in 299 runs for open models and 293 for laptop models. It is a rough check, because it treats the errors as independent.
+The scores are estimates with a margin of error. I repeated the calculation 300 times, moving the scores around according to that margin, and 2026 still had the widest average gap in all of them for open models and in 297 for laptop models. It is a rough check, because it treats the errors as independent.
 
 A different measure points the same way for open models. On Arena, where people vote for the better of two answers, the lead of the best closed model went from 174 points in May 2023 to 7 in August 2024, and back up to 49 in March 2026, according to [Stanford's AI Index](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf).
 
@@ -139,8 +139,8 @@ In Epoch's data, bigger models remember more facts, and being newer hardly helps
 
 What it already does:
 
-- **It makes its models harder to learn from.** It estimates that distillers now take "around 90 to 99%" less data from Claude. It admits that its filters sometimes block legitimate requests, fewer than one in a thousand by its count, and that customers are charged for those too.
-- **It keeps some AI research abilities for itself.** [By its own account](https://www.anthropic.com/news/expanding-safeguards-ai-research), since November it has trained its public models so that they improve more slowly at building language models. Since Opus 5.6 it also blocks requests about pretraining, the first stage of building one, and sends them to an older model. "Our internal research models do not have these limits", it says.
+- **It makes its models harder to learn from.** By its own estimate, on its own platform, distillers now take "around 90 to 99%" less data from Claude. It admits that its filters sometimes block legitimate requests, fewer than one in a thousand by its count, and that customers are charged for those too.
+- **It keeps some AI research abilities for itself.** [By its own account](https://www.anthropic.com/news/expanding-safeguards-ai-research), since November it has trained its public models so that they improve more slowly at building language models. Opus 5.6 also blocks research on pretraining, the first stage of building one. In Anthropic's apps, an older model takes over. "Our internal research models do not have these limits", it says.
 
 What it asks governments for:
 
@@ -157,9 +157,9 @@ And control cuts both ways. In June Anthropic weakened some of Claude's answers 
 
 ## The best arguments against me
 
-**The strongest one is that these rules could shrink the gap.** If only the leaders have to wait, everyone else gains time. Anthropic says it has already delayed its next big training run by at least six weeks, though its smaller research went on. And [its proposal from June](https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf) leaves out many small labs: it covers companies that train very large models and also earn more than \$500 million a year from AI or spend more than \$1 billion on AI research and development. Its later proposal, the one with the wait, speaks of companies at or near the frontier and gives no figures.
+**The strongest one is that these rules could shrink the gap.** If only the leaders have to wait, everyone else gains time. Anthropic says it has already delayed its next big training run by at least six weeks, though its smaller research went on. And [its proposal from June](https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf) leaves out many small labs: it covers companies that train very large models and also earn more than 500 million dollars a year from AI or spend more than 1 billion on AI research and development. Its later proposal, the one with the wait, speaks of companies at or near the frontier and gives no figures.
 
-**The second is that the danger isn't invented.** The UK government's AI Security Institute [compared Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), the best open model, with Claude Mythos 5, released in June. On three simulated networks it was about as good at breaking in, with Claude's safeguards switched off for the test. Anyone has been able to download Kimi since November. Neither completed the hardest network, which newer OpenAI models did.
+**The second is that the danger isn't invented.** The UK government's AI Security Institute [compared Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), the best open model, with Claude Mythos 5, released in June. On three simulated networks it was about as good at breaking in, with Claude's safeguards switched off for the test. Anyone has been able to download Kimi since November. Neither passed the hardest test, which newer OpenAI models did.
 
 I accept both. That is why my objection isn't to testing. It is to who sets the test, who can afford to pass it and whether an open model gets a fair chance. A rule that slows the leaders and leaves the rest alone could be a good rule. I want to see it in writing, with numbers.
 

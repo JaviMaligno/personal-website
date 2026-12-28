@@ -1,6 +1,6 @@
 ---
 title: "Tu portátil nunca ha sido tan capaz. Y la frontera se aleja"
-description: "Un portátil ya puede ejecutar un modelo de IA cercano al mejor que podías alquilar hace un año. En 2026 la ventaja media de los líderes creció igualmente. He medido las dos distancias, y creo que importa más quién controla las formas de alcanzar a los líderes que quién va primero."
+description: "Un portátil ya puede ejecutar un modelo de IA cercano al mejor que podías alquilar hace un año. Aun así, en 2026 creció la ventaja media de los líderes. He medido las dos distancias, y creo que importa más quién controla las formas de alcanzar a los líderes que quién va primero."
 pubDate: 2027-01-03
 tags: ["IA", "Modelos abiertos", "IA local", "Anthropic", "Regulación"]
 lang: es
@@ -28,7 +28,7 @@ Un año es mucho tiempo en este campo, eso sí, y los mejores modelos no se han 
 
 Para compararlas he usado el [Epoch Capabilities Index](https://epoch.ai/eci), o ECI, que convierte los resultados de muchas pruebas en una sola puntuación. Los datos los publica Epoch AI, una organización de investigación. Para hacerse una idea de la escala, Claude 3.5 Sonnet, de 2024, tiene 130 puntos, y GPT-5, de 2025, tiene 150.
 
-Para el portátil he seguido [el análisis de Epoch del 22 de diciembre](https://epoch.ai/data-insights/laptop-open-models-eci-gap): modelos de menos de 40.000 millones de parámetros, ejecutados en un MacBook Pro con 48 GB de memoria. Ese equipo cuesta 3.299 dólares, así que hablamos de un buen portátil, no del de cualquiera.
+Para el portátil he seguido [el análisis de Epoch del 22 de diciembre](https://epoch.ai/data-insights/laptop-open-models-eci-gap): modelos de menos de 40.000 millones de parámetros. Epoch probó tres de los más recientes en un MacBook Pro con 48 GB de memoria. Ese equipo cuesta 3.299 dólares, así que hablamos de un buen portátil, no del de cualquiera.
 
 <figure class="fpa-fig">
 <svg viewBox="0 0 600 336" role="img" aria-label="Capacidad del mejor modelo cerrado, el mejor abierto y el mejor de tamaño portátil entre 2024 y 2026. Las tres líneas suben. La cerrada acaba en 174,7, la abierta en 161,1 y la de portátil en 156,8.">
@@ -55,7 +55,7 @@ Para el portátil he seguido [el análisis de Epoch del 22 de diciembre](https:/
 <figcaption>Cada escalón es un nuevo récord. Las tres líneas suben y, en puntos, la cerrada ha tomado más ventaja. El último salto de la línea del portátil es Muse Glimmer 1.5, que Meta publicó el 18 de diciembre.</figcaption>
 </figure>
 
-El mejor modelo de portátil es ahora Muse Glimmer 1.5, de Meta. La versión comprimida, que es la que usarías de verdad, tiene 154,8 puntos. Hace un año, el mejor modelo que podías alquilar era GPT-5.2 Pro, de OpenAI, con 157,2, y el GPT-5.2 normal tenía 154,4. **Un portátil ya se acerca a lo que hacían hace un año los mejores modelos en la nube.**
+A 21 de diciembre, el mejor modelo de portátil es Muse Glimmer 1.5, de Meta. La versión comprimida, que es la que usarías de verdad, tiene 154,8 puntos. Hace un año, el mejor modelo que podías alquilar era GPT-5.2 Pro, de OpenAI, con 157,2, y el GPT-5.2 normal tenía 154,4. **Un portátil ya se acerca a lo que hacían hace un año los mejores modelos en la nube.**
 
 ## La distancia media creció en 2026
 
@@ -80,17 +80,17 @@ El mejor modelo de portátil es ahora Muse Glimmer 1.5, de Meta. La versión com
 
 No todas las formas de mirarlo coinciden, y conviene saber dónde:
 
-- **El portátil acabó 2026 un poco más cerca que 2025:** a 17,9 puntos, frente a 19,1. El 17 de diciembre estaba a 23,7. Al día siguiente Meta publicó su modelo y recortó casi seis puntos de golpe.
-- **En meses, 2024 fue peor.** El mejor modelo abierto de hoy puntúa más o menos como los mejores cerrados de hace ocho meses. El de portátil, como los de hace unos doce. En 2024 las dos medias eran más largas.
+- **El 21 de diciembre el portátil estaba un poco más cerca que un año antes:** a 17,9 puntos, frente a 19,1. Cuatro días antes estaba a 23,7. Al día siguiente Meta publicó su modelo y recortó casi seis puntos de golpe.
+- **En meses, 2024 fue peor.** El mejor modelo abierto de hoy puntúa más o menos como los mejores cerrados de hace ocho meses. El de portátil, como los de hace unos doce. En 2024 el retraso medio era mayor en los dos casos.
 
-Las puntuaciones son estimaciones con un margen de error. He repetido el cálculo 300 veces moviendo las puntuaciones según ese margen, y 2026 siguió teniendo la mayor distancia media en 299 repeticiones para los modelos abiertos y en 293 para los de portátil. Es una comprobación aproximada, porque trata los errores como independientes.
+Las puntuaciones son estimaciones con un margen de error. He repetido el cálculo 300 veces moviendo las puntuaciones según ese margen, y 2026 siguió teniendo la mayor distancia media en todas las repeticiones para los modelos abiertos y en 297 para los de portátil. Es una comprobación aproximada, porque trata los errores como independientes.
 
 Otra medida apunta en la misma dirección para los modelos abiertos. En Arena, donde la gente vota la mejor de dos respuestas, la ventaja del mejor modelo cerrado pasó de 174 puntos en mayo de 2023 a 7 en agosto de 2024, y volvió a subir hasta 49 en marzo de 2026, según el [AI Index de Stanford](https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf).
 
 Dos detalles me sorprendieron:
 
 - **El portátil está cerca de la frontera abierta.** El modelo completo de Meta está a 4,3 puntos del mejor abierto, y la versión comprimida, a 6,3. Los dos están mucho más lejos de los cerrados.
-- **La distancia depende de la tarea.** En dos pruebas de programación es de unos cinco o seis meses. Al responder preguntas de datos sin consultar nada, es de más de dos años.
+- **La distancia depende de la tarea.** En dos pruebas de programación es de unos cinco o seis meses. En una prueba de conocimientos sin poder consultar nada, es de más de dos años.
 
 <figure class="fpa-fig">
 <svg viewBox="0 0 600 232" role="img" aria-label="Meses de retraso del mejor modelo de portátil respecto a la frontera según la tarea: al menos 5,0 al programar, 6,4 en trabajo de terminal, al menos 6,7 en razonamiento técnico y 28,5 al recordar datos sin conexión.">
@@ -106,7 +106,7 @@ Dos detalles me sorprendieron:
 
 En los datos de Epoch, los modelos más grandes recuerdan más datos, y ser más nuevo apenas ayuda. Así que, si usas un modelo local, dale un buscador o tus propios documentos en vez de fiarte de su memoria.
 
-## Qué mueve la distancia
+## De qué depende la distancia
 
 **Que haya competencia no garantiza que la distancia se cierre.** En 2026 OpenAI y Anthropic se turnaron en cabeza, y la distancia media creció. La competencia empuja a los que van detrás, y también a los líderes. Para que la distancia se cierre, los demás tienen que mejorar más rápido, ya sea aprendiendo de los líderes o encontrando mejores métodos por su cuenta. Hay cuatro cosas que me parecen las más importantes.
 
@@ -120,12 +120,12 @@ En los datos de Epoch, los modelos más grandes recuerdan más datos, y ser más
 
 ## Dónde entra Anthropic
 
-**Anthropic corre esta carrera y a la vez pide las reglas de la carrera.** Ya conté [cómo su modelo más nuevo bloqueó mi propio experimento](/es/blog/what-good-is-a-model-you-cant-use). Esto es el panorama completo.
+**Anthropic compite en esta carrera y a la vez propone sus reglas.** Ya conté [cómo su modelo más nuevo bloqueó mi propio experimento](/es/blog/what-good-is-a-model-you-cant-use). Aquello forma parte de algo más amplio.
 
 Lo que ya hace:
 
-- **Pone más difícil aprender de sus modelos.** Calcula que quienes destilan a Claude se llevan ahora entre un 90 y un 99 % menos de datos. Admite que sus filtros a veces bloquean peticiones legítimas, menos de una de cada mil según sus cuentas, y que esas también las cobra.
-- **Se guarda algunas capacidades de investigación en IA.** [Según cuenta ella misma](https://www.anthropic.com/news/expanding-safeguards-ai-research), desde noviembre entrena sus modelos públicos para que mejoren más despacio en construir modelos de lenguaje. Desde Opus 5.6 también bloquea las peticiones sobre preentrenamiento, la primera fase de esa construcción, y las pasa a un modelo anterior. «Nuestros modelos internos de investigación no tienen estos límites», dice.
+- **Pone más difícil aprender de sus modelos.** Según sus propios cálculos, y en su propia plataforma, quienes destilan a Claude se llevan ahora entre un 90 y un 99 % menos de datos. Admite que sus filtros a veces bloquean peticiones legítimas, menos de una de cada mil según sus cuentas, y que esas también las cobra.
+- **Se guarda algunas capacidades de investigación en IA.** [Según cuenta ella misma](https://www.anthropic.com/news/expanding-safeguards-ai-research), desde noviembre entrena sus modelos públicos para que mejoren más despacio en construir modelos de lenguaje. Opus 5.6 bloquea además la investigación sobre preentrenamiento, la primera fase de esa construcción. En las aplicaciones de Anthropic, responde en su lugar un modelo anterior. «Nuestros modelos internos de investigación no tienen estos límites», dice.
 
 Lo que pide a los gobiernos:
 
@@ -138,13 +138,13 @@ Anthropic dice que nunca ha pedido prohibir los modelos abiertos, y no he encont
 
 Y ese control tiene otra cara. En junio Anthropic debilitó algunas respuestas de Claude sin avisar a los usuarios afectados. Después hizo visible el cambio y reconoció que ocultarlo fue «la decisión equivocada». Eso no le puede pasar a una copia que tienes en tu propio disco.
 
-**Si Anthropic se sale con la suya y solo las grandes tecnológicas pueden desarrollar IA puntera, creo que la distancia aumentará.** Menos empresas decidirían qué se publica, y habría menos formas de alcanzar a los líderes. No puedo demostrarlo, porque no ha pasado. Pero Anthropic ya está [proponiendo cómo medir](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) cuándo deberían frenar los líderes, a partir de una idea del jefe científico de OpenAI. Las dos empresas se juegan dinero en dónde quede esa línea. Debería trazarla alguien independiente.
+**Si Anthropic se sale con la suya y solo las grandes tecnológicas pueden desarrollar IA puntera, creo que la distancia aumentará.** Menos empresas decidirían qué se publica, y habría menos formas de alcanzar a los líderes. No puedo demostrarlo, porque no ha pasado. Pero Anthropic ya está [proponiendo cómo medir](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier) cuándo deberían frenar los líderes, a partir de una idea del jefe científico de OpenAI. Las dos empresas tienen intereses económicos en dónde quede esa línea. Debería trazarla alguien independiente.
 
 ## Los mejores argumentos en contra
 
 **El más fuerte es que estas reglas podrían reducir la distancia.** Si solo tienen que esperar los líderes, los demás ganan tiempo. Anthropic dice que ya ha retrasado al menos seis semanas su próximo gran entrenamiento, aunque su investigación a menor escala siguió. Y [su propuesta de junio](https://www-cdn.anthropic.com/files/4zrzovbb/website/0a58d567024a8b448ff15158ebc3625328dfcc1f.pdf) deja fuera a muchos laboratorios pequeños: afecta a las empresas que entrenan modelos muy grandes y que, además, ingresan más de 500 millones de dólares al año por IA o gastan más de 1.000 millones en investigación y desarrollo de IA. Su propuesta posterior, la de la espera, habla de empresas en la frontera o cerca de ella y no da cifras.
 
-**El segundo es que el peligro no es inventado.** El AI Security Institute, del Gobierno británico, [comparó Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), el mejor modelo abierto, con Claude Mythos 5, publicado en junio. En tres redes simuladas fue más o menos igual de bueno atacándolas, con las protecciones de Claude desactivadas para la prueba. Kimi lo puede descargar cualquiera desde noviembre. Ninguno de los dos completó la red más difícil; modelos más nuevos de OpenAI sí.
+**El segundo es que el peligro no es inventado.** El AI Security Institute, del Gobierno británico, [comparó Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), el mejor modelo abierto, con Claude Mythos 5, publicado en junio. Al atacar tres redes simuladas, Kimi obtuvo resultados parecidos a los de Claude, que hizo la prueba con las protecciones desactivadas. Kimi lo puede descargar cualquiera desde noviembre. Ninguno de los dos superó la prueba más difícil; otros más nuevos de OpenAI sí.
 
 Acepto los dos. Por eso no me opongo a que haya pruebas. Lo que discuto es quién las diseña, quién puede permitirse pasarlas y si un modelo abierto tiene una oportunidad justa. Una regla que frene a los líderes y deje en paz al resto podría ser una buena regla. Quiero verla por escrito y con números.
 

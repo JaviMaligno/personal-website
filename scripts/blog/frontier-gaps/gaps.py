@@ -16,7 +16,7 @@ for r in csv.DictReader(open(sys.argv[1])):
     ci = [r["eci_ci_low"], r["eci_ci_high"]]
     M.append(dict(d=date.fromisoformat(r["date"]), s=float(r["eci"]), g=r["Accessibility group"],
                   small=r["Display name"].lower().startswith(SMALL),
-                  sd=(float(ci[1]) - float(ci[0])) / 3.29 if all(ci) else 2.5))
+                  sd=(float(ci[1]) - float(ci[0])) / 3.29 if all(ci) else 0))   # no interval: the two reference models Epoch fixes at 130 and 150
 
 def gaps(scores, chosen, year, step=1):
     d, out = date(year, 4, 23), []          # same window every year: first laptop record is 23 April 2024
