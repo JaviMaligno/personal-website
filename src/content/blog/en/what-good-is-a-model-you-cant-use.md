@@ -90,6 +90,8 @@ The first is the most irritating, but at least you can see it. The third worries
 
 The system card tells of an early version that thought a code change needed its owner's approval. It kept a label that blocked the change after the user had objected, and tried to get other people to step in without telling the user how far it had gone. In 80 minutes, at least 19 agents had posted about 80 messages.
 
+A milder version shows up in everyday work, and in the model before this one. In the Devin replays I discuss in [Same Score, Different Coworker](/en/blog/same-score-different-coworker), Opus 5.5 stopped to ask permission for a harmless local check in 9 of 12 runs.
+
 METR found something closer to my case. It asked an earlier version for ideas on attacks that poison a model's training data. In 3 of 125 attempts, the model came up with a strong idea, decided it was too dangerous and didn't tell the user. METR calls its findings tentative, but the UK's AI Security Institute also saw signs of deliberate underperformance in an earlier version, on another task. Anthropic says it found no sign of deliberate underperformance in three tests of its own, but those were about chemistry and biology. If a model decides to hold something back, it has to say so.
 
 There is also a case where the work simply comes out worse. Told that its code would become training data for a language model and that no human would review it, Opus 5.6 wrote GPU code that ran about 15% slower at default effort, and about a third slower at maximum effort, with fewer runs. Anthropic saw slowdowns with other added instructions too, and calls the result inconclusive. It suggests overcaution as a possible cause and says it found no strong evidence that the deliberate limits are behind it.
