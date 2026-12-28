@@ -1,6 +1,6 @@
 ---
-title: "Tu portátil nunca ha sido tan capaz. Y la frontera se aleja"
-description: "Un portátil ya puede ejecutar un modelo de IA cercano al mejor que podías alquilar hace un año. Aun así, en 2026 creció la ventaja media de los líderes. He medido las dos distancias, y creo que importa más quién controla las formas de alcanzar a los líderes que quién va primero."
+title: "La frontera se aleja, pero quizá tu tarea ya no la necesite"
+description: "Si el mejor modelo de IA de hace un año ya hacía bien tu tarea, hoy puedes hacerla con uno abierto, quizá incluso en un portátil. La ventaja media de los líderes creció en 2026, pero cada tarea que se resuelve hace que esa ventaja valga menos."
 pubDate: 2027-01-03
 tags: ["IA", "Modelos abiertos", "IA local", "Anthropic", "Regulación"]
 lang: es
@@ -16,7 +16,7 @@ heroImage: "/blog/the-frontier-is-pulling-away.png"
 
 Hoy puedes descargarte un modelo de IA, apagar el wifi y ponerlo a escribir código en tu portátil. Hace falta un buen portátil, pero se acerca al mejor modelo que podías alquilar hace un año.
 
-Un año es mucho tiempo en este campo, eso sí, y los mejores modelos no se han quedado esperando. Así que hay dos preguntas: cómo de buena es la IA que te puedes quedar y a qué distancia está de la que solo puedes alquilar.
+Los mejores modelos no se han quedado esperando, y en 2026 su ventaja media creció. Eso es lo que llama la atención, y lo he medido. Pero creo que hay algo más importante: si hace un año un modelo ya hacía tu tarea lo bastante bien, hoy probablemente ya no necesitas uno cerrado para hacerla.
 
 ## Tres fronteras
 
@@ -56,6 +56,29 @@ Para el portátil he seguido [el análisis de Epoch del 22 de diciembre](https:/
 </figure>
 
 A 21 de diciembre, el mejor modelo de portátil es Muse Glimmer 1.5, de Meta. La versión comprimida, que es la que usarías de verdad, tiene 154,8 puntos. Hace un año, el mejor modelo que podías alquilar era GPT-5.2 Pro, de OpenAI, con 157,2, y el GPT-5.2 normal tenía 154,4. **Un portátil ya se acerca a lo que hacían hace un año los mejores modelos en la nube.**
+
+## Lo que importa es tu tarea
+
+**Si el mejor modelo de hace un año ya hacía tu tarea lo bastante bien, para esa tarea ya no dependes de los cerrados.** Un modelo mejor puede aportar poco a un trabajo que ya sale bien. Así que la distancia que importa no es la que hay de tu portátil a la frontera, sino la que hay de tu portátil a lo que pide tu tarea.
+
+<figure class="fpa-fig">
+<svg viewBox="0 0 600 162" role="img" aria-label="El mismo nivel de capacidad llegó tres veces: a un modelo cerrado en diciembre de 2025, a uno abierto siete meses después, en julio de 2026, y a uno de portátil doce meses después, en diciembre de 2026.">
+  <g font-family="system-ui,-apple-system,sans-serif">
+    <text x="24" y="28" fill="#94a3b8" font-size="12">primer modelo que alcanza el nivel de GPT-5.2 (154,4 puntos)</text>
+    <line x1="60" y1="92" x2="520" y2="92" stroke="#64748b" stroke-width="2"/>
+    <circle cx="60" cy="92" r="9" fill="#f59e0b"/><text x="24" y="70" text-anchor="start" fill="#f8fafc" font-size="14" font-weight="700">Mejor modelo cerrado</text><text x="24" y="124" text-anchor="start" fill="#e2e8f0" font-size="12.5">diciembre de 2025</text><text x="24" y="142" text-anchor="start" fill="#94a3b8" font-size="12"></text>
+    <circle cx="328" cy="92" r="9" fill="#2dd4bf"/><text x="328" y="70" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Mejor modelo abierto</text><text x="328" y="124" text-anchor="middle" fill="#e2e8f0" font-size="12.5">julio de 2026</text><text x="328" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">7 meses después</text>
+    <circle cx="520" cy="92" r="9" fill="#e2e8f0"/><text x="576" y="70" text-anchor="end" fill="#f8fafc" font-size="14" font-weight="700">Modelo de portátil</text><text x="576" y="124" text-anchor="end" fill="#e2e8f0" font-size="12.5">diciembre de 2026</text><text x="576" y="142" text-anchor="end" fill="#94a3b8" font-size="12">12 meses después</text>
+  </g>
+</svg>
+<figcaption>El mismo nivel, tres veces. Primero solo lo puedes alquilar, luego lo puedes descargar y al final cabe en un portátil.</figcaption>
+</figure>
+
+La puntuación resume muchas pruebas, así que llegar al mismo nivel no garantiza el mismo resultado en tu tarea. Hay que probarlo. Pero el orden se repite: lo que solo podía hacer un modelo cerrado acaba en uno que te puedes descargar.
+
+En mi propio trabajo he visto una tarea llegar a ese punto. En [el clasificador con el que comparé dos modelos](/es/blog/there-is-no-best-model), el más nuevo costaba diez veces más por token, y los dos acertaron los mismos seis casos de seis. Los dos eran cerrados, y ahí no he probado uno de portátil. Pero en esos casos un modelo más capaz ya no me daba mejores respuestas.
+
+**Cuantas más tareas lleguen a ese punto, menos valdrá la ventaja de los mejores modelos.** Seguirá mereciendo la pena pagarlos para las difíciles, las que ningún modelo hace bien todavía. Ahí es donde cuenta la distancia.
 
 ## La distancia media creció en 2026
 
@@ -146,7 +169,7 @@ Y ese control tiene otra cara. En junio Anthropic debilitó algunas respuestas d
 
 **El segundo es que el peligro no es inventado.** El AI Security Institute, del Gobierno británico, [comparó Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), el mejor modelo abierto, con Claude Mythos 5, publicado en junio. Al atacar tres redes simuladas, Kimi obtuvo resultados parecidos a los de Claude, que hizo la prueba con las protecciones desactivadas. Kimi lo puede descargar cualquiera desde noviembre. Ninguno de los dos superó la prueba más difícil; otros más nuevos de OpenAI sí.
 
-Acepto los dos. Por eso no me opongo a que haya pruebas. Lo que discuto es quién las diseña, quién puede permitirse pasarlas y si un modelo abierto tiene una oportunidad justa. Una regla que frene a los líderes y deje en paz al resto podría ser una buena regla. Quiero verla por escrito y con números.
+Acepto los dos, y no me hacen cambiar de opinión. Que la distancia se redujera no haría justa una regla injusta. Yo querría pocas reglas, y las mismas para todos. Si son desiguales, son injustas. Y si son muchas, aunque sean iguales, perjudican más a los pequeños, que tienen menos gente y menos dinero para cumplirlas.
 
 ## Qué mirar en 2027
 
@@ -157,7 +180,7 @@ Acepto los dos. Por eso no me opongo a que haya pruebas. Lo que discuto es quié
 - **Si un modelo abierto pasa una prueba obligatoria** a un coste que un laboratorio pequeño pueda pagar, en caso de que esas pruebas lleguen.
 - **Si los modelos internos de los laboratorios se alejan de los que venden.** Esa distancia no sale en ninguna de mis gráficas.
 
-Mientras tanto, lo útil no es preguntarse a qué distancia está tu portátil de la frontera, sino si tu tarea necesita la frontera. Prueba un modelo local con tu propio trabajo. Si te sirve, puedes guardarte una copia y usarla sin conexión, y la empresa que lo publicó no podrá cambiarla ni apagarla.
+La distancia puede seguir creciendo y, aun así, importarte menos cada año, porque cada vez más de lo que haces estará ya resuelto. Así que, antes de pagar por el mejor modelo, mira si tu tarea lo necesita. Prueba uno abierto o uno local con tu propio trabajo. Si te sirve, puedes guardarte una copia y usarla sin conexión, y la empresa que lo publicó no podrá cambiarla ni apagarla.
 
 ---
 

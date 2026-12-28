@@ -52,3 +52,19 @@ for l, t in T.items():
         yy = 22 + i * 52
         b.append(f'<text x="24" y="{yy+8}" fill="#e2e8f0" font-size="13">{name}</text><rect x="24" y="{yy+16}" width="{v*14.5:.0f}" height="18" rx="3" fill="{"#f59e0b" if i==3 else "#2dd4bf"}"/><text x="{32+v*14.5:.0f}" y="{yy+30}" fill="#f8fafc" font-size="13">{t["least"] if lo else ""}{num(v,l)} {t["m"]}</text>')
     (OUT / f'{l}-3.svg').write_text(svg(232, t['a3'], b))
+
+# Figure 4 (shown second in the article): when each frontier first reached the level of GPT-5.2.
+LEVEL = next(v for d, v, n in json.load(open(pathlib.Path(__file__).with_name('records.json')))['closed'] if n == 'GPT-5.2')
+W = {'en': dict(names=['Best closed model', 'Best open model', 'Laptop model'], when=['December 2025', 'July 2026', 'December 2026'], after=['', '7 months later', '12 months later'], head='first model to reach the level of GPT-5.2 (154.4 points)',
+        a='The same level of capability arrived three times: in a closed model in December 2025, in an open model seven months later, in July 2026, and in a laptop model twelve months later, in December 2026.'),
+     'es': dict(names=['Mejor modelo cerrado', 'Mejor modelo abierto', 'Modelo de portátil'], when=['diciembre de 2025', 'julio de 2026', 'diciembre de 2026'], after=['', '7 meses después', '12 meses después'], head='primer modelo que alcanza el nivel de GPT-5.2 (154,4 puntos)',
+        a='El mismo nivel de capacidad llegó tres veces: a un modelo cerrado en diciembre de 2025, a uno abierto siete meses después, en julio de 2026, y a uno de portátil doce meses después, en diciembre de 2026.')}
+first = [next((d, n) for d, v, n in D[k] if v >= LEVEL) for k in ('closed', 'open', 'laptop')]
+days = [(date.fromisoformat(d) - date.fromisoformat(first[0][0])).days for d, _ in first]
+print(LEVEL, first, [round(d / 30.44, 1) for d in days])
+for l, t in W.items():
+    b = [f'<text x="24" y="28" fill="#94a3b8" font-size="12">{t["head"]}</text>', '<line x1="60" y1="92" x2="520" y2="92" stroke="#64748b" stroke-width="2"/>']
+    for i, k in enumerate(('closed', 'open', 'laptop')):
+        cx = 60 + days[i] / days[2] * 460; an = ('start', 'middle', 'end')[i]; tx = (24, cx, 576)[i]
+        b.append(f'<circle cx="{cx:.0f}" cy="92" r="9" fill="{COL[k]}"/><text x="{tx:.0f}" y="70" text-anchor="{an}" fill="#f8fafc" font-size="14" font-weight="700">{t["names"][i]}</text><text x="{tx:.0f}" y="124" text-anchor="{an}" fill="#e2e8f0" font-size="12.5">{t["when"][i]}</text><text x="{tx:.0f}" y="142" text-anchor="{an}" fill="#94a3b8" font-size="12">{t["after"][i]}</text>')
+    (OUT / f'{l}-4.svg').write_text(svg(162, t['a'], b))

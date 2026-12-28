@@ -2453,7 +2453,7 @@ Across each desktop a miniature conveyor carries a chunky code tile bearing a fo
 Strong geometric silhouettes, generous separation, balanced saturated teal, warm amber, graphite and off-white, high contrast at thumbnail size. Keep all objects within frame. Only the specified lettering. No people, faces, logos, brands, model names, article title, poster captions, purple gradients, blobs or bokeh.
 ```
 
-## Your Laptop Has Never Been This Capable. The Frontier Is Pulling Away.
+## The Frontier Is Pulling Away. Your Task May Not Need It.
 
 - Article: `src/content/blog/en/the-frontier-is-pulling-away.md`
 - Image: `public/blog/the-frontier-is-pulling-away.png`

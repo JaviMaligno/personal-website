@@ -1,23 +1,23 @@
 ---
-title: "Your Laptop Has Never Been This Capable. The Frontier Is Pulling Away."
-description: "A laptop can now run an AI model close to the best one you could rent a year ago. In 2026 the leaders' average advantage still grew. I measured both gaps, and I think who controls the ways of catching up matters more than who is ahead."
+title: "The Frontier Is Pulling Away. Your Task May Not Need It."
+description: "If last year's best AI model already did your task well enough, today you can do it with an open model, perhaps even on a laptop. The leaders' average advantage grew in 2026, but every task that gets solved makes that advantage worth less."
 pubDate: 2027-01-03
 tags: ["AI", "Open Models", "Local AI", "Anthropic", "Regulation"]
 lang: en
 translationKey: the-frontier-is-pulling-away
 heroImage: "/blog/the-frontier-is-pulling-away.png"
 linkedinSummary: |
-  A good laptop can now run an AI model close to the best one you could rent a year ago.
+  If an AI model did your task well enough a year ago, you may no longer need a closed model to do it.
 
-  And in 2026 the leaders' average advantage still grew.
+  A level of capability that only a closed model had in December 2025 was in one you can download seven months later, and in one that runs on a good laptop after twelve.
 
-  Both things are true. I took Epoch AI's public capability scores and compared the best closed model with the best one you can download, and with the best one small enough for a laptop. Over the same eight months of 2024, 2025 and 2026, the average gap was widest in 2026, on both comparisons.
+  The best models moved on too. I compared them using Epoch AI's public scores, and in points their average advantage was bigger in 2026 than in the two years before.
 
-  That happened with several companies taking turns at the top. Competition is no guarantee that the gap closes. The rest have to improve faster than the leaders, and for that they need ways of catching up.
+  But that advantage only counts where the task still needs it. Once a job is done well, a better model adds little. The more tasks reach that point, the less it is worth paying for the very best.
 
-  That is why I look closely at who controls them. Anthropic makes its models harder to learn from, keeps some AI research abilities for itself, and asks governments for rules on every company at the frontier. Some of the dangers it describes are real. So is the conflict of interest.
+  The gap still matters for what no model does well yet, and for who gets to close it. The article covers that as well, including the rules Anthropic is asking for and why I see a conflict of interest there.
 
-  The practical question is simpler: does your task need this month's best model? If last year's was enough, try a local one on your own work before paying for more.
+  So before you pay for this month's best model, take one task you already solved last year and try it with an open one.
 linkedinLinks:
   - label: "What Good Is a Model You Can't Use?"
     url: "https://javieraguilar.ai/en/blog/what-good-is-a-model-you-cant-use"
@@ -31,7 +31,7 @@ linkedinLinks:
 
 You can now download an AI model, turn off the Wi-Fi and have it write code on your laptop. It needs a good laptop, but it comes close to the best model you could rent a year ago.
 
-A year is a long time in this field, though, and the best models haven't been waiting. So there are two questions: how good is the AI you can keep, and how far is it from the AI you can only rent?
+The best models haven't been waiting, and in 2026 their average advantage grew. That is the part that gets the attention, and I've measured it. But I think something else matters more: if a model did your task well enough a year ago, you probably no longer need a closed one to do it.
 
 ## Three frontiers
 
@@ -71,6 +71,29 @@ For the laptop I followed [Epoch's analysis of 22 December](https://epoch.ai/dat
 </figure>
 
 As of 21 December, the best laptop model is Meta's Muse Glimmer 1.5. The compressed version, the one you would actually run, scores 154.8. A year ago the best model you could rent was OpenAI's GPT-5.2 Pro, with 157.2, and the standard GPT-5.2 had 154.4. **A laptop now comes close to what the best cloud models did a year ago.**
+
+## What matters is your task
+
+**If last year's best model already did your task well enough, you no longer depend on the closed ones for it.** A better model can't add much to a job that is already done well. So the distance that matters isn't from your laptop to the frontier. It is from your laptop to what your task needs.
+
+<figure class="fpa-fig">
+<svg viewBox="0 0 600 162" role="img" aria-label="The same level of capability arrived three times: in a closed model in December 2025, in an open model seven months later, in July 2026, and in a laptop model twelve months later, in December 2026.">
+  <g font-family="system-ui,-apple-system,sans-serif">
+    <text x="24" y="28" fill="#94a3b8" font-size="12">first model to reach the level of GPT-5.2 (154.4 points)</text>
+    <line x1="60" y1="92" x2="520" y2="92" stroke="#64748b" stroke-width="2"/>
+    <circle cx="60" cy="92" r="9" fill="#f59e0b"/><text x="24" y="70" text-anchor="start" fill="#f8fafc" font-size="14" font-weight="700">Best closed model</text><text x="24" y="124" text-anchor="start" fill="#e2e8f0" font-size="12.5">December 2025</text><text x="24" y="142" text-anchor="start" fill="#94a3b8" font-size="12"></text>
+    <circle cx="328" cy="92" r="9" fill="#2dd4bf"/><text x="328" y="70" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Best open model</text><text x="328" y="124" text-anchor="middle" fill="#e2e8f0" font-size="12.5">July 2026</text><text x="328" y="142" text-anchor="middle" fill="#94a3b8" font-size="12">7 months later</text>
+    <circle cx="520" cy="92" r="9" fill="#e2e8f0"/><text x="576" y="70" text-anchor="end" fill="#f8fafc" font-size="14" font-weight="700">Laptop model</text><text x="576" y="124" text-anchor="end" fill="#e2e8f0" font-size="12.5">December 2026</text><text x="576" y="142" text-anchor="end" fill="#94a3b8" font-size="12">12 months later</text>
+  </g>
+</svg>
+<figcaption>The same level, three times. First you can only rent it, then you can download it, then it fits on a laptop.</figcaption>
+</figure>
+
+The score sums up many tests, so reaching the same level doesn't guarantee the same result on your task. You have to try it. But the order repeats: what only a closed model could do ends up in one you can download.
+
+I've seen a task reach that point in my own work. In [the classifier I compared two models on](/en/blog/there-is-no-best-model), the newer one cost ten times more per token, and both got the same six cases out of six right. Both were closed models, and I haven't tried a laptop one there. But on those cases a more capable model no longer bought me better answers.
+
+**The more tasks reach that point, the less the best model's advantage is worth.** It will still be worth paying for the hard ones, those no model does well yet. That is where the gap counts.
 
 ## The average gap grew in 2026
 
@@ -161,7 +184,7 @@ And control cuts both ways. In June Anthropic weakened some of Claude's answers 
 
 **The second is that the danger isn't invented.** The UK government's AI Security Institute [compared Kimi K3.1 Pro](https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges), the best open model, with Claude Mythos 5, released in June. On three simulated networks it was about as good at breaking in, with Claude's safeguards switched off for the test. Anyone has been able to download Kimi since November. Neither passed the hardest test, which newer OpenAI models did.
 
-I accept both. That is why my objection isn't to testing. It is to who sets the test, who can afford to pass it and whether an open model gets a fair chance. A rule that slows the leaders and leaves the rest alone could be a good rule. I want to see it in writing, with numbers.
+I accept both, and they don't change my mind. A smaller gap wouldn't make an unfair rule fair. I'd want few rules, and the same ones for everybody. If they treat companies differently, they are unfair. If there are many, even equal ones weigh more on the small companies, which have fewer people and less money to comply with them.
 
 ## What to watch in 2027
 
@@ -172,7 +195,7 @@ I accept both. That is why my objection isn't to testing. It is to who sets the 
 - **Whether an open model passes a mandatory test** at a cost a small lab can pay, if those tests arrive.
 - **Whether the labs' internal models pull away from the ones they sell.** That gap doesn't show in any of my charts.
 
-In the meantime, the useful question isn't how far your laptop is from the frontier. It is whether your task needs the frontier. Try a local model on your own work. If it does the job, you can keep a copy, use it without a connection, and the company that released it can't change it or switch it off.
+The gap may keep growing and still matter less to you every year, because more and more of what you do will already be solved. So before paying for the best model, check whether your task needs it. Try an open or a local one on your own work. If it does the job, you can keep a copy, use it without a connection, and the company that released it can't change it or switch it off.
 
 ---
 
