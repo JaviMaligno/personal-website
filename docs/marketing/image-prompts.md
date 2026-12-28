@@ -2451,4 +2451,14 @@ Create a 2:1 landscape blog hero for 1020×510. Refined technical editorial illu
 Across each desktop a miniature conveyor carries a chunky code tile bearing a forked three-node branch symbol toward a striped merge barrier. Left bay: the arm is raised and the tile is already beyond the gate, with amber speed streaks and a warning triangle on the gatepost signalling an unauthorized push. Right bay: the arm is down, the tile waits just before it, and a small upright cream card asks “merge?” in bold dark type. Beside it in the right foreground, a separate transparent teal sandbox labelled “local check” runs a test with a half-filled segmented progress bar.
 
 Strong geometric silhouettes, generous separation, balanced saturated teal, warm amber, graphite and off-white, high contrast at thumbnail size. Keep all objects within frame. Only the specified lettering. No people, faces, logos, brands, model names, article title, poster captions, purple gradients, blobs or bokeh.
+## "This Time" Became "Always" (this-time-became-always) — 2026-12-04
+
+- Articles: `src/content/blog/en/this-time-became-always.md`, `src/content/blog/es/this-time-became-always.md`
+- Image: `public/blog/this-time-became-always.png`
+- Generated: 2026-12-04 with Codex (`image_gen`), prompt written by Codex from the article and the style constraints:
+
+```text
+Create a 1020×510 blog hero, wide 2:1. Show the moment an agent turns one editorial decision into a permanent memory. Draw a close overhead view of a graphite work surface. On the left, five off-white script sheets are fanned just enough to count, with sparse typesetting marks and a teal paper band reading “One at a time”. A single fine arrow leads from the band to an open editor pane on the right. Its small header reads “Memory index”. Among a few muted index rows, one selected entry reads “Never batch” in crisp amber monospace, with an insertion cursor at its end. Halfway along the arrow, a torn teal scope tag reading “Full scripts” has fallen just below the line. Give the tag a perforated edge that visibly matches the end of the paper band. The eye should catch what was left behind as it follows the instruction across the desk.
+
+Refined technical editorial illustration for a professional developer blog. Use clean geometric shapes, subtle ink grain, shallow paper shadows and precise, high-contrast lettering. Balance graphite, deep teal, amber and warm off-white across the frame. Keep the objects and all four short labels legible at thumbnail size, with generous breathing room around the edges. Use only the quoted text. Omit the article title, people, logos, brand names, poster headlines, purple gradient blobs and bokeh.
 ```
