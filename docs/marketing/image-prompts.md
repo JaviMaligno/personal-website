@@ -2452,3 +2452,19 @@ Across each desktop a miniature conveyor carries a chunky code tile bearing a fo
 
 Strong geometric silhouettes, generous separation, balanced saturated teal, warm amber, graphite and off-white, high contrast at thumbnail size. Keep all objects within frame. Only the specified lettering. No people, faces, logos, brands, model names, article title, poster captions, purple gradients, blobs or bokeh.
 ```
+
+## The Frontier Is Pulling Away. Your Task May Not Need It.
+
+- Article: `src/content/blog/en/the-frontier-is-pulling-away.md`
+- Image: `public/blog/the-frontier-is-pulling-away.png`
+- Generated: 2026-12-28 (Codex `image_gen`, 1020x510)
+
+```text
+Create a 1020×510 wide 2:1 blog hero. Refined technical editorial illustration for an AI developer magazine. One continuous architectural scene at night, seen obliquely from slightly above. Three unmistakable levels rising from lower left to upper right. Keep all key objects comfortably inside the frame.
+
+Foreground left, an open graphite laptop on a real desk, keyboard and trackpad visible. Its screen faces us. Show a small active teal neural network of connected nodes, a bright cursor, the words “local model” and a clearly crossed-out Wi-Fi icon beside “offline”. Just behind the desk, two short steps rise to a nearby middle landing. On it sits a translucent teal model cartridge containing the same network, with a large white download arrow entering a tray on its face. Engrave “open weights” on the landing.
+
+Then the distance opens dramatically. A much longer flight of graphite steps climbs across a dark gulf toward a vast illuminated data centre high on the right. Show cutaway walls revealing ranks of amber-lit server cabinets and rooftop cooling fans. The entire upper platform is visibly sliding away uphill along rails, leaving a widening break in the staircase and long tapering amber motion trails streaming back from its edges. Make the unequal gaps obvious at thumbnail size.
+
+Crisp bitmap illustration with precise ink edges, subtle print grain, deep cast shadows and luminous pools of light. Dark but richly coloured, high contrast, balanced teal, amber, graphite and off-white. Restrained negative space. Only the three quoted labels in clear lowercase lettering. No title, numbers, other text, logos, brand names, people, poster layout, purple gradient blobs or bokeh.
+```
