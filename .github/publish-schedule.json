@@ -53,6 +53,12 @@
       "date": "2027-01-02"
     },
     {
+      "slug": "the-frontier-is-pulling-away",
+      "branch": "blog/frontier-gaps",
+      "article": "src/content/blog/en/the-frontier-is-pulling-away.md",
+      "date": "2027-01-03"
+    },
+    {
       "slug": "sometimes-the-small-model-is-cheaper",
       "branch": "blog/sometimes-the-small-model-is-cheaper",
       "article": "src/content/blog/en/sometimes-the-small-model-is-cheaper.md",
