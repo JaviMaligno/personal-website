@@ -2478,3 +2478,16 @@ Create a 1020×510 blog hero, wide 2:1. Show the moment an agent turns one edito
 
 Refined technical editorial illustration for a professional developer blog. Use clean geometric shapes, subtle ink grain, shallow paper shadows and precise, high-contrast lettering. Balance graphite, deep teal, amber and warm off-white across the frame. Keep the objects and all four short labels legible at thumbnail size, with generous breathing room around the edges. Use only the quoted text. Omit the article title, people, logos, brand names, poster headlines, purple gradient blobs and bokeh.
 ```
+
+## LLMs Can Abstract. Choosing the Level Is the Hard Part (choosing-the-level-of-abstraction) — 2026-12-29
+- Article: `src/content/blog/en/choosing-the-level-of-abstraction.md`
+- Image: `public/blog/choosing-the-level-of-abstraction.png`
+- Generated: 2026-12-29, Codex built-in image_gen, 1020x510. Pending review by Javier.
+
+```text
+Create a 1020×510 blog hero, wide 2:1, crisp high-contrast bitmap editorial illustration. One continuous precision workshop desk seen from nearly overhead, with three physical circular sizing jigs arranged left to right on a dark graphite gridded cutting mat. Keep all key objects in the middle 75% of the height. Give each jig breathing room. The same off-white dashed target circle is marked at each station, identical diameter in all three. Only the metal ring size changes.
+
+Left: a small steel ring tightly encloses three snug ivory square blocks marked 1, 2, 3 in bold dark type, one numeral per block. An amber block marked 4 waits just outside the ring but inside the larger dashed circle. Center: a beautifully machined teal ring fits the target exactly, with the off-white dashes painted directly along its top rim. Right: an oversized brass ring surrounds the dashed circle with ample space to spare. An amber block marked x² is slipping through a gap in its rim, inside the brass boundary yet beyond the dashed line. Make the ² a clear raised superscript. Beside the jigs, a small angled piece of cream drafting paper shows the same dashed circle in dark ink with fine center lines. A pencil and calipers at the margins.
+
+Refined technical magazine art, precise contours, subtle print grain, beveled edges and directional shadows, balanced teal, amber, graphite and off-white. Dark but colorful. The only lettering anywhere is 1, 2, 3, 4 and x², each once, large, upright and legible. No headline, captions, logos, brands, people, panel borders, purple gradient blobs or bokeh.
+```
