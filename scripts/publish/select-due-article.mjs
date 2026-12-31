@@ -9,6 +9,7 @@ import { appendFileSync, existsSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/
+const EN_ARTICLE = /^src\/content\/blog\/en\/[^/]+\.md$/
 
 /**
  * Valida una entrada del manifiesto. Devuelve un array de errores (vacio = ok).
@@ -33,7 +34,15 @@ export function validateEntry(entry, index) {
       errors.push(`${where}: "blockIfMatches" no es una regexp valida: ${e.message}`)
     }
   }
+  if (entry?.requires !== undefined && !EN_ARTICLE.test(entry.requires)) {
+    errors.push(`${where}: "requires" debe ser la ruta de un articulo EN, no "${entry.requires}"`)
+  }
   return errors
+}
+
+/** Articulo del que depende la entrada y que aun no esta en main; null si no espera a nada. */
+function missingRequirement(entry, isPublished) {
+  return entry.requires && !isPublished({ article: entry.requires }) ? entry.requires : null
 }
 
 export function validateManifest(manifest) {
@@ -68,13 +77,15 @@ export function selectDueArticle({ entries, today, alreadyPublishedToday, isPubl
     return { action: 'none', reason: 'main ya lleva una publicacion de hoy' }
   }
 
-  const due = entries
-    .filter((e) => e.date <= today)
-    .filter((e) => !isPublished(e))
+  const pending = entries.filter((e) => e.date <= today).filter((e) => !isPublished(e))
+  const waiting = pending.filter((e) => missingRequirement(e, isPublished))
+  const due = pending
+    .filter((e) => !waiting.includes(e))
     .sort((a, b) => a.date.localeCompare(b.date) || a.slug.localeCompare(b.slug))
 
   if (due.length === 0) {
-    return { action: 'none', reason: `nada vencido y sin publicar a fecha ${today}` }
+    const waits = waiting.map((e) => `; ${e.slug} espera a ${e.requires}`).join('')
+    return { action: 'none', reason: `nada vencido y sin publicar a fecha ${today}${waits}` }
   }
   // El mas antiguo primero: si se acumulo retraso, se drena en orden.
   return { action: 'publish', entry: due[0], backlog: due.length - 1 }
@@ -118,9 +129,14 @@ function main() {
       console.error(`::error::slug "${forcedSlug}" no esta en ${manifestPath}`)
       process.exit(2)
     }
-    result = isPublished(entry)
-      ? { action: 'none', reason: `${entry.article} ya esta en main` }
-      : { action: 'publish', entry, backlog: 0, forced: true }
+    const missing = missingRequirement(entry, isPublished)
+    if (isPublished(entry)) {
+      result = { action: 'none', reason: `${entry.article} ya esta en main` }
+    } else if (missing) {
+      result = { action: 'none', reason: `${entry.slug} espera a ${missing}` }
+    } else {
+      result = { action: 'publish', entry, backlog: 0, forced: true }
+    }
   } else {
     result = selectDueArticle({
       entries: manifest.articles,
