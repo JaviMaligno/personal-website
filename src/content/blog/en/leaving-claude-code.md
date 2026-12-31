@@ -13,7 +13,7 @@ linkedinSummary: |
 
   I ran the official importer in OpenAI's Codex on a copy of my own setup. Three minutes later my instructions, my skills and my hooks were on the other side.
 
-  Then I compared the two sides. A rule that stopped the agent from reading a file with passwords was gone. An assistant that could only read files had lost that limit. The notes from my biggest project weren't on the list.
+  Then I compared the two sides. A rule that stopped the agent from reading a file with passwords was gone. An assistant limited to reading files had lost its list of allowed tools. The notes from my biggest project weren't on the list.
 
   An importer copies what you wrote. It doesn't check that the new tool behaves the same way.
 
@@ -37,7 +37,7 @@ The researchers found that the module could also count key presses and mouse eve
 
 Anthropic says the check never ran on Team or Enterprise plans. I have no way of checking that, and by its own account a personal plan on a work computer could have been included. So it doesn't settle the matter for me. Any company has to be able to trust what a supplier installs on its machines. This one installed something, didn't say so, and explained it after being caught.
 
-**Removing that module didn't remove every check.** The app also loads a script from Sift, an outside fraud detection company, through an address that looks like Anthropic's own. David Bellamy, a researcher, found [the title of a private chat about a health question](https://github.com/DavidBellamy/claude-sift-beacon-evidence) among the data it had sent. I looked at the files the app had left on my Mac and found four of those reports, from 11 and 14 December. Each carried 78 fields: my account identifier, the title and address of the page, and details of my screen, processor, graphics and audio that help recognise the computer. The four titles were generic, not from my chats, but those files only keep part of what was sent. Anthropic does [list Sift as a supplier](https://trust.anthropic.com/subprocessors) for detecting fraud and abuse. I haven't found where it explains what data it sends them.
+**Removing that module didn't remove every check.** The app also loads a script from Sift, an outside fraud detection company, through an address that looks like Anthropic's own. David Bellamy, a researcher, found [the title of a private chat about a health question](https://github.com/DavidBellamy/claude-sift-beacon-evidence) among the data it had sent. I looked at the files the app had left on my Mac and found four of those reports, from 11 and 14 December. Each carried 78 fields: my account identifier, the title and address of the page, and details of my screen, processor, graphics and audio that help recognise the computer. The four titles were generic, not from my chats. I can't tell from those files whether others were sent. Anthropic does [list Sift as a supplier](https://trust.anthropic.com/subprocessors) for detecting fraud and abuse. I haven't found where it explains what data it sends them.
 
 There is a second accusation, and it is weaker. Three researchers have pointed out overlaps between their unpublished work and things Anthropic did later. [One of them says he cannot prove a connection](https://traictory.com/news/2026-12-30-anthropic-research-copying-accusations), and Anthropic denies the other two cases. OpenAI faced a similar complaint in September. I wouldn't change provider over that alone.
 
@@ -92,7 +92,7 @@ I tested the Codex one, version 0.180.0. First I let it look at my real setup wi
 
 Copying all that by hand would have taken me an afternoon. The problems are in what doesn't show at first sight:
 
-- **It drops limits.** One of my subagents checks scripts and could only read files. It arrived in Codex with the same instructions and without that restriction. The rule about the password file disappeared. Nothing in the files it created says that anything is missing. [OpenAI's page](https://learn.chatgpt.com/docs/import) does tell you to review permissions, so read it first.
+- **It drops limits.** One of my subagents checks scripts and had a list of tools that only let it read files. It arrived in Codex with the same instructions and without that list. The rule about the password file disappeared. Nothing in the files it created says that anything is missing. [OpenAI's page](https://learn.chatgpt.com/docs/import) does tell you to review permissions, so read it first.
 - **It swaps the word "Claude" for "Codex", even where it shouldn't.** One of my skills runs a script stored in its own folder. The importer rewrote the path to `~/.Codex/skills/…` and put the skill somewhere else, so the path leads nowhere.
 - **It misses notes.** It only found those of projects with some conversation still on disk. The project with the most notes, 320 files, does have conversations and wasn't on the list either. I don't know why.
 
@@ -100,7 +100,7 @@ From Google I tried the plugin importer, and it brought over 13 of 15. It marked
 
 ## What has to be moved by hand
 
-**Neither of those importers takes what a team keeps in Claude's cloud.** Gemini can [import Claude chats](https://support.google.com/gemini/answer/16868299), but only between personal accounts and not in Europe. For the rest there are equivalents, not copies:
+**Neither of those importers takes what a team keeps in Claude's cloud.** Gemini can [import Claude chats](https://support.google.com/gemini/answer/16868299), but only between personal accounts and not in the European Economic Area, Switzerland or the UK. For the rest there are equivalents, not copies:
 
 | In Claude | In ChatGPT / Codex | In Google |
 |---|---|---|
@@ -125,8 +125,8 @@ If you're going to keep two tools, [RuleSync](https://github.com/dyoshikawa/rule
 
 That needs a structure and a plan before you need them:
 
-- **What I know lives in my files.** Instructions, skills and notes, as text, in a repository. I had half of it done without having planned it: the skills and instructions moved because they were text. What got lost was what I had left inside the tool.
-- **Limits are written down and tested in each tool.** They are the first thing to get lost, and nobody tells you.
+- **What I know lives in my files.** Instructions, skills and notes, as text, in a repository. I had half of it done without having planned it: the skills and instructions moved because they were text. What gave me trouble was what only one tool understands: its permissions, its commands and its notes.
+- **Limits are written down and tested in each tool.** In my test some disappeared, and nothing in the imported files said so.
 - **Two providers in use at the same time.** Not one in use and another in a drawer: both with real work every week. That way you know what each one does well, and if one fails you, changing is a matter of using the other one more.
 
 Claude Code is still the one I like best. That's a good reason to keep using it, and a bad one to depend on it.

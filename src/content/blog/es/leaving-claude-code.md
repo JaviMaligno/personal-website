@@ -22,7 +22,7 @@ Los investigadores vieron que el módulo también podía contar pulsaciones de t
 
 Anthropic dice que la comprobación nunca se ejecutó en los planes Team ni Enterprise. No tengo forma de verificarlo, y según ella misma un plan personal en un ordenador del trabajo sí podía entrar. Así que para mí no zanja el asunto. Cualquier empresa tiene que poder fiarse de lo que un proveedor instala en sus máquinas. Este instaló algo, no lo dijo y lo explicó cuando lo pillaron.
 
-**Quitar ese módulo no quitó todas las comprobaciones.** La aplicación también carga un script de Sift, una empresa externa de detección de fraude, desde una dirección que parece de la propia Anthropic. Entre los datos enviados desde el ordenador de David Bellamy apareció [el título de un chat privado sobre una duda de salud](https://github.com/DavidBellamy/claude-sift-beacon-evidence). Miré los ficheros que la aplicación había dejado en mi Mac y encontré cuatro de esos envíos, del 11 y el 14 de diciembre. Cada uno llevaba 78 campos: el identificador de mi cuenta, el título y la dirección de la página, y datos de la pantalla, el procesador, los gráficos y el audio que ayudan a reconocer el ordenador. Los cuatro títulos eran genéricos, no de mis chats, pero esos ficheros solo conservan una parte de lo enviado. Anthropic sí [incluye a Sift en su lista de proveedores](https://trust.anthropic.com/subprocessors) para detectar fraude y abusos. No he encontrado dónde explica qué datos le envía.
+**Quitar ese módulo no quitó todas las comprobaciones.** La aplicación también carga un script de Sift, una empresa externa de detección de fraude, desde una dirección que parece de la propia Anthropic. Entre los datos enviados desde el ordenador de David Bellamy apareció [el título de un chat privado sobre una duda de salud](https://github.com/DavidBellamy/claude-sift-beacon-evidence). Miré los ficheros que la aplicación había dejado en mi Mac y encontré cuatro de esos envíos, del 11 y el 14 de diciembre. Cada uno llevaba 78 campos: el identificador de mi cuenta, el título y la dirección de la página, y datos de la pantalla, el procesador, los gráficos y el audio que ayudan a reconocer el ordenador. Los cuatro títulos eran genéricos, no de mis chats. Con esos ficheros no puedo saber si se enviaron otros. Anthropic sí [incluye a Sift en su lista de proveedores](https://trust.anthropic.com/subprocessors) para detectar fraude y abusos. No he encontrado dónde explica qué datos le envía.
 
 Hay una segunda acusación, más débil. Tres investigadores han señalado coincidencias entre su trabajo sin publicar y cosas que Anthropic hizo después. [Uno de ellos dice que no puede demostrar la relación](https://traictory.com/news/2026-12-30-anthropic-research-copying-accusations), y Anthropic niega los otros dos casos. OpenAI recibió una queja parecida en septiembre. Yo no cambiaría de proveedor solo por eso.
 
@@ -77,7 +77,7 @@ Probé el de Codex, versión 0.180.0. Primero le dejé mirar mi configuración r
 
 Copiar todo eso a mano me habría llevado una tarde. Los problemas están en lo que no se ve a primera vista:
 
-- **Pierde límites.** Uno de mis subagentes comprueba guiones y solo podía leer ficheros. A Codex llegó con las mismas instrucciones y sin esa restricción. La regla del fichero de contraseñas desapareció. Nada en los ficheros que creó dice que falte algo. [La página de OpenAI](https://learn.chatgpt.com/docs/import) sí avisa de que revises los permisos, así que léela antes.
+- **Pierde límites.** Uno de mis subagentes comprueba guiones y tenía una lista de herramientas que solo le dejaba leer ficheros. A Codex llegó con las mismas instrucciones y sin esa lista. La regla del fichero de contraseñas desapareció. Nada en los ficheros que creó dice que falte algo. [La página de OpenAI](https://learn.chatgpt.com/docs/import) sí avisa de que revises los permisos, así que léela antes.
 - **Cambia la palabra «Claude» por «Codex», también donde no debe.** Uno de mis skills ejecuta un script guardado en su propia carpeta. El importador reescribió la ruta como `~/.Codex/skills/…` y puso el skill en otro sitio, así que la ruta no lleva a ninguna parte.
 - **Se deja notas.** Solo encontró las de proyectos que conservan alguna conversación en el disco. El proyecto con más notas, 320 ficheros, sí tiene conversaciones y tampoco aparecía. No sé por qué.
 
@@ -85,7 +85,7 @@ De Google probé el importador de plugins, que trajo 13 de 15. Dio por instalado
 
 ## Lo que hay que mudar a mano
 
-**Ninguno de esos dos importadores se lleva lo que un equipo tiene en la nube de Claude.** Gemini puede [importar chats de Claude](https://support.google.com/gemini/answer/16868299), pero solo entre cuentas personales y no en Europa. Para lo demás hay equivalentes, no copias:
+**Ninguno de esos dos importadores se lleva lo que un equipo tiene en la nube de Claude.** Gemini puede [importar chats de Claude](https://support.google.com/gemini/answer/16868299), pero solo entre cuentas personales y no en el Espacio Económico Europeo, Suiza ni el Reino Unido. Para lo demás hay equivalentes, no copias:
 
 | En Claude | En ChatGPT / Codex | En Google |
 |---|---|---|
@@ -110,8 +110,8 @@ Si vas a convivir con dos herramientas, [RuleSync](https://github.com/dyoshikawa
 
 Eso pide una estructura y un plan antes de necesitarlos:
 
-- **Lo que sé vive en mis ficheros.** Instrucciones, skills y notas, en texto y en un repositorio. La mitad la tenía hecha sin haberlo planeado: los skills y las instrucciones se mudaron porque eran texto. Lo que se perdió fue lo que había dejado dentro de la herramienta.
-- **Los límites están escritos y se prueban en cada herramienta.** Son lo primero que se pierde, y nadie te avisa.
+- **Lo que sé vive en mis ficheros.** Instrucciones, skills y notas, en texto y en un repositorio. La mitad la tenía hecha sin haberlo planeado: los skills y las instrucciones se mudaron porque eran texto. Lo que me dio problemas fue lo que solo entiende una herramienta: sus permisos, sus comandos y sus notas.
+- **Los límites están escritos y se prueban en cada herramienta.** En mi prueba desaparecieron algunos, y nada en los ficheros importados lo decía.
 - **Dos proveedores en uso a la vez.** No uno en uso y otro en un cajón: los dos con trabajo real cada semana. Así sabes qué hace bien cada uno y, si uno te falla, cambiar es usar más el otro.
 
 Claude Code sigue siendo la que más me gusta. Es una buena razón para seguir usándola, y una mala para depender de ella.
