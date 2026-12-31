@@ -1,7 +1,7 @@
 ---
 title: "Leaving Claude Code: What Moves and What Gets Lost"
 description: "What would you lose if you left Claude for ChatGPT or Gemini? I ran Codex's official importer on a copy of my own setup to see what it carries over. The files moved. Some of the limits I had set did not."
-pubDate: 2027-01-19
+pubDate: 2027-01-04
 tags: ["AI", "Anthropic", "OpenAI", "Gemini", "Agents"]
 lang: en
 translationKey: leaving-claude-code
