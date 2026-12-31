@@ -10,7 +10,7 @@ linkedinImage: "/blog/choosing-the-level-of-abstraction-fig-2.png"
 linkedinSummary: |
   Can LLMs think abstractly? I think that question hides a more useful one: who decides how abstract the work should be?
 
-  I had agents turning my PhD paper into machine-checked mathematics. One of them proved a result for operations with up to three inputs and told me it was a reasonable place to stop. The general case, it said, was another big block of work.
+  I had agents turning my PhD paper into machine-checked mathematics. One of them proved a result for operations with up to three inputs, case by case. The paper states it for any number.
 
   I asked for the general case. It was merged in under two hours, at about the same size as the small cases. And the small cases then came out of it for free, without an assumption they had needed before.
 
@@ -18,7 +18,7 @@ linkedinSummary: |
 
   The level comes from what the thing is for, and that is usually written nowhere the model can see. When there is a reference to compare against, a second model catches the mismatch very well. When there isn't, you are the reference.
 
-  Before you accept "this covers it" from an agent, ask two things. Which cases did you leave out? And what does this accept that it should reject?
+  So when a model gives you an abstraction, test it from both sides. Which case should fit and doesn't? And what does it accept that it should reject?
 linkedinLinks:
   - label: "Tero Heinonen's post"
     url: "https://www.linkedin.com/posts/teroheinonen_abstract-thinking-remains-elusive-for-llms-activity-7542828042403041280-7giW"
