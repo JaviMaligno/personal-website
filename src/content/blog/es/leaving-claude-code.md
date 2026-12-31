@@ -56,7 +56,7 @@ Hay dos cosas que pesan más que las notas. **La primera es el precio.** Con el 
 
 ## Probé el importador con mi configuración
 
-**OpenAI y Google tienen ya un importador oficial para quien viene de Claude Code.** En Codex se escribe `/import`, o se abre Settings → Import en la aplicación de escritorio de ChatGPT. En Antigravity es `/migrate-agent-settings`, más `agy plugin import claude` para los plugins.
+**OpenAI y Google tienen ya un importador oficial para quien viene de Claude Code.** En Codex se escribe `/import`, o se abre Settings → Import en la aplicación de escritorio de ChatGPT. En Antigravity es `/migrate-agent-settings` en la aplicación de escritorio, más `agy plugin import claude` en la terminal para los plugins.
 
 Probé el de Codex, versión 0.180.0. Primero le dejé mirar mi configuración real sin cambiar nada. Después lancé la importación sobre una copia sin credenciales, y comparé los dos lados fichero a fichero. Añadí dos comandos y una regla que prohíbe leer un fichero de contraseñas, porque no tenía ninguno propio con el que probar.
 
@@ -81,7 +81,7 @@ Copiar todo eso a mano me habría llevado una tarde. Los problemas están en lo 
 - **Cambia la palabra «Claude» por «Codex», también donde no debe.** Uno de mis skills ejecuta un script guardado en su propia carpeta. El importador reescribió la ruta como `~/.Codex/skills/…` y puso el skill en otro sitio, así que la ruta no lleva a ninguna parte.
 - **Se deja notas.** Solo encontró las de proyectos que conservan alguna conversación en el disco. El proyecto con más notas, 320 ficheros, sí tiene conversaciones y tampoco aparecía. No sé por qué.
 
-De Google probé el importador de plugins, que trajo 13 de 15. Dio por instalado un subagente que el propio comprobador de Google rechaza después, porque pide un modelo de Claude. No he ejecutado `/migrate-agent-settings`. [Su documentación](https://antigravity.google/docs/migration/claude-code/) dice con claridad lo que deja fuera: los hooks y permisos de tus ajustes, las notas automáticas de Claude y el `CLAUDE.md` de cada proyecto, que hay que renombrar a `AGENTS.md`. Sí dice que traduce las herramientas que puede usar cada subagente, que es donde me falló Codex.
+De Google probé el importador de plugins, que trajo 13 de 15. Dio por instalado un subagente que el propio comprobador de Google rechaza después, porque pide un modelo de Claude. No pude probar `/migrate-agent-settings`: está documentado para la aplicación de escritorio, y la versión de terminal que usé, la 1.6.7, no lo reconoce. Cuando se lo pedí allí de todos modos, el agente migró la carpeta del proyecto por su cuenta: las instrucciones, dos skills y los dos comandos, incluido el que Codex había dejado fuera. [La documentación del comando oficial](https://antigravity.google/docs/migration/claude-code/) dice con claridad lo que deja fuera: los hooks y permisos de tus ajustes, las notas automáticas de Claude y el `CLAUDE.md` de cada proyecto, que hay que renombrar a `AGENTS.md`. Sí dice que traduce las herramientas que puede usar cada subagente, que es donde me falló Codex.
 
 ## Lo que hay que mudar a mano
 
