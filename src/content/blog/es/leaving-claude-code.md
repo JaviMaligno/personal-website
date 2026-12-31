@@ -28,13 +28,13 @@ Hay una segunda acusación, más débil. Tres investigadores han señalado coinc
 
 **Hace un año habría dicho que cambiar de proveedor era aceptar un modelo claramente peor. Hoy no lo diría.** Estas son las notas del [índice de Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1), que resume muchas pruebas en un número, cada modelo con el nivel de esfuerzo indicado, y [lo que cuesta cada tarea del índice](https://artificialanalysis.ai/embed/llm-performance-leaderboard):
 
-| Modelo | Empresa | Nota | Coste por tarea |
-|---|---|---|---|
-| Claude Opus 5.6 (max) | Anthropic | [65](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6) | 11,54 \$ |
-| Claude Opus 5.6 (xhigh) | Anthropic | 62 | 3,48 \$ |
-| GPT-6.3 Astra (max) | OpenAI | 61 | 9,33 \$ |
-| Gemini 4 Neon (xhigh) | Google | 59 | 10,79 \$ |
-| Gemini 4 Carbon (high) | Google | 55 | – |
+| Modelo | Nota | Coste por tarea |
+|---|---|---|
+| Claude Opus 5.6 (max) | [65](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6) | 11,54 \$ |
+| Claude Opus 5.6 (xhigh) | 62 | 3,48 \$ |
+| OpenAI GPT-6.3 Astra (max) | 61 | 9,33 \$ |
+| Google Gemini 4 Neon (xhigh) | 59 | 10,79 \$ |
+| Google Gemini 4 Carbon (high) | 55 | – |
 
 Opus va por delante, así que dejarlo tiene un coste. Al máximo es también el más caro de los que tienen coste publicado, pero un nivel por debajo sigue sacando algo más de nota que los demás por alrededor de un tercio de lo que cuestan.
 
