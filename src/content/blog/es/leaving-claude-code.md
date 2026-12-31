@@ -1,0 +1,110 @@
+---
+title: "Dejar Claude Code: qué se muda y qué se pierde"
+description: "¿Qué perderías si dejaras Claude por ChatGPT o Gemini? Probé el importador oficial de Codex con una copia de mi propia configuración para ver qué se lleva. Los ficheros se mudaron. Algunos de los límites que había puesto, no."
+pubDate: 2027-01-16
+tags: ["IA", "Anthropic", "OpenAI", "Gemini", "Agentes"]
+lang: es
+translationKey: leaving-claude-code
+heroImage: "/blog/leaving-claude-code.png"
+---
+
+¿Qué perdería si dejara Claude por ChatGPT o Gemini? No sería una mudanza pequeña: Claude Code ha sido mi herramienta favorita durante mucho tiempo, y buena parte de mi forma de trabajar vive dentro.
+
+Hace unas semanas escribí sobre [un modelo de Claude que se negó a hacer mi trabajo](/es/blog/what-good-is-a-model-you-cant-use), y acabé recomendando no atar una línea de trabajo a un solo proveedor. Esta era una forma de descubrir cuánto me había atado yo.
+
+## Por qué ahora
+
+**El motivo para irse es la confianza.** En diciembre, unos investigadores descubrieron que la aplicación de escritorio de Claude llevaba [un módulo cifrado que Anthropic podía activar desde sus servidores](https://github.com/LiteLoaderCC/claude-risk-control-report) para inspeccionar el ordenador en el que estaba. No he encontrado ningún aviso previo a los usuarios.
+
+[Anthropic reconoce la prueba](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude). Dice que buscaba fraude, que duró del 15 al 27 de diciembre en menos del 10 % de las cuentas personales, y que recogió identificadores del dispositivo, datos del hardware, ajustes de seguridad y de red, y si había ciertas herramientas instaladas. Dice que no leyó chats, documentos ni nada que se escribiera, que al actualizar la aplicación el código desaparece y que está borrando los datos, salvo los que la ley le obligue a guardar. También reconoce que sus aplicaciones de móvil llevaban código de una prueba parecida, y que el código «era más amplio de lo que la prueba necesitaba, y podría haber permitido acceder a datos que no recogimos».
+
+Los investigadores vieron que el módulo también podía contar pulsaciones de teclado y movimientos del ratón durante cinco segundos, aunque no qué teclas, y listar los puertos abiertos. [The Next Web señaló](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) que ese recuento no aparece en la lista de Anthropic. Lo que el código podía pedir está documentado. Lo que envió desde cada ordenador no, porque el informe iba cifrado.
+
+Anthropic dice que la comprobación nunca se ejecutó en los planes de empresa. No tengo forma de verificarlo, y según ella misma un plan personal en un ordenador del trabajo sí podía entrar. Así que para mí no zanja el asunto. Cualquier empresa tiene que poder fiarse de lo que un proveedor instala en sus máquinas. Este instaló algo, no lo dijo y lo explicó cuando lo pillaron.
+
+Hay una segunda acusación, más débil. Tres investigadores han señalado coincidencias entre su trabajo sin publicar y cosas que Anthropic hizo después. [Uno de ellos dice que no puede demostrar la relación](https://traictory.com/news/2026-12-30-anthropic-research-copying-accusations), y Anthropic niega los otros dos casos. OpenAI recibió una queja parecida en septiembre. Yo no cambiaría de proveedor solo por eso.
+
+## Los modelos ya permiten irse
+
+**Hace un año habría dicho que cambiar de proveedor era aceptar un modelo claramente peor. Hoy no lo diría.** Estas son las notas del [índice de Artificial Analysis](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1), que resume muchas pruebas en un número, cada modelo con el nivel de esfuerzo indicado, y [lo que cuesta cada tarea del índice](https://artificialanalysis.ai/embed/llm-performance-leaderboard):
+
+| Modelo | Empresa | Nota | Coste por tarea |
+|---|---|---|---|
+| Claude Opus 5.6 (max) | Anthropic | [65](https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6) | 11,54 \$ |
+| Claude Opus 5.6 (xhigh) | Anthropic | 62 | 3,48 \$ |
+| GPT-6.3 Astra (max) | OpenAI | 61 | 9,33 \$ |
+| Gemini 4 Neon (xhigh) | Google | 59 | 10,79 \$ |
+| Gemini 4 Carbon (high) | Google | 55 | – |
+
+Opus va por delante, así que dejarlo tiene un coste. Al máximo es también el más caro de los que tienen coste publicado, pero un nivel por debajo sigue sacando algo más de nota que los demás por alrededor de un tercio de lo que cuestan.
+
+Pero unos puntos en un índice no te dicen cómo es trabajar con un modelo. Cuando Cognition pasó sesiones reales de su agente de programación del Opus anterior a Neon, [el código se aceptó en la misma proporción y hubo menos quejas de que el agente se hubiera extralimitado](/es/blog/same-score-different-coworker). En mi trabajo ya uso Astra cada vez más. Y cuando di [diecinueve tareas mías a siete modelos](/es/blog/the-task-not-the-model), qué tarea era explicó al menos diez veces más de la diferencia en correcciones que qué modelo la hacía. Ninguno de los modelos de esta tabla estaba en esa prueba, así que me tocará repetirla.
+
+## La herramienta que rodea al modelo
+
+**Lo que voy a echar de menos es Claude Code, más que Claude.** El programa que rodea al modelo, el harness, decide qué ve el agente, qué puede tocar y qué hace cuando se atasca. Importa mucho: en [un estudio](https://arxiv.org/abs/2608.26218) con el mismo modelo y las mismas 169 tareas, con poco espacio para el contexto, cambiar solo el harness subió las resueltas de 43 a 72.
+
+Alternativas hay muchas. OpenAI tiene Codex, que ya uso a diario. Google tiene Antigravity. Entre las abiertas están [OpenCode](https://github.com/anomalyco/opencode), [OpenHands](https://github.com/OpenHands/OpenHands), [Goose](https://github.com/aaif-goose/goose) y [Cline](https://github.com/cline/cline).
+
+Por la vía abierta, yo elegiría tarea a tarea. Los mejores modelos abiertos siguen por detrás de los mejores cerrados en conjunto. En mis diecinueve tareas, sin embargo, tres de los cuatro abiertos quedaron en la misma franja que Opus 5, y solo DeepSeek quedó claramente por detrás. Todos corrían dentro de Claude Code, así que eso dice algo de los modelos y nada de los harness abiertos, que no he medido. Para trabajo acotado y fácil de comprobar, los consideraría ya.
+
+## Probé el importador con mi configuración
+
+**OpenAI y Google tienen ya un importador oficial para quien viene de Claude Code.** En Codex se escribe `/import`, o se abre Settings → Import en la aplicación de escritorio de ChatGPT. En Antigravity es `/migrate-agent-settings`, más `agy plugin import claude` para los plugins.
+
+Probé el de Codex, versión 0.180.0. Primero le dejé mirar mi configuración real sin cambiar nada. Después lancé la importación sobre una copia sin credenciales, y comparé los dos lados fichero a fichero. Añadí dos comandos y una regla que prohíbe leer un fichero de contraseñas, porque no tenía ninguno propio con el que probar.
+
+| Lo que tenía | Qué pasó |
+|---|---|
+| Instrucciones (`CLAUDE.md`) | Copiadas a `AGENTS.md`, con algunos cambios en el texto |
+| 18 skills propios | Copiados todos, con algunos cambios en el texto |
+| Hooks, los scripts que se ejecutan antes o después de una acción | Copiados. Codex pide revisarlos antes de que se ejecuten |
+| Servidor MCP, la conexión con otra herramienta | Copiado, incluidas las variables donde va su contraseña |
+| 2 subagentes | Copiados, pero sin la lista de herramientas que puede usar cada uno |
+| Comandos | El sencillo se convirtió en skill. El que recibe un argumento se quedó fuera |
+| Regla que prohíbe leer un fichero de contraseñas | No se copió |
+| Notas que Claude guarda de cada proyecto | Encontró las de 11 de 29 proyectos |
+| Conversaciones recientes | Encontró 41 |
+
+*En las dos últimas filas, y en los plugins, solo comprobé lo que encontraba, no cómo llegaba. Lancé la importación desde la interfaz de programación de Codex, no escribiendo `/import`. Los ficheros estaban en menos de un minuto, pero no llegué a recibir el mensaje de que había terminado.*
+
+Copiar todo eso a mano me habría llevado una tarde. Los problemas están en lo que no se ve a primera vista:
+
+- **Pierde límites.** Uno de mis subagentes comprueba guiones y solo podía leer ficheros. A Codex llegó con las mismas instrucciones y sin esa restricción. La regla del fichero de contraseñas desapareció. Nada en los ficheros que creó dice que falte algo. [La página de OpenAI](https://learn.chatgpt.com/docs/import) sí avisa de que revises los permisos, así que léela antes.
+- **Cambia la palabra «Claude» por «Codex», también donde no debe.** Uno de mis skills ejecuta un script guardado en su propia carpeta. El importador reescribió la ruta como `~/.Codex/skills/…` y puso el skill en otro sitio, así que la ruta no lleva a ninguna parte.
+- **Se deja notas.** Solo encontró las de proyectos que conservan alguna conversación en el disco. El proyecto con más notas, 320 ficheros, sí tiene conversaciones y tampoco aparecía. No sé por qué.
+
+El de Google no lo he ejecutado. [Su documentación](https://antigravity.google/docs/migration/claude-code/) dice con claridad lo que deja fuera: los hooks y permisos de tus ajustes, las notas automáticas de Claude y el `CLAUDE.md` de cada proyecto, que hay que renombrar a `AGENTS.md`.
+
+## Lo que hay que mudar a mano
+
+**Ninguno de esos dos importadores se lleva lo que un equipo tiene en la nube de Claude.** Gemini puede [importar chats de Claude](https://support.google.com/gemini/answer/16868299), pero solo entre cuentas personales y no en Europa. Para lo demás hay equivalentes, no copias:
+
+| En Claude | En ChatGPT / Codex | En Google |
+|---|---|---|
+| Rutinas programadas | [Tareas programadas](https://learn.chatgpt.com/docs/automations), o un [dot](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), un asistente con su propio ordenador en la nube | Automatizaciones de Antigravity |
+| Artefactos | [Sites](https://help.openai.com/en/articles/20001339-creating-and-using-chatgpt-sites), partiendo del HTML | Gemini Canvas |
+| Proyectos | Proyectos de ChatGPT | Cuadernos de Gemini |
+| `claude -p`, para lanzarlo desde un script | `codex exec` | `agy -p` |
+
+Si tienes que hacerlo con un equipo, este es el orden que yo seguiría:
+
+1. **Haz la lista de lo que solo existe en Claude.** Notas, ajustes personales, rutinas, artefactos. Lo que está en el repositorio ya está a salvo.
+2. **Pasa el conocimiento al repositorio.** Un `AGENTS.md` y una carpeta de skills los puede leer más de una herramienta. Mis instrucciones globales ya son un solo fichero que Claude Code y Codex comparten con un enlace.
+3. **Lanza el importador y compara.** No te fíes de la lista que enseña al final.
+4. **Prueba primero las prohibiciones.** Pídele al agente lo que no debe hacer y mira si se para.
+5. **Apaga la herramienta vieja al final,** y cambia las contraseñas que tenía.
+
+Si vas a convivir con dos herramientas una temporada, [RuleSync](https://github.com/dyoshikawa/rulesync) genera la configuración de cada una desde una sola fuente. No lo he probado.
+
+## No cambiar una dependencia por otra
+
+**OpenAI y Google podrían hacer lo mismo mañana.** No he examinado sus aplicaciones como esos investigadores examinaron la de Claude. También recogen datos de uso, y sus condiciones también pueden cambiar. Lo que le pediría a una mudanza así es que la siguiente dure un día.
+
+Para eso, lo que sé tiene que vivir en mis ficheros, y cada herramienta tiene que ser algo que pueda cambiar. La mitad la tenía hecha sin haberlo planeado: los skills y las instrucciones se mudaron porque eran texto. Lo que se perdió fue lo que había dejado dentro de la herramienta.
+
+Claude Code sigue siendo la que más me gusta. Es una buena razón para echarla de menos, y una mala para depender de ella.
+
+---
+
+*He escrito esto con Claude, que es de Anthropic, la empresa a la que critico. Por eso Codex, el agente de OpenAI, investigó los hechos por separado y revisó el borrador en busca de favoritismo. Codex también es parte interesada: es una de las herramientas que ganan si dejas Claude.*
