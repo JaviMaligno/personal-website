@@ -81,6 +81,12 @@
       "article": "src/content/blog/en/choosing-the-level-of-abstraction.md",
       "date": "2027-01-16",
       "requires": "src/content/blog/en/ai-rechecks-settled-mathematics.md"
+    },
+    {
+      "slug": "leaving-claude-code",
+      "branch": "blog/leaving-claude-code",
+      "article": "src/content/blog/en/leaving-claude-code.md",
+      "date": "2027-01-19"
     }
   ]
 }
