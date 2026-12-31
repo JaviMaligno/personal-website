@@ -2490,4 +2490,16 @@ Create a 1020×510 blog hero, wide 2:1, crisp high-contrast bitmap editorial ill
 Left: a small steel ring tightly encloses three snug ivory square blocks marked 1, 2, 3 in bold dark type, one numeral per block. An amber block marked 4 waits just outside the ring but inside the larger dashed circle. Center: a beautifully machined teal ring fits the target exactly, with the off-white dashes painted directly along its top rim. Right: an oversized brass ring surrounds the dashed circle with ample space to spare. An amber block marked x² is slipping through a gap in its rim, inside the brass boundary yet beyond the dashed line. Make the ² a clear raised superscript. Beside the jigs, a small angled piece of cream drafting paper shows the same dashed circle in dark ink with fine center lines. A pencil and calipers at the margins.
 
 Refined technical magazine art, precise contours, subtle print grain, beveled edges and directional shadows, balanced teal, amber, graphite and off-white. Dark but colorful. The only lettering anywhere is 1, 2, 3, 4 and x², each once, large, upright and legible. No headline, captions, logos, brands, people, panel borders, purple gradient blobs or bokeh.
+## law-of-the-useless-galactic-constant
+
+- Article: `src/content/blog/en/law-of-the-useless-galactic-constant.md`
+- Image: `public/blog/law-of-the-useless-galactic-constant.png`
+- Generated: 2026-11-24 with Codex image_gen
+
+```text
+Create a 1020x510 landscape blog hero for “The Law of the Useless Galactic Constant”. Leave the title outside the artwork. Draw a single scientific recording instrument in a refined technical editorial style. A graphite housing holds three aligned recordings under glass. A physical ruler spans the calibrated area and stops at the brass lip of the housing. To its right, the drawing continues onto bare drafting paper. This edge is the limit of measurement.
+
+Across the upper strip, two rising runtime curves traverse the glass. The amber algorithm stays above the teal brute-force curve throughout the measured range. Beyond the brass lip, leave a wide double-slash axis break before a tiny extrapolated section where amber finally crosses below teal. In the middle, make a cutaway fluid vortex the visual focus. Engraved teal streamlines wind into a narrowing horizontal funnel. At the tip, just a few widely spaced air molecules give the eye a scale: the fine amber thread of the mathematical vortex slips through the gap between two molecules. Below, a small complex-plane plot shows the zeta zeros as irregularly spaced off-white points exactly on one straight vertical teal critical line. Pair it with a quiet inset proof readout bearing only “theorem verified”. The measured points stay exactly where they were.
+
+Use crisp bitmap illustration, precise etched linework, matte graphite, deep teal, warm amber and off-white paper. Restrained directional light picks out the brass edge. Give the vortex room to breathe and keep the smaller recordings legible at thumbnail size. No people, logos, brands, headline, decorative equations, text-heavy poster, purple gradient blobs or bokeh.
 ```
