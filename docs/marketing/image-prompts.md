@@ -2490,6 +2490,8 @@ Create a 1020×510 blog hero, wide 2:1, crisp high-contrast bitmap editorial ill
 Left: a small steel ring tightly encloses three snug ivory square blocks marked 1, 2, 3 in bold dark type, one numeral per block. An amber block marked 4 waits just outside the ring but inside the larger dashed circle. Center: a beautifully machined teal ring fits the target exactly, with the off-white dashes painted directly along its top rim. Right: an oversized brass ring surrounds the dashed circle with ample space to spare. An amber block marked x² is slipping through a gap in its rim, inside the brass boundary yet beyond the dashed line. Make the ² a clear raised superscript. Beside the jigs, a small angled piece of cream drafting paper shows the same dashed circle in dark ink with fine center lines. A pencil and calipers at the margins.
 
 Refined technical magazine art, precise contours, subtle print grain, beveled edges and directional shadows, balanced teal, amber, graphite and off-white. Dark but colorful. The only lettering anywhere is 1, 2, 3, 4 and x², each once, large, upright and legible. No headline, captions, logos, brands, people, panel borders, purple gradient blobs or bokeh.
+```
+
 ## law-of-the-useless-galactic-constant
 
 - Article: `src/content/blog/en/law-of-the-useless-galactic-constant.md`
