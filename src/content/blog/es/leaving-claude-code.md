@@ -20,7 +20,7 @@ Hace unas semanas escribí sobre [un modelo de Claude que se negó a hacer mi tr
 
 Los investigadores vieron que el módulo también podía contar pulsaciones de teclado y movimientos del ratón durante cinco segundos, aunque no qué teclas, y listar los puertos abiertos. [The Next Web señaló](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) que ese recuento no aparece en la lista de Anthropic. Lo que el código podía pedir está documentado. Lo que envió desde cada ordenador no, porque el informe iba cifrado.
 
-Anthropic dice que la comprobación nunca se ejecutó en los planes de empresa. No tengo forma de verificarlo, y según ella misma un plan personal en un ordenador del trabajo sí podía entrar. Así que para mí no zanja el asunto. Cualquier empresa tiene que poder fiarse de lo que un proveedor instala en sus máquinas. Este instaló algo, no lo dijo y lo explicó cuando lo pillaron.
+Anthropic dice que la comprobación nunca se ejecutó en los planes Team ni Enterprise. No tengo forma de verificarlo, y según ella misma un plan personal en un ordenador del trabajo sí podía entrar. Así que para mí no zanja el asunto. Cualquier empresa tiene que poder fiarse de lo que un proveedor instala en sus máquinas. Este instaló algo, no lo dijo y lo explicó cuando lo pillaron.
 
 **Quitar ese módulo no quitó todas las comprobaciones.** La aplicación también carga un script de Sift, una empresa externa de detección de fraude, desde una dirección que parece de la propia Anthropic. Entre los datos enviados desde el ordenador de David Bellamy apareció [el título de un chat privado sobre una duda de salud](https://github.com/DavidBellamy/claude-sift-beacon-evidence). Miré los ficheros que la aplicación había dejado en mi Mac y encontré cuatro de esos envíos, del 11 y el 14 de diciembre. Cada uno llevaba 78 campos: el identificador de mi cuenta, el título y la dirección de la página, y datos de la pantalla, el procesador, los gráficos y el audio que ayudan a reconocer el ordenador. Los cuatro títulos eran genéricos, no de mis chats, pero esos ficheros solo conservan una parte de lo enviado. Anthropic sí [incluye a Sift en su lista de proveedores](https://trust.anthropic.com/subprocessors) para detectar fraude y abusos. No he encontrado dónde explica qué datos le envía.
 
@@ -44,11 +44,15 @@ Pero unos puntos en un índice no te dicen cómo es trabajar con un modelo. Cuan
 
 ## La herramienta que rodea al modelo
 
-**Lo que voy a echar de menos es Claude Code, más que Claude.** El programa que rodea al modelo, el harness, decide qué ve el agente, qué puede tocar y qué hace cuando se atasca. Importa mucho: en [un estudio](https://arxiv.org/abs/2608.26218) con el mismo modelo y las mismas 169 tareas, con poco espacio para el contexto, cambiar solo el harness subió las resueltas de 43 a 72.
+**Lo que voy a echar de menos es Claude Code, más que Claude.** El programa que rodea al modelo, el harness, decide qué ve el agente, qué puede tocar y qué hace cuando se atasca. Para mí, el de Claude Code sigue siendo el más cómodo de usar, sobre todo para configurarlo y para manejar subagentes, los ayudantes a los que reparte partes de un trabajo.
+
+El harness también cambia los resultados. En [un estudio](https://arxiv.org/abs/2608.26218) con el mismo modelo y las mismas 169 tareas, con poco espacio para el contexto, cambiar solo el harness subió las resueltas de 43 a 72. Pero no hay un ganador para todo. [Harness-Bench](https://arxiv.org/abs/2605.27922) comparó siete harness con diez modelos, y ninguno fue el mejor con los diez. Claude Code quedó primero con uno y último con otro, Kimi-K3, donde ganó OpenCode, que es abierto. Cada combinación se probó una sola vez y no había modelos de Claude, así que no sacaría conclusiones de las diferencias pequeñas.
 
 Alternativas hay muchas. OpenAI tiene Codex, que ya uso a diario. Google tiene Antigravity. Entre las abiertas están [OpenCode](https://github.com/anomalyco/opencode), [OpenHands](https://github.com/OpenHands/OpenHands), [Goose](https://github.com/aaif-goose/goose) y [Cline](https://github.com/cline/cline).
 
 Por la vía abierta, yo elegiría tarea a tarea. Los mejores modelos abiertos siguen por detrás de los mejores cerrados en conjunto. En mis diecinueve tareas, sin embargo, tres de los cuatro abiertos quedaron en la misma franja que Opus 5, y solo DeepSeek quedó claramente por detrás. Todos corrían dentro de Claude Code, así que eso dice algo de los modelos y nada de los harness abiertos, que no he medido. Para trabajo acotado y fácil de comprobar, los consideraría ya.
+
+Hay dos cosas que pesan más que las notas. **La primera es el precio.** Con el uso que yo les doy, pagar los mejores modelos por token sale muchísimo más caro que una suscripción, y no todas las suscripciones sirven fuera de su propia herramienta. Anthropic [no permite que otras herramientas usen sus planes personales en tu nombre](https://code.claude.com/docs/en/legal-and-compliance). OpenAI [sí deja usar tu plan de ChatGPT](https://learn.chatgpt.com/docs/sign-in-with-chatgpt) en algunas, entre ellas OpenCode. **La segunda es qué te dejan usar.** En un sector muy regulado no todos los modelos son aceptables, por buena nota que saquen: importa quién lo hace, dónde se ejecuta y qué pasa con los datos.
 
 ## Probé el importador con mi configuración
 
@@ -65,10 +69,11 @@ Probé el de Codex, versión 0.180.0. Primero le dejé mirar mi configuración r
 | 2 subagentes | Copiados, pero sin la lista de herramientas que puede usar cada uno |
 | Comandos | El sencillo se convirtió en skill. El que recibe un argumento se quedó fuera |
 | Regla que prohíbe leer un fichero de contraseñas | No se copió |
+| Plugins, paquetes de skills y herramientas | Llegaron 13 de 15 |
 | Notas que Claude guarda de cada proyecto | Encontró las de 11 de 29 proyectos |
 | Conversaciones recientes | Encontró 41 |
 
-*En las dos últimas filas, y en los plugins, solo comprobé lo que encontraba, no cómo llegaba. Lancé la importación desde la interfaz de programación de Codex, no escribiendo `/import`. Los ficheros estaban en menos de un minuto, pero no llegué a recibir el mensaje de que había terminado.*
+*En las dos últimas filas, la cifra es lo que encontró en mi configuración real. Para ver cómo llegan, importé una copia de un proyecto: sus 103 notas llegaron idénticas, y tres conversaciones conservaron todos los mensajes, con las acciones del agente convertidas en texto. Lancé la importación desde la interfaz de programación de Codex, no escribiendo `/import`. Tardó tres minutos.*
 
 Copiar todo eso a mano me habría llevado una tarde. Los problemas están en lo que no se ve a primera vista:
 
@@ -76,7 +81,7 @@ Copiar todo eso a mano me habría llevado una tarde. Los problemas están en lo 
 - **Cambia la palabra «Claude» por «Codex», también donde no debe.** Uno de mis skills ejecuta un script guardado en su propia carpeta. El importador reescribió la ruta como `~/.Codex/skills/…` y puso el skill en otro sitio, así que la ruta no lleva a ninguna parte.
 - **Se deja notas.** Solo encontró las de proyectos que conservan alguna conversación en el disco. El proyecto con más notas, 320 ficheros, sí tiene conversaciones y tampoco aparecía. No sé por qué.
 
-El de Google no lo he ejecutado. [Su documentación](https://antigravity.google/docs/migration/claude-code/) dice con claridad lo que deja fuera: los hooks y permisos de tus ajustes, las notas automáticas de Claude y el `CLAUDE.md` de cada proyecto, que hay que renombrar a `AGENTS.md`.
+De Google probé el importador de plugins, que trajo 13 de 15. Dio por instalado un subagente que el propio comprobador de Google rechaza después, porque pide un modelo de Claude. No he ejecutado `/migrate-agent-settings`. [Su documentación](https://antigravity.google/docs/migration/claude-code/) dice con claridad lo que deja fuera: los hooks y permisos de tus ajustes, las notas automáticas de Claude y el `CLAUDE.md` de cada proyecto, que hay que renombrar a `AGENTS.md`. Sí dice que traduce las herramientas que puede usar cada subagente, que es donde me falló Codex.
 
 ## Lo que hay que mudar a mano
 
@@ -97,15 +102,19 @@ Si tienes que hacerlo con un equipo, este es el orden que yo seguiría:
 4. **Prueba primero las prohibiciones.** Pídele al agente lo que no debe hacer y mira si se para.
 5. **Apaga la herramienta vieja al final,** y cambia las contraseñas que tenía.
 
-Si vas a convivir con dos herramientas una temporada, [RuleSync](https://github.com/dyoshikawa/rulesync) genera la configuración de cada una desde una sola fuente. No lo he probado.
+Si vas a convivir con dos herramientas, [RuleSync](https://github.com/dyoshikawa/rulesync) genera la configuración de cada una desde una sola fuente. Lo probé con la misma copia, para Codex y Antigravity. Conservó en las dos la regla del fichero de contraseñas, y también el comando que recibe un argumento. Perdió igualmente la lista de herramientas de cada subagente, y no toca ni las notas ni las conversaciones.
 
 ## No cambiar una dependencia por otra
 
-**OpenAI y Google podrían hacer lo mismo mañana.** No he examinado sus aplicaciones como esos investigadores examinaron la de Claude. También recogen datos de uso, y sus condiciones también pueden cambiar. Lo que le pediría a una mudanza así es que la siguiente dure un día.
+**La clave no es acertar con el proveedor, sino poder cambiar sin que duela.** OpenAI y Google podrían hacer lo mismo mañana. No he examinado sus aplicaciones como esos investigadores examinaron la de Claude. También recogen datos de uso, y sus condiciones también pueden cambiar.
 
-Para eso, lo que sé tiene que vivir en mis ficheros, y cada herramienta tiene que ser algo que pueda cambiar. La mitad la tenía hecha sin haberlo planeado: los skills y las instrucciones se mudaron porque eran texto. Lo que se perdió fue lo que había dejado dentro de la herramienta.
+Eso pide una estructura y un plan antes de necesitarlos:
 
-Claude Code sigue siendo la que más me gusta. Es una buena razón para echarla de menos, y una mala para depender de ella.
+- **Lo que sé vive en mis ficheros.** Instrucciones, skills y notas, en texto y en un repositorio. La mitad la tenía hecha sin haberlo planeado: los skills y las instrucciones se mudaron porque eran texto. Lo que se perdió fue lo que había dejado dentro de la herramienta.
+- **Los límites están escritos y se prueban en cada herramienta.** Son lo primero que se pierde, y nadie te avisa.
+- **Dos proveedores en uso a la vez.** No uno en uso y otro en un cajón: los dos con trabajo real cada semana. Así sabes qué hace bien cada uno y, si uno te falla, cambiar es usar más el otro.
+
+Claude Code sigue siendo la que más me gusta. Es una buena razón para seguir usándola, y una mala para depender de ella.
 
 ---
 
