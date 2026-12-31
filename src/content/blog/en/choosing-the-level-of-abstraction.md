@@ -34,7 +34,7 @@ I recognise the slip. I have written about abstraction in code before: [agents g
 
 ## What abstraction hides
 
-Months ago, in one of the first conversations of the ontology, I was arguing with the model about whether reality is simple because mathematics looks simple. I told it that this apparent simplicity "is nothing more than a product of abstraction". In group theory, one symbol for the inverse packs a whole concept. In homology, one symbol holds an entire group. The complexity is still there. We compress it because our minds need concepts to work with.
+Months ago, in one of the first conversations of the ontology, I was arguing with the model about whether reality is simple because mathematics looks simple. I told it that this apparent simplicity "is nothing more than a product of abstraction". In [group theory](https://en.wikipedia.org/wiki/Group_theory), one symbol for the inverse packs a whole concept. In [homology](https://en.wikipedia.org/wiki/Homology_%28mathematics%29), one symbol holds an entire group. The complexity is still there. We compress it because our minds need concepts to work with.
 
 **So abstracting means choosing which differences to forget.** Forget too few and you have a list of cases. Forget too many and you have a word that no longer says anything. The right amount depends on what you want the concept for, and that is the part that turned out to be hard to delegate.
 
@@ -111,7 +111,7 @@ Programmers know this one: it's the type that accepts any function, or the inter
 
 In the formalization, there was a text to compare against. In the ontology there isn't one, and there the model misses in both directions.
 
-Early on, I was discussing what it would mean for an agent to choose this universe and not another. I used "a universe with autonomous agents" as an illustration. The model built its answer on that property and gave it a probability of 0.4. I had to tell it that "this was just an example". My question was one level up: what is the smallest set of properties that singles out one universe? It then answered at that level and went further than I had, separating three things one could choose: a complete history, the laws that generate it, or a principle that the laws must satisfy.
+Early on, I was discussing what it would mean for an agent to choose this universe and not another. I argued that whatever the agent left undecided would be down to chance, and as an example of something it might want I mentioned a universe with autonomous agents. The model took the example as the subject and put the chance there: the agent wants autonomous agents, and they then appear with some probability. It even wrote 0.4, a number it made up as an illustration. I had to tell it that "this was just an example". Many universes could contain autonomous agents, and the chance I meant was which of them you get. My question was one level up: what is the smallest set of properties that singles out one universe? It then answered at that level and went further than I had, separating three things one could choose: a complete history, the laws that generate it, or a principle that the laws must satisfy.
 
 At other times it goes too high. It has offered me a technical term as if it were an explanation, and I have had to ask what it means in ordinary words. It has also turned a tentative hypothesis of mine into a universal claim and then refuted the claim.
 

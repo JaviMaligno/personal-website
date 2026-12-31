@@ -17,7 +17,7 @@ Reconozco el resbalón. Ya he escrito sobre abstracción en código: [los agente
 
 ## Lo que esconde una abstracción
 
-Hace meses, en una de las primeras conversaciones de la ontología, discutía con el modelo si la realidad es simple porque las matemáticas parecen simples. Le dije que esa simplicidad aparente «no es más que un producto de la abstracción». En teoría de grupos, un símbolo para el inverso condensa todo un concepto. En homología, un solo símbolo contiene un grupo entero. La complejidad sigue ahí. La comprimimos porque nuestra mente necesita conceptos con los que trabajar.
+Hace meses, en una de las primeras conversaciones de la ontología, discutía con el modelo si la realidad es simple porque las matemáticas parecen simples. Le dije que esa simplicidad aparente «no es más que un producto de la abstracción». En [teoría de grupos](https://es.wikipedia.org/wiki/Teor%C3%ADa_de_grupos), un símbolo para el inverso condensa todo un concepto. En [homología](https://es.wikipedia.org/wiki/Homolog%C3%ADa_%28matem%C3%A1tica%29), un solo símbolo contiene un grupo entero. La complejidad sigue ahí. La comprimimos porque nuestra mente necesita conceptos con los que trabajar.
 
 **Abstraer es, entonces, elegir qué diferencias olvidar.** Si olvidas pocas, tienes una lista de casos. Si olvidas demasiadas, tienes una palabra que ya no dice nada. La cantidad justa depende de para qué quieres el concepto, y esa es la parte que ha resultado difícil de delegar.
 
@@ -94,7 +94,7 @@ Cualquier programador lo conoce: es el tipo que acepta cualquier función, o la 
 
 En la formalización había un texto con el que comparar. En la ontología no lo hay, y ahí el modelo falla en las dos direcciones.
 
-Al principio discutía qué significaría que un agente eligiera este universo y no otro. Usé «un universo con agentes autónomos» como ilustración. El modelo construyó la respuesta sobre esa propiedad y le asignó una probabilidad de 0,4. Tuve que decirle que «solo era un ejemplo». Mi pregunta estaba un nivel por encima: ¿cuál es el conjunto mínimo de propiedades que distingue un universo de todos los demás? Entonces respondió en ese nivel y fue más lejos que yo, separando tres cosas que se podrían elegir: una historia completa, las leyes que la generan o un principio que esas leyes deban cumplir.
+Al principio discutía qué significaría que un agente eligiera este universo y no otro. Yo sostenía que todo lo que el agente dejara sin decidir quedaría al azar, y como ejemplo de algo que podría querer mencioné un universo con agentes autónomos. El modelo tomó el ejemplo por el tema y puso ahí el azar: el agente quiere que haya agentes autónomos, y luego aparecen con cierta probabilidad. Hasta escribió 0,4, un número inventado como ilustración. Tuve que decirle que «solo era un ejemplo». Muchos universos podrían contener agentes autónomos, y el azar al que me refería era cuál de ellos te toca. Mi pregunta estaba un nivel por encima: ¿cuál es el conjunto mínimo de propiedades que distingue un universo de todos los demás? Entonces respondió en ese nivel y fue más lejos que yo, separando tres cosas que se podrían elegir: una historia completa, las leyes que la generan o un principio que esas leyes deban cumplir.
 
 Otras veces sube demasiado. Me ha ofrecido un término técnico como si fuera una explicación, y he tenido que preguntarle qué significa en palabras corrientes. También ha convertido una hipótesis mía tentativa en una afirmación universal para después refutarla.
 
