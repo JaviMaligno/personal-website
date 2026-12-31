@@ -21,6 +21,9 @@
     "           el workflow se niega a publicar y abre una issue. Para marcadores",
     "           de posicion que no se pueden publicar (p. ej. un arXiv sin ID).",
     "  blockReason     (opcional) que decir cuando blockIfMatches dispara.",
+    "  requires        (opcional) ruta EN de otro articulo que tiene que estar en",
+    "           main antes. Mientras no este, la entrada espera sin fallar y sin",
+    "           bloquear la cola, aunque su fecha haya vencido.",
     "",
     "Una fecha libre tiene que estarlo en DOS calendarios: este fichero y",
     "scripts/linkedin/posts/schedule.json. Publicar un articulo dispara",
@@ -71,6 +74,13 @@
       "branch": "blog/ai-rechecks-settled-mathematics",
       "article": "src/content/blog/en/ai-rechecks-settled-mathematics.md",
       "date": "2027-01-13"
+    },
+    {
+      "slug": "choosing-the-level-of-abstraction",
+      "branch": "blog/choosing-the-level-of-abstraction",
+      "article": "src/content/blog/en/choosing-the-level-of-abstraction.md",
+      "date": "2027-01-16",
+      "requires": "src/content/blog/en/ai-rechecks-settled-mathematics.md"
     }
   ]
 }

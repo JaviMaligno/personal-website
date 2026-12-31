@@ -62,6 +62,10 @@ The guards it keeps:
   `being-wrong-can-be-free` and `the-bug-nobody-can-reach` cite paper 3's
   preprint and carry the literal `XXXX.XXXXX` until its arXiv ID is substituted.
   A match fails the run and opens an issue instead of publishing.
+- **`requires`** (optional, per entry): the EN path of another article that must be in
+  `main` first, for an article that links to one still pending. Until it is there the entry
+  waits, past its date if needed: the run does not fail and the next due entry goes out. It
+  also holds for a manual `slug` run.
 - **Branch deletion is conditional.** The branch is deleted only when it carries
   nothing that is not already in `main`. On 2026-08-30 `blog/what-has-already-happened`
   — an article published on 08-13 — turned out to hold 6,759 lines of research

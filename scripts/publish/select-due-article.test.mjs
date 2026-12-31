@@ -87,6 +87,29 @@ test('salta los que ya estan en main y coge el siguiente', () => {
   assert.equal(r.entry.slug, 'pendiente')
 })
 
+// Un articulo puede enlazar a otro que aun no ha salido: la fecha no basta para
+// garantizar el orden, porque la del otro se puede mover.
+test('un articulo con requires espera a que su dependencia este en main', () => {
+  const dep = 'src/content/blog/en/dep.md'
+  const opts = {
+    entries: [entry('a', '2026-09-01', { requires: dep }), entry('b', '2026-09-02')],
+    today: '2026-09-05',
+    alreadyPublishedToday: false,
+  }
+  // Mientras espera no bloquea la cola: sale el siguiente vencido.
+  assert.equal(selectDueArticle({ ...opts, isPublished: nothingPublished }).entry.slug, 'b')
+  assert.equal(selectDueArticle({ ...opts, isPublished: (e) => e.article === dep }).entry.slug, 'a')
+
+  const solo = selectDueArticle({ ...opts, entries: [opts.entries[0]], isPublished: nothingPublished })
+  assert.equal(solo.action, 'none')
+  assert.match(solo.reason, /a espera a src\/content\/blog\/en\/dep\.md/)
+})
+
+test('validateEntry exige que requires sea la ruta de un articulo EN', () => {
+  assert.equal(validateEntry(entry('a', '2026-09-01', { requires: 'src/content/blog/en/dep.md' }), 0).length, 0)
+  assert.match(validateEntry(entry('a', '2026-09-01', { requires: 'dep' }), 0)[0], /requires/)
+})
+
 test('es idempotente: si todo lo vencido esta en main, no hace nada', () => {
   const r = selectDueArticle({
     entries: [entry('a', '2026-08-30')],
@@ -148,6 +171,23 @@ test('ningun articulo del manifiesto comparte fecha con otro', () => {
   }
   const doubled = [...byDate].filter(([, slugs]) => slugs.length > 1)
   assert.deepEqual(doubled, [], 'un articulo al dia')
+})
+
+test('CLI: forzar un slug tambien respeta requires', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'publish-requires-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  mkdirSync(join(dir, '.github'))
+  mkdirSync(join(dir, 'src/content/blog/en'), { recursive: true })
+  const dep = 'src/content/blog/en/dep.md'
+  writeFileSync(join(dir, '.github/publish-schedule.json'),
+    JSON.stringify({ articles: [entry('a', '2026-09-01', { requires: dep })] }))
+  const output = join(dir, 'outputs')
+  const run = () => spawnSync(process.execPath, [join(REPO, 'scripts/publish/select-due-article.mjs'), '--slug', 'a'], {
+    cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: output },
+  })
+  assert.match(run().stdout, /Nada que publicar: a espera a/)
+  writeFileSync(join(dir, dep), '# Dep')
+  assert.match(run().stdout, /A publicar: a /)
 })
 
 test('CLI forced retry of an already published and pruned slug is a no-op', t => {
