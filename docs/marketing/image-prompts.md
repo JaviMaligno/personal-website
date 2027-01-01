@@ -2492,3 +2492,17 @@ Across the upper strip, two rising runtime curves traverse the glass. The amber 
 
 Use crisp bitmap illustration, precise etched linework, matte graphite, deep teal, warm amber and off-white paper. Restrained directional light picks out the brass edge. Give the vortex room to breathe and keep the smaller recordings legible at thumbnail size. No people, logos, brands, headline, decorative equations, text-heavy poster, purple gradient blobs or bokeh.
 ```
+
+## leaving-claude-code
+
+- Articles: `src/content/blog/en/leaving-claude-code.md`, `src/content/blog/es/leaving-claude-code.md`
+- Image: `public/blog/leaving-claude-code.png`
+- Generated: 2026-12-31 with Codex image_gen
+
+```text
+Create a 1020x510 blog hero, a wide 2:1 refined technical editorial illustration. Show an AI coding agent’s workshop mid-move in one continuous scene, viewed slightly from above across a graphite workbench. On the left, a dim, nearly stripped terminal workstation with an unplugged cable and empty tool hooks. On the right, a live teal terminal with a block cursor, compact keyboard and articulated amber task lamp. Both screens show a shell prompt and a few short indented strokes of syntax. A low wheeled moving cart has just rolled up to the right terminal carrying four kraft cartons. Give each carton a large, unobstructed off-white paper label in crisp black monospace, one word per box: “instructions”, “skills”, “hooks”, “notes”. The notes box is half full of index cards.
+
+The visual punchline lies in the clear foreground between the stations, left behind in the cart’s tracks: a large loose ivory luggage tag with snapped string reading “read only” and beside it a fallen brass padlock with an open shackle, its broad face stamped “do not open”. Make both easy to spot, face up and warmly lit. Spell all six labels exactly, lowercase, once each. No other words.
+
+Crisp bitmap illustration with precise ink contours, tactile screen-print grain, sharply cast shadows and carefully drawn hardware. Dark but not monochrome, high contrast, balanced teal, amber, graphite and off-white. Keep all key objects and lettering inside the central 75% of the image height for a wide crop. No title, logos, brand names, people, mascots, text-heavy poster, purple gradient blobs or bokeh.
+```
