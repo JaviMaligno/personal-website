@@ -32,16 +32,16 @@
   ],
   "articles": [
     {
-      "slug": "lies-edges-of-language",
-      "branch": "blog/lies-edges-of-language",
-      "article": "src/content/blog/en/lies-edges-of-language.md",
-      "date": "2027-01-02"
-    },
-    {
       "slug": "the-frontier-is-pulling-away",
       "branch": "blog/frontier-gaps",
       "article": "src/content/blog/en/the-frontier-is-pulling-away.md",
       "date": "2027-01-03"
+    },
+    {
+      "slug": "leaving-claude-code",
+      "branch": "blog/leaving-claude-code",
+      "article": "src/content/blog/en/leaving-claude-code.md",
+      "date": "2027-01-04"
     },
     {
       "slug": "sometimes-the-small-model-is-cheaper",
@@ -81,12 +81,6 @@
       "article": "src/content/blog/en/choosing-the-level-of-abstraction.md",
       "date": "2027-01-16",
       "requires": "src/content/blog/en/ai-rechecks-settled-mathematics.md"
-    },
-    {
-      "slug": "leaving-claude-code",
-      "branch": "blog/leaving-claude-code",
-      "article": "src/content/blog/en/leaving-claude-code.md",
-      "date": "2027-01-04"
     }
   ]
 }

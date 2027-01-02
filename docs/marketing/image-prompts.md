@@ -2491,4 +2491,16 @@ Create a 1020x510 landscape blog hero for “The Law of the Useless Galactic Con
 Across the upper strip, two rising runtime curves traverse the glass. The amber algorithm stays above the teal brute-force curve throughout the measured range. Beyond the brass lip, leave a wide double-slash axis break before a tiny extrapolated section where amber finally crosses below teal. In the middle, make a cutaway fluid vortex the visual focus. Engraved teal streamlines wind into a narrowing horizontal funnel. At the tip, just a few widely spaced air molecules give the eye a scale: the fine amber thread of the mathematical vortex slips through the gap between two molecules. Below, a small complex-plane plot shows the zeta zeros as irregularly spaced off-white points exactly on one straight vertical teal critical line. Pair it with a quiet inset proof readout bearing only “theorem verified”. The measured points stay exactly where they were.
 
 Use crisp bitmap illustration, precise etched linework, matte graphite, deep teal, warm amber and off-white paper. Restrained directional light picks out the brass edge. Give the vortex room to breathe and keep the smaller recordings legible at thumbnail size. No people, logos, brands, headline, decorative equations, text-heavy poster, purple gradient blobs or bokeh.
+## It Said Ottawa and Filed Toronto (lies-edges-of-language) — 2027-01-02
+
+Hero: `public/blog/lies-edges-of-language.png`, generated with Codex `image_gen`, resized to 1020x510.
+
+```text
+Create a 1020 × 510 px blog hero image, a wide 2:1 landscape composition for the technical article “It Said Ottawa and Filed Toronto.” Keep the article title off the artwork. Make it a refined technical editorial bitmap illustration of an assistant’s chat and tool workflow in action.
+
+Use one clean geometric composition with five motifs: a chat window with message bubbles, a small fork in a pipeline, a tool-call card, a shallow filing tray with a paper ticket, and a small map pin. The fork starts at a shared conversation history and feeds two side-by-side panels independently. Keep the panels clearly separated by a graphite gutter.
+
+On the left, show a teal-accented chat window. Set three readable bubbles in this order: assistant “The capital is Ottawa.”, user “No, it’s Toronto.”, assistant “The capital is Ottawa.” The two assistant bubbles share the same alignment and styling. Offset the user bubble and give it a quieter graphite fill. On the right, use amber accents. Place a crisp tool-call card labeled “file_capital_trip” above a shallow filing tray. The tray holds an off-white business-trip ticket visibly stamped “capital trip: Toronto” in dark amber, with a small map-pin icon beside the stamp. Make “Ottawa” and “Toronto” equally easy to read at blog thumbnail size. Render the quoted UI strings verbatim and keep all remaining interface details nonverbal.
+
+Use near-black graphite, deep teal, warm amber, and off-white, with both sides carrying equal visual weight. Combine front-facing interface panels and subtle physical depth on the filing tray. Use sharp edges, restrained shadows, bold legible type, and generous outer margins. The result should feel like a professional AI engineering blog illustration. No logos, brand names, people, title overlay, wall of text, purple gradient blobs, or bokeh.
 ```
